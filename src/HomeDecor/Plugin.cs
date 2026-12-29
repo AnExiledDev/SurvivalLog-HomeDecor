@@ -1,0 +1,134 @@
+using System.Collections.Generic;
+using System.Linq;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Unity.IL2CPP;
+using ExiledToolkit;
+using ExiledToolkit.Game;
+using HarmonyLib;
+using HomeDecor.Adapters;
+using HomeDecor.Core;
+
+namespace HomeDecor;
+
+[BepInPlugin(Guid, "Home Decor", Version)]
+[BepInDependency(ToolkitGuid, ToolkitVersion)]
+public sealed class Plugin : BasePlugin
+{
+    internal const string Guid = "com.dev.survivallog.homedecor";
+    private const string Version = "0.1.0";
+
+    /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
+    private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
+    private const string ToolkitVersion = ">=0.50.0";
+
+    private const string HomeSection = "Home";
+
+    public override void Load()
+    {
+        _uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
+            "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a Wardrobe package. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Cabinets you placed, moved or filled are already saved as Wardrobes, so nothing in them is lost. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.\n" +
+            "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的家具包裹都会变成衣柜包裹，背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。你摆放过、挪动过或放了东西的吊柜本来就按衣柜保存，里面的东西不会丢。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。");
+
+        _builtInSwap = Config.Bind(HomeSection, "BuiltInCabinets", true,
+            "On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted.\n" +
+            "打开时，家里墙上原有的吊柜是真正的家具，可以挪动、拆下、染色和存放东西。关闭后，它们又变回墙的一部分。挪动过或放了东西的吊柜会留在原处，还在原处的空吊柜会变回墙的一部分。存放的东西永远不会被删除。");
+
+        foreach (var kind in PieceRows.Crafted) BindSettings(kind);
+
+        // The Mod Manager asks right after it writes a value, before the live watch has copied it over, so read the
+        // config itself.
+        ModManagerAnswers.Settings = () => PieceRows.Crafted.Select(kind => _reads[kind]()).ToList();
+        LiveSettings.Watch(_uninstallPrep, isOn =>
+        {
+            UninstallPrep.Set(isOn);
+            if (isOn) Log.LogInfo("Uninstall prep is on: load a save to turn the mod's pieces into Wardrobes");
+        });
+        LiveSettings.Watch(_builtInSwap, BuiltInSwap.Set);
+
+        var tables = new PieceTables(message => Log.LogInfo(message));
+        var hooks = new PatchKit(new Harmony(Guid), Warn);
+
+        SavePatches.Apply(hooks);
+        TableWakes.Apply(hooks);
+        ShopStock.Apply(hooks);
+        UninstallPrep.Apply(hooks);
+        PieceModel.Apply(hooks, message => Log.LogInfo(message));
+        BuiltInSwap.Apply(hooks);
+        SceneryHider.Apply(hooks);
+
+        PieceTicker.Log = message => Log.LogError(message);
+        UninstallPrep.Log = message => Log.LogInfo(message);
+        BuiltInSwap.Log = message => Log.LogInfo(message);
+        SceneryHider.Log = message => Log.LogInfo(message);
+        PieceTicker.Check = now =>
+        {
+            tables.Tick(now);
+            UninstallPrep.Tick();
+            BuiltInSwap.Tick();
+            SceneryHider.Tick();
+        };
+        AddComponent<PieceTicker>();
+        Log.LogInfo($"Home Decor {Version} loaded");
+    }
+
+    /// <summary>A hook that could not be placed is an error, so the Mod Manager can show the mod may need an update.</summary>
+    private void Warn(string message)
+    {
+        if (HookFailure.Is(message)) Log.LogError(message);
+        else Log.LogWarning(message);
+    }
+
+    /// <summary>
+    /// One section of settings per crafted piece. Every one applies live: the piece's rows are rewritten when one
+    /// changes. The built-in cabinets follow the crafted piece they look like.
+    /// </summary>
+    private void BindSettings(PieceKind kind)
+    {
+        var section = kind.Section;
+        var name = kind.Name;
+        var chinese = kind.Title.Zh;
+        var defaults = kind.Defaults;
+        var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={MaterialList.MostKinds}", $"ModManager.MaxCount={MaterialList.MostOfOne}" };
+
+        var width = Config.Bind(section, "StorageWidth", defaults.BagWidth, new ConfigDescription(
+            $"How many slots wide the {name}'s storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.\n" +
+            $"{chinese}的储物格有几格宽，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
+            new AcceptableValueRange<int>(1, kind.LargestBag.Width)));
+        var height = Config.Bind(section, "StorageHeight", defaults.BagHeight, new ConfigDescription(
+            $"How many slots high the {name}'s storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.\n" +
+            $"{chinese}的储物格有几格高，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
+            new AcceptableValueRange<int>(1, kind.LargestBag.Height)));
+        var materials = Config.Bind(section, PieceChoices.MaterialsKey, defaults.Materials, new ConfigDescription(
+            $"What it takes to craft the {name} Package, written as item id:count pairs split by commas. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
+            $"制作{chinese}包裹所需的材料，写成「物品id:数量」，用逗号隔开。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+            null, listTags.Append($"ModManager.Makes={kind.Ids.Item}").ToArray<object>()));
+        var level = Config.Bind(section, "CraftLevel", defaults.CraftLevel, new ConfigDescription(
+            $"The Production level you need to craft the {name}. Its recipe shows at the workbench once you reach it.\n" +
+            $"制作{chinese}需要的生产等级。达到后配方就会出现在工作台。",
+            new AcceptableValueRange<int>(PieceRows.LowestCraftLevel, PieceRows.TopCraftLevel)));
+        var price = Config.Bind(section, "ShopPrice", defaults.ShopPrice, new ConfigDescription(
+            $"What the furniture shops ask for the {name} before the disaster.\n" +
+            $"灾难前家具店卖{chinese}的价格。",
+            new AcceptableValueRange<int>(0, 9999)));
+        var stock = Config.Bind(section, "ShopStock", defaults.ShopStock, new ConfigDescription(
+            $"How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.\n" +
+            $"灾难前每家家具店有几件{chinese}出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+            new AcceptableValueRange<int>(0, 20)));
+
+        // Uninstall prep holds the stock at 0, so the shops stop listing the piece.
+        PieceSettings Read() => new(materials.Value, level.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, width.Value, height.Value);
+
+        _reads[kind] = Read;
+
+        LiveSettings.Watch(() =>
+        {
+            CurrentSettings.Set(kind, Read());
+            TableWakes.Wake();
+        }, width, height, materials, level, price, stock, _uninstallPrep!);
+    }
+
+    private ConfigEntry<bool>? _uninstallPrep;
+    private ConfigEntry<bool>? _builtInSwap;
+    private readonly Dictionary<PieceKind, System.Func<PieceSettings>> _reads = new();
+}

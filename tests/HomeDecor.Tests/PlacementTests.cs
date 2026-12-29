@@ -1,0 +1,105 @@
+using HomeDecor.Core;
+using Xunit;
+
+namespace HomeDecor.Tests;
+
+// A built-in cabinet must show exactly where the scenery cabinet was, or the swap shows on the wall.
+public class PlacementTests
+{
+    private static void Near(Point expected, Point actual) => Assert.True(expected.DistanceTo(actual) < 0.0001f, $"{actual} is not {expected}");
+
+    // Their model keeps the stock pivot, so the game sets them down right on the scenery's pivot.
+    [Fact]
+    public void ACabinetWithACenteredPivotIsSetDownOnTheScenerysPivot()
+    {
+        Near(PieceRows.HomeGround.Scenery!.Pivot, Placement.NodePoint(PieceRows.HomeGround));
+        Near(PieceRows.GirlHome.Scenery!.Pivot, Placement.NodePoint(PieceRows.GirlHome));
+    }
+
+    // P_Cupboard_006 has its pivot at the bottom. The copy's pivot is half a meter up, so the spot is too.
+    [Fact]
+    public void AnUpstairsCabinetIsSetDownHalfAMeterAboveTheScenerysPivot()
+    {
+        var kind = PieceRows.HomeUpstairsLeft;
+
+        Near(kind.Scenery!.Pivot + new Point(0f, 0.5f, 0f), Placement.NodePoint(kind));
+    }
+
+    // The model moves its meshes down by what the spot moved up, so the cabinet itself does not move at all.
+    [Fact]
+    public void TheMeshesEndUpWhereTheSceneryWas()
+    {
+        Assert.All(PieceRows.BuiltIns, kind =>
+        {
+            var meshes = Placement.NodePoint(kind) + new Point(0f, Placement.MeshOffset(kind.PivotLift), 0f);
+
+            Near(kind.Scenery!.Pivot, meshes);
+        });
+    }
+
+    [Fact]
+    public void OnlyTheUpstairsCabinetsGetANewPivot()
+    {
+        Assert.Equal(new[] { 0.5f, 0.5f, 0.5f }, PieceRows.BuiltIns.Where(kind => kind.PivotLift != 0f).Select(kind => kind.PivotLift));
+        Assert.All(PieceRows.BuiltIns.Where(kind => kind.PivotLift != 0f), kind => Assert.Equal("P_Cupboard_006_S1_M03", kind.Model));
+    }
+
+    // Each model is built once. Two pieces that share a name must share the model and its pivot too.
+    [Fact]
+    public void PiecesThatShareAModelNameShareItsMeshesAndPivot()
+    {
+        Assert.Equal(PieceRows.Models.Count, PieceRows.Models.Select(model => model.ResName).Distinct().Count());
+        Assert.Equal(3, PieceRows.Models.Count);
+    }
+
+    [Fact]
+    public void ACabinetStillAtItsSpotIsFoundAndAMovedOneIsNot()
+    {
+        var kind = PieceRows.GirlHome;
+        var spot = Placement.NodePoint(kind);
+
+        Assert.True(Placement.IsAtItsSpot(kind, spot));
+        Assert.True(Placement.IsAtItsSpot(kind, spot + new Point(0f, 0f, 0.09f)));
+        Assert.False(Placement.IsAtItsSpot(kind, spot + new Point(0f, 0f, 0.2f)));
+    }
+
+    // A cabinet hung above head height must not cut a hole in the floor people walk on.
+    [Fact]
+    public void OnlyAFloorPieceKeepsItsObstacle()
+    {
+        Assert.False(Placement.KeepsObstacle(Surface.Wall));
+        Assert.False(Placement.KeepsObstacle(Surface.Ceiling));
+        Assert.True(Placement.KeepsObstacle(Surface.Floor));
+        Assert.All(PieceRows.All, kind => Assert.False(Placement.KeepsObstacle(kind.Surface)));
+    }
+
+    // Each built-in cabinet stands on its own map point in its own home.
+    [Fact]
+    public void EachBuiltInCabinetIsInTheRightHomeAndFloor()
+    {
+        Assert.Equal(new[] { (1, 1), (102, 1), (102, 1), (102, 1), (1, 2) }, PieceRows.BuiltIns.Select(kind => (kind.Scenery!.MapPoint, kind.Scenery.Home)));
+        Assert.Equal(PieceRows.BuiltIns.Count, PieceRows.BuiltIns.Select(PieceRows.NodeName).Distinct().Count());
+    }
+
+    [Fact]
+    public void EachBuiltInCabinetHasOneGuidanceRowAfterTheDisaster()
+    {
+        Assert.All(PieceRows.BuiltIns, kind =>
+        {
+            var row = PieceRows.GuidancePlan(kind);
+            var fields = row.Fields.ToDictionary(field => field.Name, field => field.Value);
+
+            Assert.Equal(kind.Ids.Furniture, row.Id);
+            Assert.Equal(kind.Ids.Furniture, fields["FurnitureId"]);
+            Assert.Equal(2, fields["ChapterType"]);
+            Assert.Equal(1, fields["PosType"]);
+            Assert.Equal(PieceRows.NodeName(kind), fields["PosPoint"]);
+            Assert.Equal(kind.Scenery!.MapPoint, fields["MapPointID"]);
+            Assert.Equal(kind.Scenery.Home, fields["PlayerSelectId"]);
+            Assert.Equal(true, fields["CanRemove"]);
+            Assert.Equal(0, fields["ShopID"]);
+            Assert.Equal(0, fields["PackageID"]);
+        });
+        Assert.Throws<ArgumentException>(() => PieceRows.GuidancePlan(PieceRows.WideWallCabinet));
+    }
+}

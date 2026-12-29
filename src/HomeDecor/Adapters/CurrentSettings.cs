@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using HomeDecor.Core;
+
+namespace HomeDecor.Adapters;
+
+/// <summary>
+/// The settings the pieces run on now: one set per crafted piece, in the order of <see cref="PieceRows.Crafted"/>, and
+/// the built-in swap switch. A change replaces the whole list and bumps <see cref="Version"/>, so a reader always sees
+/// one complete set and the table check sees that something changed.
+/// </summary>
+internal static class CurrentSettings
+{
+    private static PieceSettings[] _current = PieceRows.Crafted.Select(kind => kind.Defaults).ToArray();
+    private static volatile bool _isSwapOn = true;
+    private static int _version;
+
+    public static IReadOnlyList<PieceSettings> Current => _current;
+
+    /// <summary>Whether the built-in cabinets take the place of the scenery ones.</summary>
+    public static bool IsSwapOn => _isSwapOn;
+
+    public static int Version => Volatile.Read(ref _version);
+
+    /// <summary>The settings a piece follows: its own, or those of the crafted piece a built-in one is like.</summary>
+    public static PieceSettings Of(PieceKind kind) => _current[IndexOf(kind.SettingsFrom)];
+
+    public static void Set(PieceKind kind, PieceSettings settings)
+    {
+        var next = (PieceSettings[])_current.Clone();
+
+        next[IndexOf(kind)] = settings;
+        _current = next;
+        Interlocked.Increment(ref _version);
+    }
+
+    public static void SetSwap(bool isOn)
+    {
+        _isSwapOn = isOn;
+        Interlocked.Increment(ref _version);
+    }
+
+    private static int IndexOf(PieceKind kind)
+    {
+        for (var i = 0; i < PieceRows.Crafted.Count; i++)
+            if (ReferenceEquals(PieceRows.Crafted[i], kind)) return i;
+
+        throw new ArgumentException(kind.Name + " is not one of the crafted pieces", nameof(kind));
+    }
+}

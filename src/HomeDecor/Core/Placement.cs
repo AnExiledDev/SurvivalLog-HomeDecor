@@ -1,0 +1,24 @@
+namespace HomeDecor.Core;
+
+/// <summary>Where a built-in piece is set down and how its model sits around its pivot.</summary>
+public static class Placement
+{
+    /// <summary>
+    /// The map point the game sets the built-in piece down at. The model is moved down by its pivot lift, so the point
+    /// is lifted by the same amount and the cabinet shows exactly where the scenery one was.
+    /// </summary>
+    public static Point NodePoint(PieceKind kind) =>
+        (kind.Scenery ?? throw new System.ArgumentException(kind.Name + " is not a built-in piece", nameof(kind))).Pivot + new Point(0f, kind.PivotLift, 0f);
+
+    /// <summary>How far the stock meshes are moved inside the model: down by the pivot lift.</summary>
+    public static float MeshOffset(float pivotLift) => -pivotLift;
+
+    /// <summary>The piece still stands at the spot the game first set it down at.</summary>
+    public static bool IsAtItsSpot(PieceKind kind, Point position) => position.DistanceTo(NodePoint(kind)) <= SceneryHide.Near;
+
+    /// <summary>
+    /// Keeps the NavMeshObstacle the copied stock piece carries. A piece on a wall or ceiling hangs above the floor
+    /// people walk on, so it must not cut a hole in it. A piece on the floor keeps it.
+    /// </summary>
+    public static bool KeepsObstacle(Surface surface) => surface == Surface.Floor;
+}
