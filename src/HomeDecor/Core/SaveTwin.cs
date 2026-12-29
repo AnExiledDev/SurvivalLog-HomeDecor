@@ -32,8 +32,8 @@ public static class SaveTwin
         public string? Name;
 
         /// <summary>
-        /// The dye colour, 0 for none. The swap never changes it: the stock twin takes the same eight colours, so a
-        /// dyed piece keeps its colour with or without the mod.
+        /// The dye colour, 0 for none. The swap never changes it. A piece that takes dyes is saved as a stock piece
+        /// that takes the same eight colours, so a dyed piece keeps its colour with or without the mod.
         /// </summary>
         public int DyeSlot;
 

@@ -46,8 +46,9 @@ public enum Slot
 }
 
 /// <summary>
-/// The pieces and the table rows that make each one. Every piece is a copy of the game's Wardrobe rows, so it
-/// installs, stores and dyes the same way, and a save writes it as a Wardrobe.
+/// The pieces and the table rows that make each one. Every package, recipe and unpack row is a copy of the game's
+/// Wardrobe rows. The furniture row is a copy of the stock piece a save writes it as: the Wardrobe for the cabinets, so
+/// they install, store and dye the same way, and a lamp, a mat or a frame for the others.
 /// </summary>
 public static class PieceRows
 {
@@ -55,13 +56,45 @@ public static class PieceRows
     public const int WallSlot = 4;
 
     /// <summary>
-    /// The Wardrobe. It is the twin every piece is saved as. It has no guidance row, so a save that holds one never
-    /// stops the game from setting down a piece of its own. Its storage is the largest of the game's cabinets.
+    /// The Wardrobe. The cabinets are saved as one, and every package row is copied from its rows. It has no guidance
+    /// row, so a save that holds one never stops the game from setting down a piece of its own. Its storage is the
+    /// largest of the game's cabinets.
     /// </summary>
     public static readonly StockPiece Wardrobe = new(new RowIds(Item: 14043, Furniture: 10004, Recipe: 339, Action: 100014043, Effect: 100014043), DyedItem: 14142, DyedRecipe: 1041, "P_Cabinet_006_S1_M01");
 
     public const int WardrobeBagRow = 110004;
     public static readonly (int Width, int Height) WardrobeBag = (8, 10);
+
+    /// <summary>
+    /// The LED Light, a wall lamp that runs on power. The lamps are saved as one. It has no package or recipe of its
+    /// own, so their packages are saved as Electronic Components. It has no guidance row.
+    /// </summary>
+    public static readonly StockPiece LedLight = new(new RowIds(Item: 20210, Furniture: 64000, Recipe: 0, Action: 0, Effect: 0), DyedItem: 0, DyedRecipe: 0, "P_WallLight_002_S1_M02");
+
+    /// <summary>The Yoga Mat. The rug is saved as one. It has no guidance row.</summary>
+    public static readonly StockPiece YogaMat = new(new RowIds(Item: 14052, Furniture: 70005, Recipe: 348, Action: 100014052, Effect: 100014052), DyedItem: 0, DyedRecipe: 0, "P_YogaMat_001_S1_M03");
+
+    /// <summary>The Collage Photo Frame. The picture and the string lights are saved as one. It has no guidance row.</summary>
+    public static readonly StockPiece PhotoFrame = new(new RowIds(Item: 14086, Furniture: 9310, Recipe: 382, Action: 100014086, Effect: 100014086), DyedItem: 0, DyedRecipe: 0, "P_PhotoFrame");
+
+    /// <summary>The kind of spot a medium floor piece goes in (Config_SlotType).</summary>
+    public const int FloorSlot = 2;
+
+    /// <summary>The Christmas DLC (Config_Dlc). It is free on Steam.</summary>
+    public const int ChristmasDlc = 1;
+
+    // The furniture functions that turn a lamp on and off (Config_FurnitureFunc).
+    public const int TurnOn = 1722;
+    public const int TurnOff = 1723;
+
+    /// <summary>ElectricalType 1: the piece uses power from the home's grid.</summary>
+    public const int UsesPower = 1;
+
+    /// <summary>The most power a lamp can be set to use.</summary>
+    public const int MostPowerUse = 10;
+
+    /// <summary>How long a piece takes to put up, the same as the Wardrobe the cabinets are copied from.</summary>
+    public const int InstallTime = 200;
 
     /// <summary>The game's guidance row the built-in pieces' rows are copied from: a plain one in the girl's home.</summary>
     public const int GuidanceTemplate = 9352;
@@ -117,6 +150,105 @@ public static class PieceRows
         Defaults = new PieceSettings("20106:2, 20376:2, 20362:1", CraftLevel: 2, ShopPrice: 20, ShopStock: 2, BagWidth: 6, BagHeight: 4),
     };
 
+    /// <summary>The stock wall light. Both lamps are built on it, for its light and the switch that turns it on and off.</summary>
+    public const string LampBase = "P_WallLight_003_S1_M01";
+
+    private const string PictureModel = "P_WallPictures_006_S1_M01";
+
+    public static readonly PieceKind WallLight = new()
+    {
+        Title = Texts.WallLight.Name,
+        Description = Texts.WallLight.Description,
+        Part = "WallLight",
+        Number = 3,
+        Ids = CraftedIds(3),
+        SavedAs = LedLight,
+        ResName = "Mod_HomeDecor_WallLight",
+        Model = LampBase,
+        ModelBase = LampBase,
+        CanDye = false,
+        IsLamp = true,
+        Functions = new[] { TurnOn, TurnOff },
+        WebIcon = "../../Res/Furniture/UI_Item_Icon_bideng.png",
+        Defaults = new PieceSettings("20004:1, 20002:3, 20210:1", CraftLevel: 2, ShopPrice: 15, ShopStock: 2, PowerUse: 1),
+    };
+
+    public static readonly PieceKind CeilingLamp = new()
+    {
+        Title = Texts.CeilingLamp.Name,
+        Description = Texts.CeilingLamp.Description,
+        Part = "CeilingLamp",
+        Number = 4,
+        Ids = CraftedIds(4),
+        SavedAs = LedLight,
+        Surface = Surface.Ceiling,
+        ResName = "Mod_HomeDecor_CeilingLamp",
+        Model = "P_ChandelierLight_001_S1_M01",
+        ModelBase = LampBase,
+        CanDye = false,
+        IsLamp = true,
+        Functions = new[] { TurnOn, TurnOff },
+        WebIcon = "../../Res/Furniture/UI_Item_Icon_dengguan.png",
+        Defaults = new PieceSettings("20004:2, 20002:3, 20210:1", CraftLevel: 2, ShopPrice: 25, ShopStock: 2, PowerUse: 2),
+    };
+
+    public static readonly PieceKind Rug = new()
+    {
+        Title = Texts.Rug.Name,
+        Description = Texts.Rug.Description,
+        Part = "Rug",
+        Number = 5,
+        Ids = CraftedIds(5),
+        SavedAs = YogaMat,
+        SlotType = FloorSlot,
+        Surface = Surface.Floor,
+        ResName = "Mod_HomeDecor_Rug",
+        Model = "P_Carpet_012_S1_M01",
+        CanDye = false,
+        IsWalkedOver = true,
+        // Only a decoration: the Yoga Mat's row it is copied from would let people do yoga on it.
+        Functions = Array.Empty<int>(),
+        WebIcon = "../../Res/Furniture/UI_Item_Icon_yujiadian.png",
+        Defaults = new PieceSettings("20214:2, 20003:4, 20101:1", CraftLevel: 2, ShopPrice: 30, ShopStock: 2),
+    };
+
+    public static readonly PieceKind FramedPicture = new()
+    {
+        Title = Texts.FramedPicture.Name,
+        Description = Texts.FramedPicture.Description,
+        Part = "FramedPicture",
+        Number = 6,
+        Ids = CraftedIds(6),
+        SavedAs = PhotoFrame,
+        ResName = "Mod_HomeDecor_FramedPicture",
+        Model = PictureModel,
+        CanDye = false,
+        Functions = Array.Empty<int>(),
+        WebIcon = "../../Res/Furniture/UI_Item_Icon_biaokuanghua.png",
+        Defaults = new PieceSettings("20101:2, 20001:4", CraftLevel: 2, ShopPrice: 20, ShopStock: 2),
+    };
+
+    public static readonly PieceKind StringLights = new()
+    {
+        Title = Texts.StringLights.Name,
+        Description = Texts.StringLights.Description,
+        Part = "StringLights",
+        Number = 7,
+        Ids = CraftedIds(7),
+        SavedAs = PhotoFrame,
+        Surface = Surface.Any,
+        ResName = "Mod_HomeDecor_StringLights",
+        // The Damaged Christmas Tree. Of its parts only the string of lights is shown.
+        Model = "P_XmasM3D_TreeLightsDeco01_Broken",
+        MeshName = "G_XmasM3D_StringLights",
+        FallbackModel = PictureModel,
+        CanDye = false,
+        Functions = Array.Empty<int>(),
+        Dlc = ChristmasDlc,
+        WebIcon = "../../Res/Furniture/UI_Item_Icon_LED.png",
+        Defaults = new PieceSettings("20003:2, 20002:2, 20210:1", CraftLevel: 2, ShopPrice: 15, ShopStock: 2),
+    };
+
     public static readonly PieceKind HomeGround = BuiltIn(995101, "HomeGroundCabinet", WideWallCabinet, WideWallCabinet.ResName, WideModel, 0f,
         new ScenerySpot(WideModel, new Point(-21.419f, 2.555f, 19.276f), 0f, MapPoint: 1, Home: 1));
 
@@ -132,18 +264,15 @@ public static class PieceRows
     public static readonly PieceKind GirlHome = BuiltIn(995105, "GirlHomeCabinet", SmallWallCabinet, SmallWallCabinet.ResName, SmallModel, 0f,
         new ScenerySpot(SmallModel, new Point(-12.655f, 2.0f, 19.414f), 0f, MapPoint: 1, Home: 2));
 
-    public static readonly IReadOnlyList<PieceKind> Crafted = new[] { WideWallCabinet, SmallWallCabinet };
+    public static readonly IReadOnlyList<PieceKind> Crafted = new[] { WideWallCabinet, SmallWallCabinet, WallLight, CeilingLamp, Rug, FramedPicture, StringLights };
 
     public static readonly IReadOnlyList<PieceKind> BuiltIns = new[] { HomeGround, HomeUpstairsLeft, HomeUpstairsSide, HomeUpstairsRight, GirlHome };
 
     public static readonly IReadOnlyList<PieceKind> All = Crafted.Concat(BuiltIns).ToArray();
 
-    /// <summary>
-    /// The models the mod builds, each once: its made-up name, the stock prefab whose meshes it shows, and how far its
-    /// pivot is lifted. Two pieces with the same name share one model.
-    /// </summary>
-    public static IReadOnlyList<(string ResName, string Model, float PivotLift)> Models =>
-        All.Select(kind => (kind.ResName, kind.Model, kind.PivotLift)).Distinct().ToList();
+    /// <summary>The models the mod builds, each once. Two pieces with the same made-up name share one model.</summary>
+    public static IReadOnlyList<PieceLook> Models =>
+        All.Select(PieceLook.Of).Distinct().ToList();
 
     /// <summary>The piece with this furniture id, or null for any other furniture.</summary>
     public static PieceKind? OfFurniture(int furniture)
@@ -178,7 +307,11 @@ public static class PieceRows
     /// <param name="materials">The recipe's materials, each id once per piece. For a built-in piece, those of the piece it is like.</param>
     /// <param name="settings">The numbers to write. For a built-in piece, those of the piece it is like.</param>
     /// <param name="bag">The storage grid to write, already held to what the piece's stored things need.</param>
-    public static PiecePlan Plan(PieceKind kind, IReadOnlyList<int> materials, PieceSettings settings, (int Width, int Height) bag)
+    /// <param name="isOffered">
+    /// Whether it can be crafted and sold now (see <see cref="IsOffered"/>). One that cannot gets no recipe, but keeps
+    /// its package and furniture rows, so the ones a save already holds still load.
+    /// </param>
+    public static PiecePlan Plan(PieceKind kind, IReadOnlyList<int> materials, PieceSettings settings, (int Width, int Height) bag, bool isOffered = true)
     {
         var lines = kind.Lines;
 
@@ -186,9 +319,9 @@ public static class PieceRows
 
         var rows = new List<RowPlan>();
 
-        if (kind.IsCrafted) rows.AddRange(PackageRows(kind, materials, settings, Zh));
+        if (kind.IsCrafted) rows.AddRange(PackageRows(kind, materials, settings, Zh).Where(row => isOffered || row.Table != Table.Recipe));
 
-        rows.Add(new RowPlan(Table.Furniture, kind.Ids.Furniture, kind.Copied.Ids.Furniture, FurnitureFields(kind, settings, MaterialList.GivenBack(materials), Zh)));
+        rows.Add(new RowPlan(Table.Furniture, kind.Ids.Furniture, kind.SavedAs.Ids.Furniture, FurnitureFields(kind, settings, MaterialList.GivenBack(materials), Zh)));
 
         if (kind.HasBag)
         {
@@ -269,8 +402,28 @@ public static class PieceRows
 
         if (kind.HasBag) fields.Add(new RowField("BagId", kind.Ids.Furniture));
 
+        if (kind.Functions is { } functions) fields.Add(new RowField("FurnitureFunc", functions.ToArray()));
+
+        if (kind.SavedAs != Wardrobe)
+        {
+            // People work at the piece itself. The stock row may name a spot in its own model, which ours lacks.
+            fields.Add(new RowField("ActionPos", ""));
+            fields.Add(new RowField("InstallTime", InstallTime));
+        }
+
+        if (kind.IsLamp)
+        {
+            // The game reads these every power tick, so a new power use counts at once.
+            fields.Add(new RowField("IsElectrical", true));
+            fields.Add(new RowField("ElectricalType", UsesPower));
+            fields.Add(new RowField("PowerCost", settings.PowerUse));
+        }
+
         return fields;
     }
+
+    /// <summary>Whether a piece can be crafted and sold now: it needs no DLC, or the player has the one it needs.</summary>
+    public static bool IsOffered(PieceKind kind, Func<int, bool> ownsDlc) => kind.Dlc == 0 || ownsDlc(kind.Dlc);
 
     /// <summary>
     /// The guidance row that sets a built-in piece down in its home after the disaster, at its own map point. It is a

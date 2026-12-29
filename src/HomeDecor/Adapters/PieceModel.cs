@@ -15,11 +15,12 @@ namespace HomeDecor.Adapters;
 
 /// <summary>
 /// Gives each piece its model. Its furniture row names a prefab the game does not have. When the game asks for it, it
-/// gets a copy of the stock wardrobe's prefab with the wardrobe's meshes taken off and the hanging cabinet's meshes put
-/// on. So every part the game looks for on a storage piece is there: the collider, the bar over the piece, the dye
-/// palette. The cabinet's meshes and materials are shared with the stock ones, never changed. Only the dyed copies of
-/// its materials are new: their grey pictures are made from the stock picture while the game runs. If a model cannot
-/// be built, the game gets the stock cabinet prefab, so the piece still works.
+/// gets a copy of a stock prefab, the base, with the base's meshes taken off and the piece's stock meshes put on. So
+/// every part the game looks for is there. For a cabinet the base is the wardrobe: the collider, the bar over the
+/// piece, the dye palette. For a lamp it is a stock wall light, with its light and the switch that turns it on and
+/// off. The meshes and materials are shared with the stock ones, never changed. Only the dyed copies of a cabinet's
+/// materials are new: their grey pictures are made from the stock picture while the game runs. If a model cannot be
+/// built, the game gets the stock prefab the piece shows, so the piece still works.
 /// </summary>
 internal static class PieceModel
 {
@@ -35,7 +36,18 @@ internal static class PieceModel
 
     private static readonly string[] BaseMaps = { "_BaseMap", "_MainTex" };
 
-    private static readonly Look[] Looks = PieceRows.Models.Select(model => new Look(model.ResName, model.Model, model.PivotLift)).ToArray();
+    /// <summary>
+    /// The thinnest a collider gets, in meters. A rug is flat, and a box with no height is hard to pick with the
+    /// mouse.
+    /// </summary>
+    private const float ThinnestCollider = 0.05f;
+
+    /// <summary>How a ceiling lamp lights the room: a bulb just under the lamp that shines all around.</summary>
+    private const float CeilingBulbBelow = 0.05f;
+    private const float CeilingBulbRange = 7f;
+    private const float CeilingBulbIntensity = 2f;
+
+    private static readonly Look[] Looks = PieceRows.Models.Select(model => new Look(model)).ToArray();
 
     private static Action<string> _log = _ => { };
     private static GameObject? _holder;
@@ -43,7 +55,7 @@ internal static class PieceModel
     /// <param name="log">For the model's own lines. A hook that cannot be placed is logged by <paramref name="hooks"/>.</param>
     public static void Apply(PatchKit hooks, Action<string> log)
     {
-        const string ifMissed = "a piece may look like a stock wardrobe";
+        const string ifMissed = "a piece may look like the stock piece it is built on";
 
         _log = log;
 
@@ -66,10 +78,16 @@ internal static class PieceModel
     {
         if (LookAt(__0) is not { } look) return true;
 
-        __result = look.Build?.Get() ?? BattleResource.LoadPrefabWithFallback(look.ScenerySource);
+        __result = look.Build?.Get() ?? StockPrefab(look);
 
         return false;
     }
+
+    /// <summary>The stock prefab a piece shows, or its fallback when that one is missing.</summary>
+    private static GameObject StockPrefab(Look look) =>
+        look.Data.FallbackModel is { } fallback
+            ? BattleResource.LoadPrefabWithFallback(look.ScenerySource) ?? BattleResource.LoadPrefabWithFallback(Folder + fallback)
+            : BattleResource.LoadPrefabWithFallback(look.ScenerySource);
 
     /// <summary>The game preloads every furniture prefab a level uses from its asset bundles, and ours are in none.</summary>
     private static bool SkipPreloadingOurModel(string __1) => LookAt(__1) == null;
@@ -78,12 +96,12 @@ internal static class PieceModel
     {
         if (look.Template != null && !look.Template.WasCollected) return look.Template;
 
-        var wardrobe = BattleResource.LoadPrefabWithFallback(Folder + PieceRows.Wardrobe.Prefab);
-        var cabinet = BattleResource.LoadPrefabWithFallback(look.ScenerySource);
+        var basePrefab = BattleResource.LoadPrefabWithFallback(Folder + look.Data.ModelBase);
+        var (shown, meshName) = Shown(look);
 
-        if (wardrobe == null || cabinet == null)
+        if (basePrefab == null || shown == null)
         {
-            _log($"the prefab {(wardrobe == null ? PieceRows.Wardrobe.Prefab : look.Model)} is missing, so {look.ResName} has no model");
+            _log($"the prefab {(basePrefab == null ? look.Data.ModelBase : look.Data.Model)} is missing, so {look.ResName} has no model");
 
             return null;
         }
@@ -95,21 +113,47 @@ internal static class PieceModel
             Object.DontDestroyOnLoad(_holder);
         }
 
-        var copy = Object.Instantiate(wardrobe, _holder.transform);
+        var copy = Object.Instantiate(basePrefab, _holder.transform);
 
         copy.name = look.ResName;
-        Build(copy, cabinet, look);
+        Build(copy, shown, meshName, look);
         look.Template = copy;
 
         return copy;
     }
 
-    private static void Build(GameObject copy, GameObject cabinet, Look look)
+    /// <summary>
+    /// The stock prefab whose meshes the piece shows, and the one mesh of it to take, or null for all. When the prefab
+    /// or its mesh is missing, the fallback model, all of it.
+    /// </summary>
+    private static (GameObject? Prefab, string? MeshName) Shown(Look look)
+    {
+        var model = BattleResource.LoadPrefabWithFallback(look.ScenerySource);
+        var meshName = look.Data.MeshName;
+
+        if (model != null && (meshName == null || model.GetComponentsInChildren<MeshRenderer>(true).Any(renderer => IsMesh(renderer, meshName)))) return (model, meshName);
+
+        if (look.Data.FallbackModel is not { } fallback) return (model, meshName);
+
+        _log($"{look.Data.Model} {(model == null ? "is missing" : "has no mesh " + meshName)}, so {look.ResName} shows {fallback}");
+
+        return (BattleResource.LoadPrefabWithFallback(Folder + fallback), null);
+    }
+
+    /// <summary>The renderer draws the mesh called <paramref name="meshName"/>, by its object's name or the mesh's.</summary>
+    private static bool IsMesh(MeshRenderer renderer, string meshName)
+    {
+        var filter = renderer.GetComponent<MeshFilter>();
+
+        return renderer.gameObject.name == meshName || (filter != null && filter.sharedMesh != null && filter.sharedMesh.name == meshName);
+    }
+
+    private static void Build(GameObject copy, GameObject shown, string? meshName, Look look)
     {
         var root = copy.transform;
         var layer = copy.GetComponentsInChildren<MeshRenderer>(true).Select(renderer => renderer.gameObject.layer).DefaultIfEmpty(copy.layer).First();
 
-        // Only the wardrobe's meshes go. Everything else on the prefab stays, so the game finds what it looks for.
+        // Only the base's meshes go. Everything else on the prefab stays, so the game finds what it looks for.
         foreach (var renderer in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true)) Object.DestroyImmediate(renderer);
 
         foreach (var renderer in copy.GetComponentsInChildren<MeshRenderer>(true)) Object.DestroyImmediate(renderer);
@@ -126,17 +170,22 @@ internal static class PieceModel
         // The stock cabinet hangs from its pivot. One with its pivot at the bottom is moved down, so its middle is on the spot.
         ours.transform.localPosition = new UnityEngine.Vector3(0f, Placement.MeshOffset(look.PivotLift) / scale.y, 0f);
 
-        var made = CopyMeshes(cabinet.transform, ours.transform, layer);
+        var made = CopyMeshes(shown.transform, ours.transform, layer, meshName);
 
-        if (made.Count == 0) throw new InvalidOperationException(look.Model + " has no meshes to copy");
+        if (made.Count == 0) throw new InvalidOperationException(shown.name + " has no meshes to copy");
+
+        // One mesh taken out of a bigger model sits off to the side of it, so it is moved to the pivot.
+        if (meshName != null) Center(ours.transform, made);
 
         var (worldMin, worldMax) = WorldBounds(made);
 
         foreach (var collider in copy.GetComponentsInChildren<BoxCollider>(true)) (collider.center, collider.size) = Fit(collider.transform, worldMin, worldMax);
 
-        // A hanging cabinet must not stop people walking under it, and the wardrobe's box would sit on the floor below it.
-        foreach (var obstacle in copy.GetComponentsInChildren<NavMeshObstacle>(true))
-            if (!Placement.KeepsObstacle(Surface.Wall)) Object.DestroyImmediate(obstacle);
+        // A hanging piece must not stop people walking under it, and the base's box would sit on the floor below it.
+        if (!look.Data.KeepsObstacle)
+            foreach (var obstacle in copy.GetComponentsInChildren<NavMeshObstacle>(true)) Object.DestroyImmediate(obstacle);
+
+        if (look.Data.IsLamp && look.Data.Surface == Surface.Ceiling) HangBulb(copy, look, worldMin, worldMax);
 
         if (root.Find("HeadBar") is { } bar && bar != null) bar.position = new UnityEngine.Vector3(bar.position.x, worldMax.y + HeadBarAboveTop, bar.position.z);
 
@@ -155,29 +204,73 @@ internal static class PieceModel
         }
         else
         {
-            _log($"the wardrobe prefab has no model animator, so {look.ResName} may not light up when picked");
+            _log($"the prefab {look.Data.ModelBase} has no model animator, so {look.ResName} may not light up when picked");
         }
 
-        SetDyes(copy, look, made);
+        if (look.Data.CanDye) SetDyes(copy, look, made);
+        else ClearDyes(copy);
 
-        _log($"{look.ResName} model built from {look.Model}: {made.Count} meshes, {worldMax.x - worldMin.x:0.00} x {worldMax.y - worldMin.y:0.00} x {worldMax.z - worldMin.z:0.00} m");
+        _log($"{look.ResName} model built from {shown.name} on {look.Data.ModelBase}: {made.Count} meshes, {worldMax.x - worldMin.x:0.00} x {worldMax.y - worldMin.y:0.00} x {worldMax.z - worldMin.z:0.00} m");
+    }
+
+    /// <summary>Moves the meshes so the middle of them is on the pivot of <paramref name="into"/>.</summary>
+    private static void Center(Transform into, List<MeshRenderer> made)
+    {
+        var (worldMin, worldMax) = WorldBounds(made);
+        var middle = into.InverseTransformPoint((worldMin + worldMax) / 2f);
+
+        foreach (var renderer in made) renderer.transform.localPosition -= middle;
     }
 
     /// <summary>
-    /// Hangs a mesh on <paramref name="into"/> for each mesh of the stock cabinet, where it sits in the cabinet. The
-    /// meshes and materials are the stock ones, shared.
+    /// Moves the light of the stock wall light the ceiling lamp is built on to just under the lamp, and makes it shine
+    /// all around. The switch that turns it on and off stays as it is.
     /// </summary>
-    private static List<MeshRenderer> CopyMeshes(Transform cabinet, Transform into, int layer)
+    private static void HangBulb(GameObject copy, Look look, UnityEngine.Vector3 worldMin, UnityEngine.Vector3 worldMax)
+    {
+        var lights = copy.GetComponentsInChildren<Light>(true);
+
+        if (lights.Length == 0) _log($"the prefab {look.Data.ModelBase} has no light, so {look.ResName} will not light up");
+
+        foreach (var light in lights)
+        {
+            light.transform.position = new UnityEngine.Vector3((worldMin.x + worldMax.x) / 2f, worldMin.y - CeilingBulbBelow, (worldMin.z + worldMax.z) / 2f);
+            light.type = LightType.Point;
+            light.range = CeilingBulbRange;
+            light.intensity = CeilingBulbIntensity;
+        }
+    }
+
+    /// <summary>
+    /// Empties the dye palette of a piece that takes no dyes, so the base's dyed materials are never put on its meshes.
+    /// </summary>
+    private static void ClearDyes(GameObject copy)
+    {
+        var palette = copy.GetComponent<FurnitureDyePalette>();
+
+        if (palette == null) return;
+
+        palette.Entries = new Il2CppReferenceArray<FurnitureDyePalette.DyeEntry>(0);
+        palette.Targets = new Il2CppReferenceArray<Renderer>(0);
+    }
+
+    /// <summary>
+    /// Hangs a mesh on <paramref name="into"/> for each mesh of the stock prefab, or only for the one called
+    /// <paramref name="meshName"/>, where it sits in the prefab. The meshes and materials are the stock ones, shared.
+    /// </summary>
+    private static List<MeshRenderer> CopyMeshes(Transform shown, Transform into, int layer, string? meshName)
     {
         var made = new List<MeshRenderer>();
-        var inverse = Quaternion.Inverse(cabinet.rotation);
-        var cabinetScale = cabinet.lossyScale;
+        var inverse = Quaternion.Inverse(shown.rotation);
+        var shownScale = shown.lossyScale;
 
-        foreach (var source in cabinet.GetComponentsInChildren<MeshRenderer>(true))
+        foreach (var source in shown.GetComponentsInChildren<MeshRenderer>(true))
         {
             var filter = source.GetComponent<MeshFilter>();
 
             if (filter == null || filter.sharedMesh == null) continue;
+
+            if (meshName != null && !IsMesh(source, meshName)) continue;
 
             var at = source.transform;
             // Never the stock name: a part with it, at the spot, would look like the scenery cabinet and get hidden.
@@ -185,9 +278,9 @@ internal static class PieceModel
 
             part.layer = layer;
             part.transform.SetParent(into, false);
-            part.transform.localPosition = cabinet.InverseTransformPoint(at.position);
+            part.transform.localPosition = shown.InverseTransformPoint(at.position);
             part.transform.localRotation = inverse * at.rotation;
-            part.transform.localScale = Divide(at.lossyScale, cabinetScale);
+            part.transform.localScale = Divide(at.lossyScale, shownScale);
             part.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
 
             var renderer = part.AddComponent<MeshRenderer>();
@@ -238,7 +331,9 @@ internal static class PieceModel
             max = UnityEngine.Vector3.Max(max, point);
         }
 
-        return ((min + max) / 2f, max - min);
+        var thinnest = new UnityEngine.Vector3(ThinnestCollider, ThinnestCollider, ThinnestCollider);
+
+        return ((min + max) / 2f, UnityEngine.Vector3.Max(max - min, thinnest));
     }
 
     /// <summary>
@@ -436,23 +531,23 @@ internal static class PieceModel
 
     private static UnityEngine.Vector3 Divide(UnityEngine.Vector3 v, UnityEngine.Vector3 by) => new(v.x / by.x, v.y / by.y, v.z / by.z);
 
-    /// <summary>One model: where the game asks for it, the stock cabinet it shows, and the copy once built.</summary>
+    /// <summary>One model: what it is made of, where the game asks for it, the stock prefab it shows, and the copy once built.</summary>
     private sealed class Look
     {
-        public Look(string resName, string model, float pivotLift)
+        public Look(PieceLook data)
         {
-            ResName = resName;
-            Model = model;
-            PivotLift = pivotLift;
-            Path = Folder + resName;
-            ScenerySource = Folder + model;
+            Data = data;
+            Path = Folder + data.ResName;
+            ScenerySource = Folder + data.Model;
         }
 
-        public string ResName { get; }
+        public PieceLook Data { get; }
 
-        public string Model { get; }
+        public string ResName => Data.ResName;
 
-        public float PivotLift { get; }
+        public string Model => Data.Model;
+
+        public float PivotLift => Data.PivotLift;
 
         public string Path { get; }
 

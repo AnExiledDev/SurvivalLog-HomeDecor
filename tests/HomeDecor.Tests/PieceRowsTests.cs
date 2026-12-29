@@ -11,6 +11,8 @@ public class PieceRowsTests
 
     public static IEnumerable<object[]> BuiltInParts => PieceRows.BuiltIns.Select(kind => new object[] { kind.Part });
 
+    public static IEnumerable<object[]> BagParts => PieceRows.All.Where(kind => kind.HasBag).Select(kind => new object[] { kind.Part });
+
     private static PieceKind Kind(string part) => PieceRows.All.Single(kind => kind.Part == part);
 
     private static PiecePlan Plan(PieceKind kind, PieceSettings? settings = null, (int, int)? bag = null)
@@ -29,10 +31,11 @@ public class PieceRowsTests
     [Fact]
     public void TheIdsAreTheOnesHandedOut()
     {
-        Assert.Equal(new[] { 995001, 995002 }, PieceRows.Crafted.Select(kind => kind.Ids.Furniture));
-        Assert.Equal(new[] { 995001, 995002 }, PieceRows.Crafted.Select(kind => kind.Ids.Item));
-        Assert.Equal(new[] { 99501, 99502 }, PieceRows.Crafted.Select(kind => kind.Ids.Recipe));
-        Assert.Equal(new[] { 100995001, 100995002 }, PieceRows.Crafted.Select(kind => kind.Ids.Action));
+        Assert.Equal(new[] { 995001, 995002, 995003, 995004, 995005, 995006, 995007 }, PieceRows.Crafted.Select(kind => kind.Ids.Furniture));
+        Assert.Equal(new[] { 995001, 995002, 995003, 995004, 995005, 995006, 995007 }, PieceRows.Crafted.Select(kind => kind.Ids.Item));
+        Assert.Equal(new[] { 99501, 99502, 99503, 99504, 99505, 99506, 99507 }, PieceRows.Crafted.Select(kind => kind.Ids.Recipe));
+        Assert.Equal(new[] { 100995001, 100995002, 100995003, 100995004, 100995005, 100995006, 100995007 }, PieceRows.Crafted.Select(kind => kind.Ids.Action));
+        Assert.Equal(new[] { 995003, 995004, 995005, 995006, 995007 }, new[] { PieceRows.WallLight, PieceRows.CeilingLamp, PieceRows.Rug, PieceRows.FramedPicture, PieceRows.StringLights }.Select(kind => kind.Ids.Furniture));
         Assert.Equal(new[] { 995101, 995102, 995103, 995104, 995105 }, PieceRows.BuiltIns.Select(kind => kind.Ids.Furniture));
         Assert.All(PieceRows.All, kind =>
         {
@@ -54,6 +57,124 @@ public class PieceRowsTests
         Assert.Equal((8, 6), (PieceRows.WideWallCabinet.Defaults.BagWidth, PieceRows.WideWallCabinet.Defaults.BagHeight));
         Assert.Equal((6, 4), (PieceRows.SmallWallCabinet.Defaults.BagWidth, PieceRows.SmallWallCabinet.Defaults.BagHeight));
         Assert.All(PieceRows.BuiltIns, kind => Assert.Equal(kind.Scenery!.Model, kind.Model));
+    }
+
+    [Fact]
+    public void EachNewPieceShowsTheModelItWasAskedFor()
+    {
+        Assert.Equal("P_WallLight_003_S1_M01", PieceRows.WallLight.Model);
+        Assert.Equal("P_ChandelierLight_001_S1_M01", PieceRows.CeilingLamp.Model);
+        Assert.Equal("P_Carpet_012_S1_M01", PieceRows.Rug.Model);
+        Assert.Equal("P_WallPictures_006_S1_M01", PieceRows.FramedPicture.Model);
+        Assert.Equal("P_XmasM3D_TreeLightsDeco01_Broken", PieceRows.StringLights.Model);
+    }
+
+    // Floor Plan places a piece by its surface. Without Floor Plan, the slot type picks the stock spots it fits.
+    [Fact]
+    public void EachPieceGoesOnItsSurfaceAndFitsAStockSpot()
+    {
+        Assert.Equal(new[] { Surface.Wall, Surface.Wall, Surface.Wall, Surface.Ceiling, Surface.Floor, Surface.Wall, Surface.Any }, PieceRows.Crafted.Select(kind => kind.Surface));
+        Assert.All(PieceRows.BuiltIns, kind => Assert.Equal(Surface.Wall, kind.Surface));
+        Assert.All(PieceRows.All.Where(kind => kind != PieceRows.Rug), kind => Assert.Equal(PieceRows.WallSlot, Field(Furniture(kind), "SlotType")));
+        Assert.Equal(PieceRows.FloorSlot, Field(Furniture(PieceRows.Rug), "SlotType"));
+    }
+
+    // A save without the mod holds the stock piece instead. One with a guidance row would stop the game setting down
+    // its own copy of that piece in a home.
+    [Theory]
+    [InlineData("WideWallCabinet", 10004)]
+    [InlineData("SmallWallCabinet", 10004)]
+    [InlineData("HomeGroundCabinet", 10004)]
+    [InlineData("WallLight", 64000)]
+    [InlineData("CeilingLamp", 64000)]
+    [InlineData("Rug", 70005)]
+    [InlineData("FramedPicture", 9310)]
+    [InlineData("StringLights", 9310)]
+    public void EachPieceIsSavedAsAStockPieceWithNoGuidanceRow(string part, int twin)
+    {
+        Assert.Equal(twin, Kind(part).SavedAs.Ids.Furniture);
+    }
+
+    // People must be able to walk over the rug, and it is only a decoration. The Yoga Mat it is copied from lets people
+    // do yoga on it, and a mat or bed row lets them sleep or rest.
+    [Fact]
+    public void TheRugOffersNothingToDoOnIt()
+    {
+        var functions = (int[])Field(Furniture(PieceRows.Rug), "FurnitureFunc");
+        var sleepOrYoga = new[] { 2, 4, 9, 35, 51, 300, 304, 314, 400, 1105, 1708, 1709, 1714, 1800, 1801, 1842, 48709, 48750 };
+
+        Assert.Empty(functions);
+        Assert.Empty(functions.Intersect(sleepOrYoga));
+        Assert.True(PieceRows.Rug.IsWalkedOver);
+        Assert.False(Placement.KeepsObstacle(PieceRows.Rug));
+    }
+
+    [Fact]
+    public void ThePictureAndStringLightsOfferNothingToDo()
+    {
+        Assert.Empty((int[])Field(Furniture(PieceRows.FramedPicture), "FurnitureFunc"));
+        Assert.Empty((int[])Field(Furniture(PieceRows.StringLights), "FurnitureFunc"));
+    }
+
+    // A lamp is turned on and off with the stock lamp buttons, and the game takes its power every tick.
+    [Theory]
+    [InlineData("WallLight")]
+    [InlineData("CeilingLamp")]
+    public void ALampUsesPowerAndHasTheSwitch(string part)
+    {
+        var kind = Kind(part);
+        var furniture = Furniture(kind, kind.Defaults with { PowerUse = 5 });
+
+        Assert.True(kind.IsLamp);
+        Assert.Equal(new[] { PieceRows.TurnOn, PieceRows.TurnOff }, (int[])Field(furniture, "FurnitureFunc"));
+        Assert.Equal((true, PieceRows.UsesPower, 5), ((bool)Field(furniture, "IsElectrical"), (int)Field(furniture, "ElectricalType"), (int)Field(furniture, "PowerCost")));
+        Assert.Equal(PieceRows.LampBase, kind.ModelBase);
+    }
+
+    [Fact]
+    public void OnlyTheLampsUsePower()
+    {
+        Assert.Equal(new[] { PieceRows.WallLight, PieceRows.CeilingLamp }, PieceRows.All.Where(kind => kind.IsLamp));
+        Assert.All(PieceRows.All.Where(kind => !kind.IsLamp), kind => Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "PowerCost"));
+        Assert.Equal((1, 2), (PieceRows.WallLight.Defaults.PowerUse, PieceRows.CeilingLamp.Defaults.PowerUse));
+    }
+
+    // The stock rows the new pieces copy name a work spot in their model ("Pos"), which the mod's model does not have.
+    [Fact]
+    public void PeopleWorkAtTheNewPiecesThemselves()
+    {
+        Assert.All(PieceRows.All.Where(kind => kind.SavedAs != PieceRows.Wardrobe), kind => Assert.Equal("", Field(Furniture(kind), "ActionPos")));
+        Assert.All(PieceRows.All.Where(kind => kind.SavedAs == PieceRows.Wardrobe), kind => Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "ActionPos"));
+    }
+
+    // The String Lights use the Christmas DLC's model. Without the DLC they are not offered, but placed ones still load.
+    [Fact]
+    public void TheStringLightsAreOfferedOnlyWithTheChristmasDlc()
+    {
+        Assert.False(PieceRows.IsOffered(PieceRows.StringLights, _ => false));
+        Assert.True(PieceRows.IsOffered(PieceRows.StringLights, dlc => dlc == PieceRows.ChristmasDlc));
+        Assert.False(PieceRows.IsOffered(PieceRows.StringLights, dlc => dlc != PieceRows.ChristmasDlc));
+        Assert.All(PieceRows.All.Where(kind => kind != PieceRows.StringLights), kind => Assert.True(PieceRows.IsOffered(kind, _ => false)));
+    }
+
+    [Fact]
+    public void APieceNotOfferedKeepsItsPackageAndFurnitureButHasNoRecipe()
+    {
+        var kind = PieceRows.StringLights;
+        var plan = PieceRows.Plan(kind, MaterialList.Standard(kind.Defaults.Materials), kind.Defaults, (0, 0), isOffered: false);
+
+        Assert.DoesNotContain(plan.Rows, row => row.Table == Table.Recipe);
+        Assert.Single(plan.Rows, row => row.Table == Table.Item && row.Id == kind.Ids.Item);
+        Assert.Single(plan.Rows, row => row.Table == Table.Furniture && row.Id == kind.Ids.Furniture);
+        Assert.Contains(Plan(kind).Rows, row => row.Table == Table.Recipe);
+    }
+
+    // A model that cannot be loaded shows the picture instead, so a String Lights piece never turns invisible.
+    [Fact]
+    public void TheStringLightsFallBackToThePicture()
+    {
+        Assert.Equal(PieceRows.FramedPicture.Model, PieceRows.StringLights.FallbackModel);
+        Assert.Equal("G_XmasM3D_StringLights", PieceRows.StringLights.MeshName);
     }
 
     // The game follows recipe -> package -> unpack action -> effect, and package -> furniture. One wrong link makes a
@@ -96,16 +217,17 @@ public class PieceRowsTests
         });
     }
 
-    // From the Data Dump: the stock Wardrobe.
+    // From the Data Dump: the furniture row is the stock piece it is saved as, the package rows are the Wardrobe's.
     [Theory]
     [MemberData(nameof(Parts))]
-    public void EachPieceIsCopiedFromTheWardrobe(string part)
+    public void EachPieceIsCopiedFromItsTwinAndItsPackageFromTheWardrobe(string part)
     {
         var kind = Kind(part);
         var plan = Plan(kind);
 
-        Assert.Equal(10004, Row(plan, Table.Furniture, kind.Ids.Furniture).CopyFrom);
-        Assert.Equal(110004, Row(plan, Table.Bag, kind.Ids.Furniture).CopyFrom);
+        Assert.Equal(kind.SavedAs.Ids.Furniture, Row(plan, Table.Furniture, kind.Ids.Furniture).CopyFrom);
+
+        if (kind.HasBag) Assert.Equal(110004, Row(plan, Table.Bag, kind.Ids.Furniture).CopyFrom);
 
         if (!kind.IsCrafted) return;
 
@@ -134,14 +256,20 @@ public class PieceRowsTests
         Assert.Equal(rows.Count, rows.Distinct().Count());
     }
 
+    // Only the cabinets hold things. A bag row for anything else would give it storage the twin does not have.
     [Fact]
-    public void EveryPieceGoesOnAWall()
+    public void OnlyTheCabinetsHaveStorage()
     {
-        Assert.All(PieceRows.All, kind => Assert.Equal(4, Field(Furniture(kind), "SlotType")));
+        Assert.All(PieceRows.All, kind => Assert.Equal(kind.SavedAs == PieceRows.Wardrobe, kind.HasBag));
+        Assert.All(PieceRows.All.Where(kind => !kind.HasBag), kind =>
+        {
+            Assert.DoesNotContain(Plan(kind).Rows, row => row.Table == Table.Bag);
+            Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "BagId");
+        });
     }
 
     [Theory]
-    [MemberData(nameof(Parts))]
+    [MemberData(nameof(BagParts))]
     public void TheStorageSizeWrittenIsTheSizeOfThePiecesOwnBag(string part)
     {
         var kind = Kind(part);
@@ -224,16 +352,19 @@ public class PieceRowsTests
         }
     }
 
-    // The DLL ships no game pictures: every piece points at the game's wall cupboard icon.
+    // The DLL ships no game pictures: every piece points at an icon the game has. The cabinets use the wall cupboard's.
     [Theory]
     [MemberData(nameof(Parts))]
-    public void EveryPieceUsesTheStockIcon(string part)
+    public void EveryPieceUsesAStockIcon(string part)
     {
         var kind = Kind(part);
 
-        Assert.Equal(PieceRows.StockIcon, Field(Furniture(kind), "ICON"));
+        Assert.Equal(kind.WebIcon, Field(Furniture(kind), "ICON"));
+        Assert.StartsWith("../../Res/Furniture/UI_Item_Icon_", kind.WebIcon);
 
-        if (kind.IsCrafted) Assert.Equal(PieceRows.StockIcon, Field(Row(Plan(kind), Table.Item, kind.Ids.Item), "WebIcon"));
+        if (kind.SavedAs == PieceRows.Wardrobe) Assert.Equal(PieceRows.StockIcon, kind.WebIcon);
+
+        if (kind.IsCrafted) Assert.Equal(kind.WebIcon, Field(Row(Plan(kind), Table.Item, kind.Ids.Item), "WebIcon"));
     }
 
     [Theory]
@@ -249,8 +380,8 @@ public class PieceRowsTests
 
         Assert.Equal(new[] { $"Furniture {kind.Ids.Furniture} is already used by the game" },
             PieceRows.Problems(plan, (table, id) => IsStock(table, id) || (table == Table.Furniture && id == kind.Ids.Furniture) ? Slot.Stock : Slot.Empty, _ => null));
-        Assert.Equal(new[] { $"Furniture {kind.Copied.Ids.Furniture}, the row to copy, is missing" },
-            PieceRows.Problems(plan, (table, id) => IsStock(table, id) && !(table == Table.Furniture && id == kind.Copied.Ids.Furniture) ? Slot.Stock : Slot.Empty, _ => null));
+        Assert.Equal(new[] { $"Furniture {kind.SavedAs.Ids.Furniture}, the row to copy, is missing" },
+            PieceRows.Problems(plan, (table, id) => IsStock(table, id) && !(table == Table.Furniture && id == kind.SavedAs.Ids.Furniture) ? Slot.Stock : Slot.Empty, _ => null));
     }
 
     [Fact]

@@ -13,12 +13,13 @@ public sealed record RowIds(int Item, int Furniture, int Recipe, int Action, int
 /// </summary>
 public sealed record StockPiece(RowIds Ids, int DyedItem, int DyedRecipe, string Prefab);
 
-/// <summary>Where a piece goes. Only Wall is used now; the others are for later pieces.</summary>
+/// <summary>Where a piece goes. Any is a wall, a floor or a ceiling.</summary>
 public enum Surface
 {
     Wall,
     Floor,
     Ceiling,
+    Any,
 }
 
 /// <summary>A point in the world, in meters.</summary>
@@ -43,14 +44,18 @@ public readonly record struct Point(float X, float Y, float Z)
 /// </summary>
 public sealed record ScenerySpot(string Model, Point Pivot, float Turn, int MapPoint, int Home);
 
-/// <summary>What the player sets for one crafted piece. Materials is written as id:count pairs, "20106:2, 20376:1".</summary>
+/// <summary>
+/// What the player sets for one crafted piece. Materials is written as id:count pairs, "20106:2, 20376:1". PowerUse
+/// counts only for a lamp.
+/// </summary>
 public sealed record PieceSettings(
     string Materials,
     int CraftLevel,
     int ShopPrice,
     int ShopStock,
     int BagWidth = 0,
-    int BagHeight = 0);
+    int BagHeight = 0,
+    int PowerUse = 0);
 
 /// <summary>
 /// One piece the mod adds: its own ids, model and text. A crafted piece has a recipe, a package and settings of its
@@ -74,10 +79,20 @@ public sealed record PieceKind
 
     public RowIds Ids { get; init; } = new(0, 0, 0, 0, 0);
 
-    /// <summary>The stock piece its rows are copied from and a save writes in its place.</summary>
+    /// <summary>The stock piece its package, recipe and unpack rows are copied from.</summary>
     public StockPiece Copied { get; init; } = PieceRows.Wardrobe;
 
-    public StockPiece SavedAs => Copied;
+    private readonly StockPiece? _savedAs;
+
+    /// <summary>
+    /// The stock piece a save writes in its place, and Uninstall prep turns its package and purchases into. Its
+    /// furniture row is the one the piece's own is copied from. The same as <see cref="Copied"/> unless set.
+    /// </summary>
+    public StockPiece SavedAs
+    {
+        get => _savedAs ?? Copied;
+        init => _savedAs = value;
+    }
 
     /// <summary>The kind of spot it goes in, from Config_SlotType: 4 is on a wall.</summary>
     public int SlotType { get; init; } = PieceRows.WallSlot;
@@ -96,8 +111,38 @@ public sealed record PieceKind
     /// </summary>
     public float PivotLift { get; init; }
 
+    /// <summary>
+    /// The stock prefab the model is built on. It keeps everything but the meshes: the collider, the bar over the
+    /// piece, and for a lamp its light and the switch that turns it on and off.
+    /// </summary>
+    public string ModelBase { get; init; } = PieceRows.Wardrobe.Prefab;
+
+    /// <summary>The one mesh of <see cref="Model"/> the piece shows, or null for all of them.</summary>
+    public string? MeshName { get; init; }
+
+    /// <summary>The stock prefab the piece shows when <see cref="Model"/> cannot be loaded, or null for none.</summary>
+    public string? FallbackModel { get; init; }
+
     /// <summary>Takes the game's eight dyes.</summary>
     public bool CanDye { get; init; } = true;
+
+    /// <summary>Has coloured packages to craft: a crafted piece that takes the dyes.</summary>
+    public bool HasDyedPackages => IsCrafted && CanDye;
+
+    /// <summary>Lights up while the home has power, and has the Turn On and Turn Off buttons of a stock lamp.</summary>
+    public bool IsLamp { get; init; }
+
+    /// <summary>Lies flat on the floor, so people walk over it.</summary>
+    public bool IsWalkedOver { get; init; }
+
+    /// <summary>
+    /// The furniture functions it offers (Config_FurnitureFunc), or null to keep the ones of the stock row it is copied
+    /// from.
+    /// </summary>
+    public IReadOnlyList<int>? Functions { get; init; }
+
+    /// <summary>The DLC it needs to be crafted or sold (Config_Dlc), or 0 for none.</summary>
+    public int Dlc { get; init; }
 
     /// <summary>The crafted piece a built-in one takes its storage, price and what it gives back from. Null for a crafted piece.</summary>
     public PieceKind? Like { get; init; }
@@ -123,8 +168,8 @@ public sealed record PieceKind
 
     public PieceSettings Defaults { get; init; } = new("", 0, 0, 0);
 
-    /// <summary>Where the web UI finds the icon. Every piece uses the wall cupboard icon from the game.</summary>
-    public string WebIcon => PieceRows.StockIcon;
+    /// <summary>Where the web UI finds the icon. The cabinets use the game's wall cupboard icon.</summary>
+    public string WebIcon { get; init; } = PieceRows.StockIcon;
 
     public string Key(string part) => $"HomeDecor_{Part}_{part}";
 

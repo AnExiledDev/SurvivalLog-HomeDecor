@@ -42,8 +42,10 @@ internal sealed class PieceTables
     private HashSet<IntPtr> _ours = new();
     private readonly HashSet<IntPtr> _ourGuidance = new();
     private int _appliedVersion = -1;
+    private bool? _appliedOwned;
     private readonly WakeGate _gate = new(RetrySeconds);
     private readonly HashSet<string> _loggedSizes = new();
+    private readonly HashSet<int> _loggedDlc = new();
 
     public PieceTables(Action<string> log)
     {
@@ -79,13 +81,34 @@ internal sealed class PieceTables
 
         var version = CurrentSettings.Version;
 
-        if (!isForced && version == _appliedVersion && _seen.AsSpan().SequenceEqual(_applied)) return !isDyeableStale;
+        var ownsChristmas = OwnsDlc(PieceRows.ChristmasDlc);
+
+        if (!isForced && version == _appliedVersion && ownsChristmas == _appliedOwned && _seen.AsSpan().SequenceEqual(_applied)) return !isDyeableStale;
 
         _seen.CopyTo(_applied, 0);
         _appliedVersion = version;
+        _appliedOwned = ownsChristmas;
         Write(config, tables, text, CurrentSettings.Current);
 
         return false;
+    }
+
+    /// <summary>
+    /// Whether the player has this DLC. The game asks Steam once and keeps the answer, and asks again when a run starts
+    /// or a DLC is installed. If the game cannot be asked, the answer is no.
+    /// </summary>
+    private bool OwnsDlc(int dlc)
+    {
+        try
+        {
+            return DlcEntitlement.IsOwned(dlc);
+        }
+        catch (Exception ex)
+        {
+            if (_loggedDlc.Add(dlc)) _log($"could not tell whether DLC {dlc} is owned, so its pieces are not offered: {ex.Message}");
+
+            return false;
+        }
     }
 
     private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<PieceSettings> settings)
@@ -120,14 +143,15 @@ internal sealed class PieceTables
             var materials = PieceChoices.MaterialsOf(choices, kind);
             var wanted = CurrentSettings.Of(kind);
             var bag = BagSize(agents, kind, wanted);
-            var plan = PieceRows.Plan(kind, materials, wanted, bag);
+            var isOffered = PieceRows.IsOffered(kind, OwnsDlc);
+            var plan = PieceRows.Plan(kind, materials, wanted, bag, isOffered);
             var problems = PieceRows.Problems(plan.Rows, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list));
 
             if (problems.Count > 0)
             {
                 foreach (var reason in problems) _log($"cannot add the {kind.Name}: {reason}");
 
-                _log($"any {kind.Name} in a save loads as a stock wardrobe, and stays one once you save");
+                _log($"any {kind.Name} in a save loads as the stock piece it is saved as (furniture {kind.SavedAs.Ids.Furniture}), and stays one once you save");
                 skipped.Add(kind);
 
                 continue;
@@ -139,7 +163,10 @@ internal sealed class PieceTables
             foreach (var reason in views[row.Table].Write(row, _ours))
                 _log($"{kind.Name} field not set: {reason}");
 
-            if (kind.IsCrafted) WriteDyed(kind, materials, views, recipes, text);
+            // Without the DLC its model comes from, the piece cannot be crafted. Ones already placed still load.
+            if (kind.IsCrafted && !isOffered) views[Table.Recipe].Remove(kind.Ids.Recipe, _ours);
+
+            if (kind.HasDyedPackages) WriteDyed(kind, materials, views, recipes, text);
 
             LogSize(kind, bag);
             written.Add(kind);
@@ -157,16 +184,19 @@ internal sealed class PieceTables
         // The coloured recipe lookups rebuild themselves when this is empty.
         config._dyedRecipeToBase = null;
 
-        var crafted = written.Where(kind => kind.IsCrafted).Select(kind => (Kind: kind, Stock: CurrentSettings.Of(kind).ShopStock)).ToList();
+        // A piece that cannot be crafted without its DLC is not sold either.
+        var crafted = written.Where(kind => kind.IsCrafted).Select(kind => (Kind: kind, Stock: PieceRows.IsOffered(kind, OwnsDlc) ? CurrentSettings.Of(kind).ShopStock : 0)).ToList();
 
         Step("shop lists", () => AddToShops(tables.Shops, crafted));
         ShopStock.Restock(crafted.Select(pair => (pair.Kind.Ids.Furniture, pair.Stock)).ToList());
 
-        foreach (var kind in written.Where(kind => kind.IsCrafted))
+        foreach (var (kind, stock) in crafted)
         {
             var wanted = CurrentSettings.Of(kind);
+            var power = kind.IsLamp ? $", power use {wanted.PowerUse}" : "";
+            var recipe = PieceRows.IsOffered(kind, OwnsDlc) ? $"recipe {kind.Ids.Recipe}" : $"no recipe and no shop stock without DLC {kind.Dlc}";
 
-            _log($"{kind.Name} added: item {kind.Ids.Item}, furniture {kind.Ids.Furniture}, recipe {kind.Ids.Recipe}, Production level {wanted.CraftLevel}, materials {MaterialText(PieceChoices.MaterialsOf(choices, kind))}, price {wanted.ShopPrice}, stock {wanted.ShopStock}");
+            _log($"{kind.Name} added: item {kind.Ids.Item}, furniture {kind.Ids.Furniture}, {recipe}, Production level {wanted.CraftLevel}, materials {MaterialText(PieceChoices.MaterialsOf(choices, kind))}, price {wanted.ShopPrice}, stock {stock}{power}");
         }
     }
 
@@ -254,9 +284,9 @@ internal sealed class PieceTables
         [Table.Bag] = new TableView<Config_Bag>(tables.Bags!, () => new Config_Bag()),
     };
 
-    /// <summary>A piece's own row ids, and those of its coloured packages when it is crafted.</summary>
+    /// <summary>A piece's own row ids, and those of its coloured packages when it has them.</summary>
     private static IEnumerable<RowIds> IdsOf(PieceKind kind) =>
-        kind.IsCrafted ? Dyes.All.Select(dye => Dyes.Ids(kind, dye)).Prepend(kind.Ids) : new[] { kind.Ids };
+        kind.HasDyedPackages ? Dyes.All.Select(dye => Dyes.Ids(kind, dye)).Prepend(kind.Ids) : new[] { kind.Ids };
 
     /// <summary>
     /// Writes a piece's coloured packages, one for each dye whose stock rows are there to copy. A dye that cannot
@@ -472,6 +502,9 @@ internal sealed class PieceTables
 
         /// <summary>Writes the row, over our own row at its id when there is one, and returns the fields that could not be set.</summary>
         List<string> Write(RowPlan plan, HashSet<IntPtr> ours);
+
+        /// <summary>Takes our row at this id out of the table. A stock row there is left alone.</summary>
+        void Remove(int id, HashSet<IntPtr> ours);
     }
 
     private sealed class TableView<T> : ITableView where T : Il2CppObjectBase

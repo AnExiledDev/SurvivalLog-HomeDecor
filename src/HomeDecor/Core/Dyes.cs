@@ -55,12 +55,12 @@ public static class Dyes
         return new RowIds(item, piece.Ids.Furniture, piece.DyedRecipe + dye.Slot - 1, 100000000 + item, 100000000 + item);
     }
 
-    /// <summary>The dye a coloured package of any crafted piece is in, with that piece, or null for any other item.</summary>
+    /// <summary>The dye a coloured package of any piece is in, with that piece, or null for any other item.</summary>
     public static (PieceKind Kind, Dye Dye)? OfPackage(int item, IReadOnlyList<PieceKind> kinds)
     {
         foreach (var kind in kinds)
         {
-            if (!kind.IsCrafted) continue;
+            if (!kind.HasDyedPackages) continue;
 
             foreach (var dye in All)
                 if (Ids(kind, dye).Item == item) return (kind, dye);

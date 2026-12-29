@@ -15,17 +15,17 @@ public class SaveTwinTests
 
     private static SaveTwin.Fields Placed(PieceKind kind) => new() { AgentConfigId = kind.Ids.Furniture };
 
-    // Without the mod the game must find an id it knows, or the save does not load. The Wardrobe has no guidance row,
+    // Without the mod the game must find an id it knows, or the save does not load. No twin has a guidance row,
     // so a save holding one never stops the game setting down a piece of its own.
     [Theory]
     [MemberData(nameof(Parts))]
-    public void APlacedPieceIsSavedAsAWardrobeAndComesBackAsItself(string part)
+    public void APlacedPieceIsSavedAsItsTwinAndComesBackAsItself(string part)
     {
         var kind = Kind(part);
         var save = Placed(kind);
 
         Assert.True(SaveTwin.ToStock(ref save, Kinds));
-        Assert.Equal(Wardrobe, save.AgentConfigId);
+        Assert.Equal(kind.SavedAs.Ids.Furniture, save.AgentConfigId);
         Assert.StartsWith(SaveTwin.MarkerStart, save.Name);
 
         Assert.True(SaveTwin.FromStock(ref save, Kinds));
@@ -42,7 +42,7 @@ public class SaveTwinTests
 
         SaveTwin.ToStock(ref save, Kinds);
 
-        Assert.Equal((7, Wardrobe), (save.AgentConfigId, save.BagFurnitureConfigId));
+        Assert.Equal((7, kind.SavedAs.Ids.Furniture), (save.AgentConfigId, save.BagFurnitureConfigId));
 
         SaveTwin.FromStock(ref save, Kinds);
 
@@ -81,14 +81,14 @@ public class SaveTwinTests
         Assert.Equal((7, 5), (save.HeldWidth, save.HeldHeight));
     }
 
-    // Every piece is saved as the Wardrobe, so the marker alone says which one comes back.
+    // Many pieces share a twin, so the marker alone says which one comes back.
     [Fact]
     public void NoMarkerIsReadAsAnotherPieces()
     {
         foreach (var kinds in new[] { Kinds, Kinds.Reverse().ToList() })
         foreach (var kind in Kinds)
         {
-            var save = new SaveTwin.Fields { AgentConfigId = Wardrobe, Name = kind.SaveMarker + "a" };
+            var save = new SaveTwin.Fields { AgentConfigId = kind.SavedAs.Ids.Furniture, Name = kind.SaveMarker + "a" };
 
             Assert.True(SaveTwin.FromStock(ref save, kinds));
             Assert.Equal(kind.Ids.Furniture, save.AgentConfigId);
@@ -188,5 +188,38 @@ public class SaveTwinTests
 
         Assert.True(SaveTwin.FromStock(ref save, SaveTwin.Loadable(Kinds, new[] { PieceRows.GirlHome })));
         Assert.Equal(kind.Ids.Furniture, save.AgentConfigId);
+    }
+
+    // The picture and the String Lights are both saved as a Collage Photo Frame, and each must come back as itself.
+    [Fact]
+    public void TwoPiecesWithOneTwinEachComeBackAsThemselves()
+    {
+        var picture = Placed(PieceRows.FramedPicture);
+        var lights = Placed(PieceRows.StringLights);
+
+        SaveTwin.ToStock(ref picture, Kinds);
+        SaveTwin.ToStock(ref lights, Kinds);
+
+        Assert.Equal((9310, 9310), (picture.AgentConfigId, lights.AgentConfigId));
+
+        SaveTwin.FromStock(ref picture, Kinds);
+        SaveTwin.FromStock(ref lights, Kinds);
+
+        Assert.Equal((PieceRows.FramedPicture.Ids.Furniture, PieceRows.StringLights.Ids.Furniture), (picture.AgentConfigId, lights.AgentConfigId));
+    }
+
+    // A real LED Light, Yoga Mat or Collage Photo Frame has no marker and stays what it is.
+    [Theory]
+    [InlineData(64000)]
+    [InlineData(70005)]
+    [InlineData(9310)]
+    public void ARealStockTwinStaysItself(int stock)
+    {
+        var save = new SaveTwin.Fields { AgentConfigId = stock };
+
+        Assert.False(SaveTwin.ToStock(ref save, Kinds));
+        Assert.False(SaveTwin.FromStock(ref save, Kinds));
+        Assert.Equal(stock, save.AgentConfigId);
+        Assert.Null(SaveTwin.PlacedPiece(save, Kinds));
     }
 }

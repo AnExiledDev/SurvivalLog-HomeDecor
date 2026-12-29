@@ -8,16 +8,16 @@ using ExiledToolkit.Game;
 namespace HomeDecor.Adapters;
 
 /// <summary>
-/// Saves each piece as a stock wardrobe and turns it back on load (see <see cref="SaveTwin"/>). The furniture and
+/// Saves each piece as its stock twin and turns it back on load (see <see cref="SaveTwin"/>). The furniture and
 /// packed furniture saves are hooked after they write their ids. The load is hooked where the game gathers a chapter's
 /// saves before it creates them. Moving furniture between chapters clones a save without its name, so the clone gets
 /// the marker back. AgentManager.SaveGame keeps the chapter's list from the last load when no agent is alive at all,
-/// and that list holds the pieces as loaded, so they are turned back into wardrobes there. Every target was checked in
+/// and that list holds the pieces as loaded, so they are turned into stock pieces there. Every target was checked in
 /// GameAssembly.dll: no relative jump or call in its first 14 bytes.
 /// </summary>
 internal static class SavePatches
 {
-    private const string IfMissed = "pieces may not save as stock wardrobes";
+    private const string IfMissed = "pieces may not save as stock pieces";
 
     private static PatchKit? _hooks;
 
@@ -45,7 +45,7 @@ internal static class SavePatches
         }
         catch (Exception ex)
         {
-            _hooks?.Fail("saving a piece as a stock wardrobe", ex);
+            _hooks?.Fail("saving a piece as a stock piece", ex);
         }
     }
 
@@ -57,7 +57,7 @@ internal static class SavePatches
         }
         catch (Exception ex)
         {
-            _hooks?.Fail("saving a piece as a stock wardrobe", ex);
+            _hooks?.Fail("saving a piece as a stock piece", ex);
         }
     }
 
@@ -72,8 +72,8 @@ internal static class SavePatches
     }
 
     /// <summary>
-    /// After a normal save every entry is a fresh one that is already a wardrobe, so nothing changes. When SaveGame kept
-    /// the list from the last load instead, its pieces become wardrobes here. Their things are not loaded, so no size is
+    /// After a normal save every entry is a fresh one that is already a stock piece, so nothing changes. When SaveGame kept
+    /// the list from the last load instead, its pieces become stock pieces here. Their things are not loaded, so no size is
     /// written.
     /// </summary>
     private static void ChapterAsStock(SaveChildData __0, int __1)
@@ -89,13 +89,13 @@ internal static class SavePatches
         }
         catch (Exception ex)
         {
-            _hooks?.Fail("saving a piece as a stock wardrobe", ex);
+            _hooks?.Fail("saving a piece as a stock piece", ex);
         }
     }
 
     /// <summary>
     /// Reads how much room each saved piece's things need, writes the rows with grids that big, then turns the marked
-    /// wardrobes back into pieces. A piece whose rows could not be written stays a wardrobe, with its marker kept.
+    /// stock pieces back into ours. A piece whose rows could not be written stays a stock piece, with its marker kept.
     /// The rows go in here because a new game's first start and every load pass through this before any furniture is
     /// created.
     /// </summary>

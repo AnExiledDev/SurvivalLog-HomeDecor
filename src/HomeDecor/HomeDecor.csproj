@@ -37,7 +37,7 @@
   <!-- What the Mod Manager's Mods screen shows about this mod. -->
   <ItemGroup>
     <AssemblyMetadata Include="ModManager.Name" Value="Home Decor&#10;家居装饰" />
-    <AssemblyMetadata Include="ModManager.Description" Value="The cabinets on the walls of your home become real furniture. Move them, take them down, dye them and keep things in them. Craft more at the workbench.&#10;家里墙上的吊柜变成真正的家具。可以移动、拆下、染色，也能在里面放东西。还能在工作台做更多。" />
+    <AssemblyMetadata Include="ModManager.Description" Value="The cabinets on the walls of your home become real furniture you can move, take down, dye and fill. Craft more cabinets, lamps that light up, a rug, a framed picture and string lights at the workbench.&#10;家里墙上的吊柜变成真正的家具，可以移动、拆下、染色，也能在里面放东西。还能在工作台做更多吊柜，以及会亮的灯、地毯、装饰画和串灯。" />
     <AssemblyMetadata Include="ModManager.Author" Value="AnExiledDev" />
     <AssemblyMetadata Include="ModManager.Category" Value="Gameplay" />
     <AssemblyMetadata Include="ModManager.GameVersion" Value="1.3.25706" />

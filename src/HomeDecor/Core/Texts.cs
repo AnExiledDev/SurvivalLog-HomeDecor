@@ -33,6 +33,51 @@ public static class Texts
             "挂在墙上的小木柜，里面能放一些东西。");
     }
 
+    public static class WallLight
+    {
+        public static readonly Phrase Name = new("Wall Light", "壁灯");
+
+        public static readonly Phrase Description = new(
+            "A small lamp that hangs on the wall. It lights up the room while the home has power.",
+            "挂在墙上的小灯。家里有电时，它会照亮房间。");
+    }
+
+    public static class CeilingLamp
+    {
+        public static readonly Phrase Name = new("Ceiling Lamp", "吊灯");
+
+        public static readonly Phrase Description = new(
+            "A lamp that hangs from the ceiling. It lights up the room while the home has power.",
+            "挂在天花板上的灯。家里有电时，它会照亮房间。");
+    }
+
+    public static class Rug
+    {
+        public static readonly Phrase Name = new("Rug", "地毯");
+
+        public static readonly Phrase Description = new(
+            "A soft rug for the floor. People walk right over it.",
+            "铺在地上的软地毯，人可以直接从上面走过。");
+    }
+
+    public static class FramedPicture
+    {
+        public static readonly Phrase Name = new("Framed Picture", "装饰画");
+
+        public static readonly Phrase Description = new(
+            "A picture in a frame, to hang on the wall.",
+            "装在相框里的画，可以挂在墙上。");
+    }
+
+    public static class StringLights
+    {
+        public static readonly Phrase Name = new("String Lights", "串灯");
+
+        public static readonly Phrase Description = new(
+            "A string of small glowing bulbs, from the Christmas DLC. Nice on a wall.",
+            "一串会发光的小灯泡，来自圣诞 DLC。挂在墙上很好看。");
+    }
+
     /// <summary>The cabinets that hang in the homes from the start.</summary>
     public static class BuiltIn
     {

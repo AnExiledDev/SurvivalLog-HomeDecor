@@ -50,13 +50,19 @@ public class BagLimitsTests
         Assert.Equal((2, 2), BagLimits.Needed(new[] { new StoredItem(0, 0, 2, 2), new StoredItem(-1, -1, 9, 9) }));
     }
 
-    // Floor Plan finds the pieces by this class's name and needs every one of them to say "wall".
+    // Floor Plan finds the pieces by this class's name and places each on the surface it names. Every piece is listed,
+    // also one a setting turns off.
     [Fact]
-    public void EveryPieceIsOfferedToFloorPlanAsAWallPiece()
+    public void EveryPieceIsOfferedToFloorPlanWithItsSurface()
     {
-        var pieces = FloorPlanPieces.Pieces().ToList();
+        var pieces = FloorPlanPieces.Pieces().ToDictionary(piece => piece.Key, piece => piece.Value);
 
-        Assert.Equal(PieceRows.All.Select(kind => kind.Ids.Furniture), pieces.Select(piece => piece.Key));
-        Assert.All(pieces, piece => Assert.Equal("wall", piece.Value));
+        Assert.Equal(PieceRows.All.Select(kind => kind.Ids.Furniture), pieces.Keys);
+        Assert.Equal("wall", pieces[995003]);
+        Assert.Equal("ceiling", pieces[995004]);
+        Assert.Equal("floor", pieces[995005]);
+        Assert.Equal("wall", pieces[995006]);
+        Assert.Equal("any", pieces[995007]);
+        Assert.All(PieceRows.All.Where(kind => kind.SavedAs == PieceRows.Wardrobe), kind => Assert.Equal("wall", pieces[kind.Ids.Furniture]));
     }
 }

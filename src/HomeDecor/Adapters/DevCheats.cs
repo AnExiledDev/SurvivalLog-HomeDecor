@@ -97,10 +97,18 @@ public static class DevCheats
         if (tool == null || recipes == null) return NotInGame;
 
         var added = new List<string>();
+        var missing = new List<string>();
 
         foreach (var kind in PieceRows.Crafted)
         {
-            if (!recipes.ContainsKey(kind.Ids.Recipe)) return $"{kind.Name}: recipe {kind.Ids.Recipe} is not in the game's tables yet";
+            // A piece that needs a DLC the player lacks has no recipe, and the others still unlock.
+            if (!recipes.ContainsKey(kind.Ids.Recipe))
+            {
+                missing.Add($"{kind.Name} (recipe {kind.Ids.Recipe} is not in the game's tables)");
+
+                continue;
+            }
+
             if (tool._CraftUnlockedProductionIds_k__BackingField?.Contains(kind.Ids.Recipe) == true) continue;
 
             var ids = new Il2CppInts();
@@ -110,6 +118,8 @@ public static class DevCheats
             added.Add(kind.Name);
         }
 
-        return added.Count == 0 ? "all recipes were already unlocked" : $"unlocked now: {string.Join(", ", added)}";
+        var result = added.Count == 0 ? "all recipes were already unlocked" : $"unlocked now: {string.Join(", ", added)}";
+
+        return missing.Count == 0 ? result : $"{result}\nnot unlocked: {string.Join(", ", missing)}";
     }
 }

@@ -49,7 +49,7 @@ public class PlacementTests
     public void PiecesThatShareAModelNameShareItsMeshesAndPivot()
     {
         Assert.Equal(PieceRows.Models.Count, PieceRows.Models.Select(model => model.ResName).Distinct().Count());
-        Assert.Equal(3, PieceRows.Models.Count);
+        Assert.Equal(8, PieceRows.Models.Count);
     }
 
     [Fact]
@@ -63,14 +63,18 @@ public class PlacementTests
         Assert.False(Placement.IsAtItsSpot(kind, spot + new Point(0f, 0f, 0.2f)));
     }
 
-    // A cabinet hung above head height must not cut a hole in the floor people walk on.
+    // A piece hung on a wall or ceiling must not cut a hole in the floor people walk on, and neither may a rug they
+    // walk over. Something else standing on the floor does block the way.
     [Fact]
-    public void OnlyAFloorPieceKeepsItsObstacle()
+    public void OnlyAFloorPieceThatIsNotWalkedOverKeepsItsObstacle()
     {
-        Assert.False(Placement.KeepsObstacle(Surface.Wall));
-        Assert.False(Placement.KeepsObstacle(Surface.Ceiling));
-        Assert.True(Placement.KeepsObstacle(Surface.Floor));
-        Assert.All(PieceRows.All, kind => Assert.False(Placement.KeepsObstacle(kind.Surface)));
+        Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Wall }));
+        Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Ceiling }));
+        Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Any }));
+        Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Floor, IsWalkedOver = true }));
+        Assert.True(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Floor }));
+        Assert.All(PieceRows.All, kind => Assert.False(Placement.KeepsObstacle(kind)));
+        Assert.All(PieceRows.Models, model => Assert.False(model.KeepsObstacle));
     }
 
     // Each built-in cabinet stands on its own map point in its own home.

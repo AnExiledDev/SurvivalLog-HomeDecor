@@ -45,7 +45,7 @@ public static class Uninstall
         return moves;
     }
 
-    /// <summary>Every recipe the mod adds: each piece's own and its eight coloured ones.</summary>
+    /// <summary>Every recipe the mod adds: each piece's own, and the eight coloured ones of a piece that takes dyes.</summary>
     public static IEnumerable<int> RecipesOf(IReadOnlyList<PieceKind> kinds)
     {
         foreach (var kind in kinds)
@@ -53,6 +53,8 @@ public static class Uninstall
             if (!kind.IsCrafted) continue;
 
             yield return kind.Ids.Recipe;
+
+            if (!kind.HasDyedPackages) continue;
 
             foreach (var dye in Dyes.All) yield return Dyes.Ids(kind, dye).Recipe;
         }

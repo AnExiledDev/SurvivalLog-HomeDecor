@@ -17,8 +17,9 @@ public static class Placement
     public static bool IsAtItsSpot(PieceKind kind, Point position) => position.DistanceTo(NodePoint(kind)) <= SceneryHide.Near;
 
     /// <summary>
-    /// Keeps the NavMeshObstacle the copied stock piece carries. A piece on a wall or ceiling hangs above the floor
-    /// people walk on, so it must not cut a hole in it. A piece on the floor keeps it.
+    /// Keeps the NavMeshObstacle the stock prefab carries. A piece on a wall or ceiling hangs above the floor people
+    /// walk on, so it must not cut a hole in it. Neither may a rug, which people walk over. Any other piece on the
+    /// floor keeps it.
     /// </summary>
-    public static bool KeepsObstacle(Surface surface) => surface == Surface.Floor;
+    public static bool KeepsObstacle(PieceKind kind) => kind.Surface == Surface.Floor && !kind.IsWalkedOver;
 }

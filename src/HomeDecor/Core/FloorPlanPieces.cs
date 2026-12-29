@@ -4,7 +4,8 @@ namespace HomeDecor.Core;
 
 /// <summary>
 /// The pieces another mod may place anywhere, found by this class's name: each furniture id with the surface it goes on
-/// ("wall", "floor", "ceiling", or several joined with "+"). It lists every piece, also ones a setting turns off.
+/// ("wall", "floor", "ceiling", "any", or several joined with "+"). It lists every piece, also ones a setting turns
+/// off.
 /// </summary>
 public static class FloorPlanPieces
 {
@@ -18,6 +19,7 @@ public static class FloorPlanPieces
         Surface.Wall => "wall",
         Surface.Floor => "floor",
         Surface.Ceiling => "ceiling",
+        Surface.Any => "any",
         _ => throw new System.ArgumentOutOfRangeException(nameof(surface), surface, null),
     };
 }

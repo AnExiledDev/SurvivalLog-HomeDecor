@@ -16,7 +16,7 @@ namespace HomeDecor;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.homedecor";
-    private const string Version = "0.1.0";
+    private const string Version = "0.2.0";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -27,8 +27,8 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         _uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
-            "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a Wardrobe package. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Cabinets you placed, moved or filled are already saved as Wardrobes, so nothing in them is lost. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.\n" +
-            "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的家具包裹都会变成衣柜包裹，背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。你摆放过、挪动过或放了东西的吊柜本来就按衣柜保存，里面的东西不会丢。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。");
+            "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a package from the game: cabinets into Wardrobe packages, lamps into Electronic Components, the rug into a Yoga Mat Package, and the picture and string lights into Collage Photo Frame Packages. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Pieces you placed are already saved as the game's furniture (cabinets as Wardrobes, lamps as LED Lights, the rug as a Yoga Mat, the picture and string lights as Collage Photo Frames), so nothing in them is lost. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.\n" +
+            "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的包裹都会变成游戏里原有的包裹：吊柜变成衣柜包裹，灯变成电器元件，地毯变成瑜伽垫包裹，装饰画和串灯变成拼贴相框包裹。背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。摆好的家具本来就按游戏里原有的家具保存（吊柜是衣柜，灯是LED照明灯，地毯是瑜伽垫，装饰画和串灯是拼贴相框），里面的东西不会丢。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。");
 
         _builtInSwap = Config.Bind(HomeSection, "BuiltInCabinets", true,
             "On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted.\n" +
@@ -42,7 +42,7 @@ public sealed class Plugin : BasePlugin
         LiveSettings.Watch(_uninstallPrep, isOn =>
         {
             UninstallPrep.Set(isOn);
-            if (isOn) Log.LogInfo("Uninstall prep is on: load a save to turn the mod's pieces into Wardrobes");
+            if (isOn) Log.LogInfo("Uninstall prep is on: load a save to turn the mod's pieces into the game's furniture");
         });
         LiveSettings.Watch(_builtInSwap, BuiltInSwap.Set);
 
@@ -91,14 +91,18 @@ public sealed class Plugin : BasePlugin
         var defaults = kind.Defaults;
         var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={MaterialList.MostKinds}", $"ModManager.MaxCount={MaterialList.MostOfOne}" };
 
-        var width = Config.Bind(section, "StorageWidth", defaults.BagWidth, new ConfigDescription(
+        var width = !kind.HasBag ? null : Config.Bind(section, "StorageWidth", defaults.BagWidth, new ConfigDescription(
             $"How many slots wide the {name}'s storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.\n" +
             $"{chinese}的储物格有几格宽，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
             new AcceptableValueRange<int>(1, kind.LargestBag.Width)));
-        var height = Config.Bind(section, "StorageHeight", defaults.BagHeight, new ConfigDescription(
+        var height = !kind.HasBag ? null : Config.Bind(section, "StorageHeight", defaults.BagHeight, new ConfigDescription(
             $"How many slots high the {name}'s storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.\n" +
             $"{chinese}的储物格有几格高，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
             new AcceptableValueRange<int>(1, kind.LargestBag.Height)));
+        var power = !kind.IsLamp ? null : Config.Bind(section, "PowerUse", defaults.PowerUse, new ConfigDescription(
+            $"How much power the {name} uses while it is on. The game's wall lights use 1.\n" +
+            $"{chinese}开着时用多少电。游戏里的壁灯用 1。",
+            new AcceptableValueRange<int>(1, PieceRows.MostPowerUse)));
         var materials = Config.Bind(section, PieceChoices.MaterialsKey, defaults.Materials, new ConfigDescription(
             $"What it takes to craft the {name} Package, written as item id:count pairs split by commas. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
             $"制作{chinese}包裹所需的材料，写成「物品id:数量」，用逗号隔开。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
@@ -117,15 +121,17 @@ public sealed class Plugin : BasePlugin
             new AcceptableValueRange<int>(0, 20)));
 
         // Uninstall prep holds the stock at 0, so the shops stop listing the piece.
-        PieceSettings Read() => new(materials.Value, level.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, width.Value, height.Value);
+        PieceSettings Read() => new(materials.Value, level.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, width?.Value ?? 0, height?.Value ?? 0, power?.Value ?? 0);
 
         _reads[kind] = Read;
+
+        var watched = new ConfigEntryBase?[] { width, height, power, materials, level, price, stock, _uninstallPrep }.OfType<ConfigEntryBase>().ToArray();
 
         LiveSettings.Watch(() =>
         {
             CurrentSettings.Set(kind, Read());
             TableWakes.Wake();
-        }, width, height, materials, level, price, stock, _uninstallPrep!);
+        }, watched);
     }
 
     private ConfigEntry<bool>? _uninstallPrep;
