@@ -20,8 +20,8 @@ public static class Texts
         public static readonly Phrase Name = new("Wide Wall Cabinet", "宽吊柜");
 
         public static readonly Phrase Description = new(
-            "A wide wooden cabinet that hangs on the wall. There is lots of room inside.",
-            "挂在墙上的宽木柜，里面空间很大。");
+            "A wide kitchen cabinet that hangs on the wall, with a range hood in the middle. There is lots of room inside.",
+            "挂在墙上的宽橱柜，中间带抽油烟机，里面空间很大。");
     }
 
     public static class SmallWallCabinet
@@ -29,8 +29,8 @@ public static class Texts
         public static readonly Phrase Name = new("Small Wall Cabinet", "小吊柜");
 
         public static readonly Phrase Description = new(
-            "A small wooden cabinet that hangs on the wall, with room inside for a few things.",
-            "挂在墙上的小木柜，里面能放一些东西。");
+            "A small bathroom cabinet that hangs on the wall, with open shelves. There is room inside for a few things.",
+            "挂在墙上的小浴室柜，带开放式搁板，里面能放一些东西。");
     }
 
     public static class WallLight

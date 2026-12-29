@@ -13,13 +13,13 @@ public sealed record RowIds(int Item, int Furniture, int Recipe, int Action, int
 /// </summary>
 public sealed record StockPiece(RowIds Ids, int DyedItem, int DyedRecipe, string Prefab);
 
-/// <summary>Where a piece goes. Any is a wall, a floor or a ceiling.</summary>
+/// <summary>Where a piece goes. A wall and ceiling piece can go on either one.</summary>
 public enum Surface
 {
     Wall,
     Floor,
     Ceiling,
-    Any,
+    WallAndCeiling,
 }
 
 /// <summary>A point in the world, in meters.</summary>

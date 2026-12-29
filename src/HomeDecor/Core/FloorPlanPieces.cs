@@ -19,7 +19,7 @@ public static class FloorPlanPieces
         Surface.Wall => "wall",
         Surface.Floor => "floor",
         Surface.Ceiling => "ceiling",
-        Surface.Any => "any",
+        Surface.WallAndCeiling => "wall+ceiling",
         _ => throw new System.ArgumentOutOfRangeException(nameof(surface), surface, null),
     };
 }

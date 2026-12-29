@@ -62,7 +62,7 @@ public class BagLimitsTests
         Assert.Equal("ceiling", pieces[995004]);
         Assert.Equal("floor", pieces[995005]);
         Assert.Equal("wall", pieces[995006]);
-        Assert.Equal("any", pieces[995007]);
+        Assert.Equal("wall+ceiling", pieces[995007]);
         Assert.All(PieceRows.All.Where(kind => kind.SavedAs == PieceRows.Wardrobe), kind => Assert.Equal("wall", pieces[kind.Ids.Furniture]));
     }
 }

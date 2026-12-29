@@ -22,7 +22,7 @@ The `BuiltInCabinets` setting turns this off. A cabinet you moved or that holds 
 | Wide Wall Cabinet | 8 x 6 | 2 | 4 Wooden Plank, 2 Wood Strip, 2 Iron Parts | 35 | 2 |
 | Small Wall Cabinet | 6 x 4 | 2 | 2 Wooden Plank, 2 Wood Strip, 1 Iron Parts | 20 | 2 |
 
-Both go on a wall spot. You can craft one in any of the game's 8 colors, or dye it later like other furniture. These are the defaults, and you can change all of them. Taking a piece down gives back about half of its materials.
+The wide one is a kitchen cabinet with a range hood in the middle. The small one is a bathroom cabinet with open shelves. Both go on a wall spot. You can craft one in any of the game's 8 colors, or dye it later like other furniture. These are the defaults, and you can change all of them. Taking a piece down gives back about half of its materials.
 
 A cabinet never gets smaller than what it holds. If you make the storage smaller and things in it need more room, it keeps that room until you take them out.
 
@@ -43,7 +43,7 @@ These are the defaults, and you can change all of them. None of these pieces can
 - **The Rug** takes a medium floor spot, like a Sofa. People walk right over it. It is only a decoration: nobody sleeps, naps or does yoga on it.
 - **The String Lights** come from the Christmas DLC, which is free on Steam. Without the DLC their recipe and shop stock go away. String Lights you already placed stay where they are.
 
-With Floor Plan 0.8.0 or newer you can put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall, the floor or the ceiling.
+With Floor Plan 0.8.0 or newer you can put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall or the ceiling.
 
 **Test buttons**: with Cheat Menu installed, its Mod tests tab gets three buttons. **Show pieces** lists the numbers each piece is using. **Show built-in cabinets** says for each cabinet in your home whether it stands, is packed or was taken down, and whether the old one on the wall is hidden. **Unlock all recipes now** unlocks every recipe right away. The String Lights recipe stays locked without the Christmas DLC.
 

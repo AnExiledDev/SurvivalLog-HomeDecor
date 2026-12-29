@@ -174,8 +174,7 @@ internal static class PieceModel
 
         if (made.Count == 0) throw new InvalidOperationException(shown.name + " has no meshes to copy");
 
-        // One mesh taken out of a bigger model sits off to the side of it, so it is moved to the pivot.
-        if (meshName != null) Center(ours.transform, made);
+        if (meshName != null) Hang(ours.transform, made);
 
         var (worldMin, worldMax) = WorldBounds(made);
 
@@ -213,13 +212,20 @@ internal static class PieceModel
         _log($"{look.ResName} model built from {shown.name} on {look.Data.ModelBase}: {made.Count} meshes, {worldMax.x - worldMin.x:0.00} x {worldMax.y - worldMin.y:0.00} x {worldMax.z - worldMin.z:0.00} m");
     }
 
-    /// <summary>Moves the meshes so the middle of them is on the pivot of <paramref name="into"/>.</summary>
-    private static void Center(Transform into, List<MeshRenderer> made)
+    /// <summary>
+    /// Hangs one mesh taken out of a bigger model from the pivot of <paramref name="into"/>. Its place and turn in the
+    /// bigger model are dropped: the string of lights lies flat in the fallen tree, but the mesh itself is upright.
+    /// </summary>
+    private static void Hang(Transform into, List<MeshRenderer> made)
     {
-        var (worldMin, worldMax) = WorldBounds(made);
-        var middle = into.InverseTransformPoint((worldMin + worldMax) / 2f);
+        foreach (var renderer in made) renderer.transform.localRotation = Quaternion.identity;
 
-        foreach (var renderer in made) renderer.transform.localPosition -= middle;
+        var (worldMin, worldMax) = WorldBounds(made);
+        var min = into.InverseTransformPoint(worldMin);
+        var max = into.InverseTransformPoint(worldMax);
+        var by = Placement.HangOffset(new Point(min.x, min.y, min.z), new Point(max.x, max.y, max.z));
+
+        foreach (var renderer in made) renderer.transform.localPosition += new UnityEngine.Vector3(by.X, by.Y, by.Z);
     }
 
     /// <summary>

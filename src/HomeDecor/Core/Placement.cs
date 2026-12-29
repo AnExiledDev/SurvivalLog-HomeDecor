@@ -13,6 +13,12 @@ public static class Placement
     /// <summary>How far the stock meshes are moved inside the model: down by the pivot lift.</summary>
     public static float MeshOffset(float pivotLift) => -pivotLift;
 
+    /// <summary>
+    /// How far to move one mesh taken out of a bigger model so it hangs from the pivot: its top and its back are at
+    /// the pivot, and it is centered side to side. A piece sticks out from the wall toward negative z.
+    /// </summary>
+    public static Point HangOffset(Point min, Point max) => new(-(min.X + max.X) / 2f, -max.Y, -max.Z);
+
     /// <summary>The piece still stands at the spot the game first set it down at.</summary>
     public static bool IsAtItsSpot(PieceKind kind, Point position) => position.DistanceTo(NodePoint(kind)) <= SceneryHide.Near;
 

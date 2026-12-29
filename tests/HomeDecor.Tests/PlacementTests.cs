@@ -63,6 +63,19 @@ public class PlacementTests
         Assert.False(Placement.IsAtItsSpot(kind, spot + new Point(0f, 0f, 0.2f)));
     }
 
+    // The string of lights sits off to the side of its mesh's own pivot. Its top and back must end up at the piece's
+    // pivot, or it hangs inside the wall or the ceiling.
+    [Fact]
+    public void AMeshTakenOutOfABiggerModelHangsFromThePivot()
+    {
+        var min = new Point(0.1f, 0.2f, -0.3f);
+        var max = new Point(1.4f, 0.4f, 0.5f);
+        var by = Placement.HangOffset(min, max);
+
+        Near(new Point(-0.65f, -0.2f, -0.8f), min + by);
+        Near(new Point(0.65f, 0f, 0f), max + by);
+    }
+
     // A piece hung on a wall or ceiling must not cut a hole in the floor people walk on, and neither may a rug they
     // walk over. Something else standing on the floor does block the way.
     [Fact]
@@ -70,7 +83,7 @@ public class PlacementTests
     {
         Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Wall }));
         Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Ceiling }));
-        Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Any }));
+        Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.WallAndCeiling }));
         Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Floor, IsWalkedOver = true }));
         Assert.True(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Floor }));
         Assert.All(PieceRows.All, kind => Assert.False(Placement.KeepsObstacle(kind)));

@@ -236,7 +236,7 @@ public static class PieceRows
         Number = 7,
         Ids = CraftedIds(7),
         SavedAs = PhotoFrame,
-        Surface = Surface.Any,
+        Surface = Surface.WallAndCeiling,
         ResName = "Mod_HomeDecor_StringLights",
         // The Damaged Christmas Tree. Of its parts only the string of lights is shown.
         Model = "P_XmasM3D_TreeLightsDeco01_Broken",

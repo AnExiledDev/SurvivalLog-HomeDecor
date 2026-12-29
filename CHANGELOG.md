@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- String Lights hang down along the wall now. They used to stick straight out of it.
+- With Floor Plan you can put String Lights on a wall or the ceiling. They no longer go on the floor.
+- The Wide Wall Cabinet's description now says it has a range hood in the middle, and the Small Wall Cabinet's says it is a bathroom cabinet with open shelves.
+
 ## 0.2.0
 
 - Adds the Wall Light and the Ceiling Lamp. They light up the room while your home has power, use power while they are on, and you can turn them on and off.

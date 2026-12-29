@@ -73,7 +73,7 @@ public class PieceRowsTests
     [Fact]
     public void EachPieceGoesOnItsSurfaceAndFitsAStockSpot()
     {
-        Assert.Equal(new[] { Surface.Wall, Surface.Wall, Surface.Wall, Surface.Ceiling, Surface.Floor, Surface.Wall, Surface.Any }, PieceRows.Crafted.Select(kind => kind.Surface));
+        Assert.Equal(new[] { Surface.Wall, Surface.Wall, Surface.Wall, Surface.Ceiling, Surface.Floor, Surface.Wall, Surface.WallAndCeiling }, PieceRows.Crafted.Select(kind => kind.Surface));
         Assert.All(PieceRows.BuiltIns, kind => Assert.Equal(Surface.Wall, kind.Surface));
         Assert.All(PieceRows.All.Where(kind => kind != PieceRows.Rug), kind => Assert.Equal(PieceRows.WallSlot, Field(Furniture(kind), "SlotType")));
         Assert.Equal(PieceRows.FloorSlot, Field(Furniture(PieceRows.Rug), "SlotType"));
