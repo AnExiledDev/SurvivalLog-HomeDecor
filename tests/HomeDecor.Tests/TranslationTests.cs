@@ -24,9 +24,13 @@ public class TranslationTests
         Assert.Equal(new[] { "fr-FR", "ja-JP", "ko-KR", "ru-RU" }, files.Select(file => file.Language).OrderBy(language => language, StringComparer.Ordinal));
 
         foreach (var file in files)
+        foreach (var key in new[] { "Home.BuiltInCabinets", "Home.MaterialsReturned", "Interface.IconSize", "Uninstall.UninstallPrep" })
+            Assert.True(file.Entries.SingleOrDefault(entry => entry.Key == "HomeDecor.config." + key) is { Text.Length: > 0 }, $"{file.Language}: no line for {key}");
+
+        foreach (var file in files)
         foreach (var kind in PieceRows.Crafted)
         {
-            var keys = new List<string> { "Materials", "CraftLevel", "ShopPrice", "ShopStock" };
+            var keys = new List<string> { "Materials", "ShopPrice", "ShopStock" };
 
             if (kind.IsLamp) keys.Add("PowerUse");
 

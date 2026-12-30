@@ -32,7 +32,7 @@ public sealed class TextsTests
     [Fact]
     public void AnUnreadableListSaysWhyInEachLanguage()
     {
-        var (_, problem) = MaterialList.Choose("20102", PieceRows.WideWallCabinet, _ => true, _ => null, Array.Empty<(PieceKind, IReadOnlyList<int>, bool)>());
+        var (_, problem) = MaterialList.Choose("20102", PieceRows.WideWallCabinet, _ => true);
 
         Assert.Equal("The list cannot be read ('20102' is not written as item id:count), so this piece keeps its default materials.", problem!.Reason.En);
         Assert.Equal("这份清单无法读取（「20102」没有写成「物品编号:数量」），这件家具会改用默认材料。", problem.Reason.Zh);

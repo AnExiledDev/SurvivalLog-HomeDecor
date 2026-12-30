@@ -8,22 +8,7 @@ namespace HomeDecor.Tests;
 // package of the same colour.
 public class DyesTests
 {
-    private static readonly int[] Materials = { 20106, 20376, 20362 };
-
     private static Dictionary<string, object> Fields(RowPlan row) => row.Fields.ToDictionary(field => field.Name, field => field.Value);
-
-    [Fact]
-    public void EachColourRecipeIsThePlainMaterialsPlusItsOneDye()
-    {
-        foreach (var kind in PieceRows.Crafted.Where(kind => kind.HasDyedPackages))
-        foreach (var dye in Dyes.All)
-        {
-            var recipe = Fields(Dyes.Rows(kind, dye, Materials).Single(row => row.Table == Table.Recipe));
-
-            Assert.Equal(Materials.Append(dye.Item), (int[])recipe["MaterialList"]);
-            Assert.Equal(new[] { Dyes.Ids(kind, dye).Item }, (int[])recipe["ProductID"]);
-        }
-    }
 
     [Fact]
     public void EachColourPackageUnpacksIntoThePlainPieceThroughItsOwnAction()
@@ -32,7 +17,7 @@ public class DyesTests
         foreach (var dye in Dyes.All)
         {
             var ids = Dyes.Ids(kind, dye);
-            var rows = Dyes.Rows(kind, dye, Materials);
+            var rows = Dyes.Rows(kind, dye);
             var item = Fields(rows.Single(row => row.Table == Table.Item));
             var action = Fields(rows.Single(row => row.Table == Table.Action));
 
@@ -60,8 +45,8 @@ public class DyesTests
     [Fact]
     public void NoTwoRowsShareAnIdAndNoneTakesThePlainPiecesId()
     {
-        var plain = PieceRows.All.SelectMany(kind => new[] { (Table.Item, kind.Ids.Item), (Table.Recipe, kind.Ids.Recipe), (Table.Action, kind.Ids.Action), (Table.Effect, kind.Ids.Effect), (Table.Item, kind.Ids.Furniture) });
-        var dyed = PieceRows.Crafted.Where(kind => kind.HasDyedPackages).SelectMany(kind => Dyes.All.SelectMany(dye => Dyes.Rows(kind, dye, Materials).Select(row => (row.Table, row.Id)))).ToList();
+        var plain = PieceRows.All.SelectMany(kind => new[] { (Table.Item, kind.Ids.Item), (Table.Action, kind.Ids.Action), (Table.Effect, kind.Ids.Effect), (Table.Item, kind.Ids.Furniture) });
+        var dyed = PieceRows.Crafted.Where(kind => kind.HasDyedPackages).SelectMany(kind => Dyes.All.SelectMany(dye => Dyes.Rows(kind, dye).Select(row => (row.Table, row.Id)))).ToList();
 
         Assert.Equal(dyed.Count, dyed.Distinct().Count());
         Assert.Empty(dyed.Intersect(plain));
@@ -104,22 +89,6 @@ public class DyesTests
     {
         Assert.Equal(14142, Uninstall.StockItem(Dyes.Ids(PieceRows.WideWallCabinet, Dyes.All[0]).Item, PieceRows.All));
         Assert.Equal(14149, Uninstall.StockItem(Dyes.Ids(PieceRows.SmallWallCabinet, Dyes.All[7]).Item, PieceRows.All));
-    }
-
-    [Fact]
-    public void ADyeInTheMaterialsSettingIsRefused()
-    {
-        var kind = PieceRows.WideWallCabinet;
-        var (materials, problem) = MaterialList.Choose("20106:2, 20366:1", kind, _ => true, _ => null, Array.Empty<(PieceKind, IReadOnlyList<int>, bool)>());
-
-        Assert.NotNull(problem);
-        Assert.Equal(MaterialList.Standard(kind.Defaults.Materials), materials);
-    }
-
-    [Fact]
-    public void TheDefaultMaterialsHoldNoDye()
-    {
-        foreach (var kind in PieceRows.Crafted) Assert.DoesNotContain(MaterialList.Standard(kind.Defaults.Materials), Dyes.IsDye);
     }
 
     // The lamps, rug, picture and string lights have no dye colours in their models, so only the cabinets take dyes.

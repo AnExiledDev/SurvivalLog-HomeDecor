@@ -15,12 +15,16 @@ internal static class CurrentSettings
 {
     private static PieceSettings[] _current = PieceRows.Crafted.Select(kind => kind.Defaults).ToArray();
     private static volatile bool _isSwapOn = true;
+    private static volatile int _returnPercent = MaterialList.DefaultReturnPercent;
     private static int _version;
 
     public static IReadOnlyList<PieceSettings> Current => _current;
 
     /// <summary>Whether the built-in cabinets take the place of the scenery ones.</summary>
     public static bool IsSwapOn => _isSwapOn;
+
+    /// <summary>How much of its materials a piece gives back when the player takes it back or takes it apart.</summary>
+    public static int ReturnPercent => _returnPercent;
 
     public static int Version => Volatile.Read(ref _version);
 
@@ -39,6 +43,12 @@ internal static class CurrentSettings
     public static void SetSwap(bool isOn)
     {
         _isSwapOn = isOn;
+        Interlocked.Increment(ref _version);
+    }
+
+    public static void SetReturnPercent(int percent)
+    {
+        _returnPercent = percent;
         Interlocked.Increment(ref _version);
     }
 

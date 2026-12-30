@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using ExiledToolkit.Kit;
+using ExiledToolkit.Web;
 
 namespace HomeDecor.Core;
 
@@ -113,8 +115,8 @@ public static class Texts
         /// <summary>{0} is the item id, {1} how many the list has in all, {2} the most of one material.</summary>
         public static readonly Phrase TooManyOfOne = new("item {0} is listed {1} times, more than {2}", "物品 {0} 一共列了 {1} 个，超过了 {2} 个");
 
-        /// <summary>{0} is how many different materials the list has, {1} the most a recipe can show.</summary>
-        public static readonly Phrase TooManyKinds = new("it lists {0} different materials, more than the {1} a recipe can show", "清单里有 {0} 种材料，超过了配方能显示的 {1} 种");
+        /// <summary>{0} is how many different materials the list has, {1} the most a piece can take.</summary>
+        public static readonly Phrase TooManyKinds = new("it lists {0} different materials, more than the {1} a piece can take", "清单里有 {0} 种材料，一件家具最多用 {1} 种");
     }
 
     /// <summary>Mod Manager's notes on a piece's Materials setting when the piece can't use the list.</summary>
@@ -127,28 +129,58 @@ public static class Texts
 
         /// <summary>{0} is the item id.</summary>
         public static readonly Phrase NoSuchItem = new("The game has no item {0}, so this piece keeps its default materials.", "游戏里没有物品 {0}，这件家具会改用默认材料。");
-
-        public static readonly Phrase Dye = new(
-            "A dye cannot be one of the materials: picking a colour adds one when crafting, so this piece keeps its default materials.",
-            "染料不能作为材料：制作时选颜色会自动加上一份。这件家具会改用默认材料。");
-
-        /// <summary>{0} is what the other recipe makes.</summary>
-        public static readonly Phrase RecipeUses = new(
-            "The game's {0} recipe takes exactly these materials. Two recipes cannot take the same materials, so this piece keeps its default materials.",
-            "游戏里{0}的配方用的正是这些材料。两个配方不能用完全相同的材料，这件家具会改用默认材料。");
-
-        public static readonly Phrase SomeRecipeUses = new(
-            "A recipe the game already has takes exactly these materials. Two recipes cannot take the same materials, so this piece keeps its default materials.",
-            "游戏里已有配方用的正是这些材料。两个配方不能用完全相同的材料，这件家具会改用默认材料。");
-
-        /// <summary>{0} is the other piece.</summary>
-        public static readonly Phrase OtherDefault = new(
-            "These are the {0}'s default materials, which it keeps in case its own list cannot be used. Two recipes cannot take the same materials, so this piece keeps its default materials.",
-            "这是{0}的默认材料，要留给它备用。两个配方不能用完全相同的材料，这件家具会改用默认材料。");
-
-        /// <summary>{0} is the other piece.</summary>
-        public static readonly Phrase OtherUses = new(
-            "The {0} already takes exactly these materials. Two recipes cannot take the same materials, so this piece keeps its default materials.",
-            "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这件家具会改用默认材料。");
     }
+
+    /// <summary>The decoration screen's lines that the plugin fills in itself.</summary>
+    public static class Screen
+    {
+        /// <summary>A piece as it comes, with no dye.</summary>
+        public static readonly Phrase PlainLook = new("Default", "默认");
+
+        /// <summary>{0} is the piece's name.</summary>
+        public static readonly Phrase OutOfMaterials = new("Not enough materials for another {0}", "材料不够再放一件{0}");
+
+        public static readonly Phrase NotEnough = new("Not enough materials", "材料不足");
+
+        /// <summary>{0} is the piece's name.</summary>
+        public static readonly Phrase EmptyFirst = new("Take everything out of the {0} first", "请先把{0}里的东西都拿出来");
+
+        /// <summary>{0} is the piece's name.</summary>
+        public static readonly Phrase CannotPlace = new("The {0} can't be placed here", "{0}不能放在这里");
+    }
+
+    /// <summary>The decoration screen's own labels, by the name page.js asks for them with.</summary>
+    public static readonly IReadOnlyList<(string Name, Phrase Phrase)> Page = new (string, Phrase)[]
+    {
+        ("open", new("Decorate", "装饰")),
+        ("title", new("Decorations", "装饰")),
+        ("close", new("Close", "关闭")),
+        ("search", new("Search", "搜索")),
+        ("canMake", new("Can make now", "现在能做")),
+        ("size", new("Size", "大小")),
+        ("nothing", new("Nothing here", "这里没有东西")),
+        ("place", new("Place", "摆放")),
+        ("short", Screen.NotEnough),
+        ("placeHint", new("Click to place the {0}. Right click or press Esc to stop.", "点击放置{0}。点右键或按 Esc 停止。")),
+        ("backHint", new("Click a decoration in your home to take it back.", "点击家里的装饰可以收回。")),
+        ("power", new("Uses power", "耗电")),
+        ("tabAll", new("All", "全部")),
+        ("tabStorage", new("Storage", "储物")),
+        ("tabLights", new("Lights", "灯具")),
+        ("tabWall", new("Wall", "墙面")),
+        ("tabFloor", new("Floor", "地面")),
+        ("tabChristmas", new("Christmas", "圣诞")),
+        ("onWall", new("Goes on a wall", "挂在墙上")),
+        ("onFloor", new("Goes on the floor", "放在地上")),
+        ("onCeiling", new("Goes on the ceiling", "挂在天花板上")),
+        ("onWallAndCeiling", new("Goes on a wall or ceiling", "挂在墙上或天花板上")),
+    };
+
+    /// <summary>The page's lines that change with a count.</summary>
+    public static readonly IReadOnlyList<(string Name, Counted Counted)> PageCounts = new (string, Counted)[]
+    {
+        ("looks", new(new("{0} look", "{0} 种外观"), new("{0} looks", "{0} 种外观"))),
+    };
+
+    public static readonly PageWords Words = new("window.__homedecorWords", Page, PageCounts);
 }

@@ -45,7 +45,7 @@ public static class Uninstall
         return moves;
     }
 
-    /// <summary>Every recipe the mod adds: each piece's own, and the eight coloured ones of a piece that takes dyes.</summary>
+    /// <summary>Every recipe versions up to 0.2.1 added: each piece's own, and the eight coloured ones of a piece that takes dyes.</summary>
     public static IEnumerable<int> RecipesOf(IReadOnlyList<PieceKind> kinds)
     {
         foreach (var kind in kinds)

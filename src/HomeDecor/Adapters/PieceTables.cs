@@ -24,8 +24,8 @@ internal sealed class PieceTables
 {
     private const double RetrySeconds = 1;
 
-    // The six row tables, the shop lists, the two languages and the language pack.
-    private const int Watched = 10;
+    // The five row tables, the shop lists, the two languages and the language pack.
+    private const int Watched = 9;
 
     /// <summary>The one table writer, once the mod has loaded.</summary>
     public static PieceTables? Current { get; private set; }
@@ -97,7 +97,7 @@ internal sealed class PieceTables
     /// Whether the player has this DLC. The game asks Steam once and keeps the answer, and asks again when a run starts
     /// or a DLC is installed. If the game cannot be asked, the answer is no.
     /// </summary>
-    private bool OwnsDlc(int dlc)
+    public bool OwnsDlc(int dlc)
     {
         try
         {
@@ -131,8 +131,7 @@ internal sealed class PieceTables
 
         var skipped = new List<PieceKind>();
         var written = new List<PieceKind>();
-        var recipes = tables.Recipes!;
-        var choices = PieceChoices.Of(settings, tables.Items!.ContainsKey, list => RecipeUsing(recipes, list));
+        var choices = PieceChoices.Of(settings, tables.Items!.ContainsKey);
         var agents = GameHome.Agents;
 
         foreach (var choice in choices.Where(choice => choice.MaterialsProblem != null))
@@ -143,9 +142,8 @@ internal sealed class PieceTables
             var materials = PieceChoices.MaterialsOf(choices, kind);
             var wanted = CurrentSettings.Of(kind);
             var bag = BagSize(agents, kind, wanted);
-            var isOffered = PieceRows.IsOffered(kind, OwnsDlc);
-            var plan = PieceRows.Plan(kind, materials, wanted, bag, isOffered);
-            var problems = PieceRows.Problems(plan.Rows, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list));
+            var plan = PieceRows.Plan(kind, materials, wanted, bag, CurrentSettings.ReturnPercent);
+            var problems = PieceRows.Problems(plan.Rows, (table, id) => views[table].SlotAt(id, _ours));
 
             if (problems.Count > 0)
             {
@@ -163,10 +161,7 @@ internal sealed class PieceTables
             foreach (var reason in views[row.Table].Write(row, _ours))
                 _log($"{kind.Name} field not set: {reason}");
 
-            // Without the DLC its model comes from, the piece cannot be crafted. Ones already placed still load.
-            if (kind.IsCrafted && !isOffered) views[Table.Recipe].Remove(kind.Ids.Recipe, _ours);
-
-            if (kind.HasDyedPackages) WriteDyed(kind, materials, views, recipes, text);
+            if (kind.HasDyedPackages) WriteDyed(kind, views, text);
 
             LogSize(kind, bag);
             written.Add(kind);
@@ -177,14 +172,10 @@ internal sealed class PieceTables
 
         if (written.Count == 0) return;
 
-        // The recipe lookup is built once from the recipe table, and the "where to get it" lookups rebuild themselves
-        // when this one is empty.
-        config.InitProductionListMap();
+        // The "where to get it" lookups rebuild themselves when this one is empty.
         config._furnitureToPackageItems = null;
-        // The coloured recipe lookups rebuild themselves when this is empty.
-        config._dyedRecipeToBase = null;
 
-        // A piece that cannot be crafted without its DLC is not sold either.
+        // A piece that needs a DLC the player lacks is not sold.
         var crafted = written.Where(kind => kind.IsCrafted).Select(kind => (Kind: kind, Stock: PieceRows.IsOffered(kind, OwnsDlc) ? CurrentSettings.Of(kind).ShopStock : 0)).ToList();
 
         Step("shop lists", () => AddToShops(tables.Shops, crafted));
@@ -194,9 +185,9 @@ internal sealed class PieceTables
         {
             var wanted = CurrentSettings.Of(kind);
             var power = kind.IsLamp ? $", power use {wanted.PowerUse}" : "";
-            var recipe = PieceRows.IsOffered(kind, OwnsDlc) ? $"recipe {kind.Ids.Recipe}" : $"no recipe and no shop stock without DLC {kind.Dlc}";
+            var offer = PieceRows.IsOffered(kind, OwnsDlc) ? "" : $", not offered without DLC {kind.Dlc}";
 
-            _log($"{kind.Name} added: item {kind.Ids.Item}, furniture {kind.Ids.Furniture}, {recipe}, Production level {wanted.CraftLevel}, materials {MaterialText(PieceChoices.MaterialsOf(choices, kind))}, price {wanted.ShopPrice}, stock {stock}{power}");
+            _log($"{kind.Name} added: item {kind.Ids.Item}, furniture {kind.Ids.Furniture}, materials {MaterialText(PieceChoices.MaterialsOf(choices, kind))}, price {wanted.ShopPrice}, stock {stock}{power}{offer}");
         }
     }
 
@@ -253,7 +244,7 @@ internal sealed class PieceTables
             }
 
             var plan = PieceRows.GuidancePlan(kind);
-            var problems = PieceRows.Problems(new[] { plan }, (_, at) => view.SlotAt(at, _ourGuidance), _ => null);
+            var problems = PieceRows.Problems(new[] { plan }, (_, at) => view.SlotAt(at, _ourGuidance));
 
             if (problems.Count > 0)
             {
@@ -278,7 +269,6 @@ internal sealed class PieceTables
     {
         [Table.Item] = new TableView<Config_Item>(tables.Items!, () => new Config_Item()),
         [Table.Furniture] = new TableView<Config_Furniture>(tables.Furniture!, () => new Config_Furniture()),
-        [Table.Recipe] = new TableView<Config_ProductionList>(tables.Recipes!, () => new Config_ProductionList()),
         [Table.Action] = new TableView<Config_Action>(tables.Actions!, () => new Config_Action()),
         [Table.Effect] = new TableView<Config_Effect>(tables.Effects!, () => new Config_Effect()),
         [Table.Bag] = new TableView<Config_Bag>(tables.Bags!, () => new Config_Bag()),
@@ -292,14 +282,14 @@ internal sealed class PieceTables
     /// Writes a piece's coloured packages, one for each dye whose stock rows are there to copy. A dye that cannot
     /// be written is left out and the others still are: the plain piece works without them.
     /// </summary>
-    private void WriteDyed(PieceKind kind, int[] materials, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, GameText text)
+    private void WriteDyed(PieceKind kind, Dictionary<Table, ITableView> views, GameText text)
     {
         var skipped = new List<string>();
 
         foreach (var dye in Dyes.All)
         {
-            var rows = Dyes.Rows(kind, dye, materials);
-            var problems = PieceRows.Problems(rows, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list));
+            var rows = Dyes.Rows(kind, dye);
+            var problems = PieceRows.Problems(rows, (table, id) => views[table].SlotAt(id, _ours));
 
             if (problems.Count > 0)
             {
@@ -315,7 +305,7 @@ internal sealed class PieceTables
                 _log($"{dye.Name.En} {kind.Name} field not set: {reason}");
         }
 
-        if (skipped.Count > 0) _log($"the {kind.Name} cannot be crafted in these colours: {string.Join(", ", skipped)}");
+        if (skipped.Count > 0) _log($"a {kind.Name} package in these colours could not be added: {string.Join(", ", skipped)}");
     }
 
     /// <summary>
@@ -395,25 +385,6 @@ internal sealed class PieceTables
         }
     }
 
-    private int? RecipeUsing(Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, IReadOnlyList<int> materials) => RecipeUsing(recipes, materials, recipe => _ours.Contains(recipe.Pointer));
-
-    /// <summary>The id of a recipe other than ours made of these materials in any order, or null.</summary>
-    internal static int? RecipeUsing(Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, IReadOnlyList<int> materials, Func<Config_ProductionList, bool> isOurs)
-    {
-        var key = PieceRows.MaterialKey(materials);
-
-        foreach (var pair in recipes)
-        {
-            var recipe = pair.Value;
-
-            if (recipe == null || isOurs(recipe) || recipe.MaterialList == null || recipe.MaterialList.Count != materials.Count) continue;
-
-            if (PieceRows.MaterialKey(ToArray(recipe.MaterialList)) == key) return pair.Key;
-        }
-
-        return null;
-    }
-
     /// <summary>Writes each line into the English, Chinese and pack tables, and the one the game shows.</summary>
     private static void WriteLines(GameText text, IEnumerable<Text> lines)
     {
@@ -428,8 +399,6 @@ internal sealed class PieceTables
         if (ids.Item > 0) yield return (Table.Item, ids.Item);
 
         yield return (Table.Furniture, ids.Furniture);
-
-        if (ids.Recipe > 0) yield return (Table.Recipe, ids.Recipe);
 
         if (ids.Action > 0) yield return (Table.Action, ids.Action);
 
@@ -454,7 +423,6 @@ internal sealed class PieceTables
         {
             Items = config._Config_Item_Dict;
             Furniture = config._Config_Furniture_Dict;
-            Recipes = config._Config_ProductionList_Dict;
             Actions = config._Config_Action_Dict;
             Effects = config._Config_Effect_Dict;
             Bags = config._Config_Bag_Dict;
@@ -463,14 +431,13 @@ internal sealed class PieceTables
 
         public Il2CppDictionary.Dictionary<int, Config_Item>? Items { get; }
         public Il2CppDictionary.Dictionary<int, Config_Furniture>? Furniture { get; }
-        public Il2CppDictionary.Dictionary<int, Config_ProductionList>? Recipes { get; }
         public Il2CppDictionary.Dictionary<int, Config_Action>? Actions { get; }
         public Il2CppDictionary.Dictionary<int, Config_Effect>? Effects { get; }
         public Il2CppDictionary.Dictionary<int, Config_Bag>? Bags { get; }
         public Il2CppDictionary.Dictionary<int, Config_ShopFurniture>? Shops { get; }
 
-        /// <summary>Whether all six row tables are loaded. The shops are optional: without them, that step is skipped.</summary>
-        public bool HasRows => IsLoaded(Items) && IsLoaded(Furniture) && IsLoaded(Recipes) && IsLoaded(Actions) && IsLoaded(Effects) && IsLoaded(Bags);
+        /// <summary>Whether all five row tables are loaded. The shops are optional: without them, that step is skipped.</summary>
+        public bool HasRows => IsLoaded(Items) && IsLoaded(Furniture) && IsLoaded(Actions) && IsLoaded(Effects) && IsLoaded(Bags);
 
         public void Pointers(IntPtr[] into, GameText text)
         {
@@ -478,14 +445,13 @@ internal sealed class PieceTables
 
             into[0] = Pointer(Items);
             into[1] = Pointer(Furniture);
-            into[2] = Pointer(Recipes);
-            into[3] = Pointer(Actions);
-            into[4] = Pointer(Effects);
-            into[5] = Pointer(Shops);
-            into[6] = english;
-            into[7] = chinese;
-            into[8] = pack;
-            into[9] = Pointer(Bags);
+            into[2] = Pointer(Actions);
+            into[3] = Pointer(Effects);
+            into[4] = Pointer(Shops);
+            into[5] = english;
+            into[6] = chinese;
+            into[7] = pack;
+            into[8] = Pointer(Bags);
         }
 
         private static bool IsLoaded<T>(Il2CppDictionary.Dictionary<int, T>? table) => table != null && table.Count > 0;

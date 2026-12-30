@@ -28,6 +28,7 @@ public class HookTargetsGameBuildTests
         Assert.Contains(hooks, hook => hook.Type == "GameSaveManager" && hook.Method == "CloneAgentSave");
         Assert.Contains(hooks, hook => hook.Type == "DlcUnlockManager" && hook.Method == "StartBattle");
         Assert.Contains(hooks, hook => hook.Type == "DlcEntitlement" && hook.Method == "OnDlcInstalled");
+        Assert.Contains(hooks, hook => hook.Type == "InstallPlanManager" && hook.Method == "OnSelectBuildingPos");
 
         foreach (var method in new[] { "LoadSceneRoot", "AttachChunk", "AttachBuilding" })
             Assert.Contains(hooks, hook => hook.Type == "MapNodeSearch" && hook.Method == method);

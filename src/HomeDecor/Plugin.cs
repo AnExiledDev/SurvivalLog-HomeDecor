@@ -16,7 +16,7 @@ namespace HomeDecor;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.homedecor";
-    private const string Version = "0.2.1";
+    private const string Version = "0.3.0";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -34,6 +34,15 @@ public sealed class Plugin : BasePlugin
             "On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted.\n" +
             "打开时，家里墙上原有的吊柜是真正的家具，可以挪动、拆下、染色和存放东西。关闭后，它们又变回墙的一部分。挪动过或放了东西的吊柜会留在原处，还在原处的空吊柜会变回墙的一部分。存放的东西永远不会被删除。");
 
+        var returned = Config.Bind(HomeSection, "MaterialsReturned", MaterialList.DefaultReturnPercent, new ConfigDescription(
+            "How much of its materials a piece from this mod gives back when you take it back on the decoration screen or take it apart, in percent. 100 gives everything back. 0 gives nothing back.\n" +
+            "在装饰界面收回或拆解本模组的家具时，返还多少材料（百分比）。100 表示全部返还，0 表示不返还。",
+            new AcceptableValueRange<int>(0, 100)));
+        var iconSize = Config.Bind("Interface", "IconSize", IconSizes.Normal, new ConfigDescription(
+            "How big the pictures on the decoration screen are, in percent. The slider on the screen changes this too.\n" +
+            "装饰界面上图片的大小（百分比）。界面上的滑块也会改这个数值。",
+            new AcceptableValueRange<int>(IconSizes.Smallest, IconSizes.Biggest)));
+
         foreach (var kind in PieceRows.Crafted) BindSettings(kind);
 
         // The Mod Manager asks right after it writes a value, before the live watch has copied it over, so read the
@@ -45,6 +54,11 @@ public sealed class Plugin : BasePlugin
             if (isOn) Log.LogInfo("Uninstall prep is on: load a save to turn the mod's pieces into the game's furniture");
         });
         LiveSettings.Watch(_builtInSwap, BuiltInSwap.Set);
+        LiveSettings.Watch(returned, percent =>
+        {
+            CurrentSettings.SetReturnPercent(percent);
+            TableWakes.Wake();
+        });
 
         var tables = new PieceTables(message => Log.LogInfo(message));
         var hooks = new PatchKit(new Harmony(Guid), Warn);
@@ -56,6 +70,14 @@ public sealed class Plugin : BasePlugin
         PieceModel.Apply(hooks, message => Log.LogInfo(message));
         BuiltInSwap.Apply(hooks);
         SceneryHider.Apply(hooks);
+        SpotClicks.Apply(hooks);
+
+        var decor = new DecorSession(tables, message => Log.LogInfo(message), message => Log.LogWarning(message))
+        {
+            SaveIconSize = percent => iconSize.Value = percent,
+        };
+
+        LiveSettings.Watch(iconSize, decor.UseIconSize);
 
         PieceTicker.Log = message => Log.LogError(message);
         UninstallPrep.Log = message => Log.LogInfo(message);
@@ -67,6 +89,7 @@ public sealed class Plugin : BasePlugin
             UninstallPrep.Tick();
             BuiltInSwap.Tick();
             SceneryHider.Tick();
+            decor.Tick();
         };
         AddComponent<PieceTicker>();
         Log.LogInfo($"Home Decor {Version} loaded");
@@ -104,13 +127,9 @@ public sealed class Plugin : BasePlugin
             $"{chinese}开着时用多少电。游戏里的壁灯用 1。",
             new AcceptableValueRange<int>(1, PieceRows.MostPowerUse)));
         var materials = Config.Bind(section, PieceChoices.MaterialsKey, defaults.Materials, new ConfigDescription(
-            $"What it takes to craft the {name} Package, written as item id:count pairs split by commas. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
-            $"制作{chinese}包裹所需的材料，写成「物品id:数量」，用逗号隔开。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+            $"What it costs to place the {name} from the decoration screen, written as item id:count pairs split by commas. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.\n" +
+            $"在装饰界面摆放{chinese}所需的材料，写成「物品id:数量」，用逗号隔开。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
             null, listTags.Append($"ModManager.Makes={kind.Ids.Item}").ToArray<object>()));
-        var level = Config.Bind(section, "CraftLevel", defaults.CraftLevel, new ConfigDescription(
-            $"The Production level you need to craft the {name}. Its recipe shows at the workbench once you reach it.\n" +
-            $"制作{chinese}需要的生产等级。达到后配方就会出现在工作台。",
-            new AcceptableValueRange<int>(PieceRows.LowestCraftLevel, PieceRows.TopCraftLevel)));
         var price = Config.Bind(section, "ShopPrice", defaults.ShopPrice, new ConfigDescription(
             $"What the furniture shops ask for the {name} before the disaster.\n" +
             $"灾难前家具店卖{chinese}的价格。",
@@ -121,11 +140,11 @@ public sealed class Plugin : BasePlugin
             new AcceptableValueRange<int>(0, 20)));
 
         // Uninstall prep holds the stock at 0, so the shops stop listing the piece.
-        PieceSettings Read() => new(materials.Value, level.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, width?.Value ?? 0, height?.Value ?? 0, power?.Value ?? 0);
+        PieceSettings Read() => new(materials.Value, price.Value, _uninstallPrep!.Value ? 0 : stock.Value, width?.Value ?? 0, height?.Value ?? 0, power?.Value ?? 0);
 
         _reads[kind] = Read;
 
-        var watched = new ConfigEntryBase?[] { width, height, power, materials, level, price, stock, _uninstallPrep }.OfType<ConfigEntryBase>().ToArray();
+        var watched = new ConfigEntryBase?[] { width, height, power, materials, price, stock, _uninstallPrep }.OfType<ConfigEntryBase>().ToArray();
 
         LiveSettings.Watch(() =>
         {

@@ -19,7 +19,7 @@ public class PieceRowsTests
     {
         var used = settings ?? kind.SettingsFrom.Defaults;
 
-        return PieceRows.Plan(kind, MaterialList.Standard(kind.SettingsFrom.Defaults.Materials), used, bag ?? (used.BagWidth, used.BagHeight));
+        return PieceRows.Plan(kind, MaterialList.Standard(kind.SettingsFrom.Defaults.Materials), used, bag ?? (used.BagWidth, used.BagHeight), 50);
     }
 
     private static RowPlan Row(PiecePlan plan, Table table, int id) => plan.Rows.Single(row => row.Table == table && row.Id == id);
@@ -157,18 +157,6 @@ public class PieceRowsTests
         Assert.All(PieceRows.All.Where(kind => kind != PieceRows.StringLights), kind => Assert.True(PieceRows.IsOffered(kind, _ => false)));
     }
 
-    [Fact]
-    public void APieceNotOfferedKeepsItsPackageAndFurnitureButHasNoRecipe()
-    {
-        var kind = PieceRows.StringLights;
-        var plan = PieceRows.Plan(kind, MaterialList.Standard(kind.Defaults.Materials), kind.Defaults, (0, 0), isOffered: false);
-
-        Assert.DoesNotContain(plan.Rows, row => row.Table == Table.Recipe);
-        Assert.Single(plan.Rows, row => row.Table == Table.Item && row.Id == kind.Ids.Item);
-        Assert.Single(plan.Rows, row => row.Table == Table.Furniture && row.Id == kind.Ids.Furniture);
-        Assert.Contains(Plan(kind).Rows, row => row.Table == Table.Recipe);
-    }
-
     // A model that cannot be loaded shows the picture instead, so a String Lights piece never turns invisible.
     [Fact]
     public void TheStringLightsFallBackToThePicture()
@@ -177,8 +165,8 @@ public class PieceRowsTests
         Assert.Equal("G_XmasM3D_StringLights", PieceRows.StringLights.MeshName);
     }
 
-    // The game follows recipe -> package -> unpack action -> effect, and package -> furniture. One wrong link makes a
-    // recipe that crafts a stock wardrobe.
+    // The game follows package -> unpack action -> effect, and package -> furniture. One wrong link makes a package that
+    // sets down a stock wardrobe.
     [Theory]
     [MemberData(nameof(CraftedParts))]
     public void EveryLinkPointsAtThePiecesOwnRows(string part)
@@ -188,13 +176,12 @@ public class PieceRowsTests
         var item = Row(plan, Table.Item, kind.Ids.Item);
         var action = Row(plan, Table.Action, kind.Ids.Action);
 
-        Assert.Equal(new[] { item.Id }, (int[])Field(Row(plan, Table.Recipe, kind.Ids.Recipe), "ProductID"));
         Assert.Equal(Row(plan, Table.Furniture, kind.Ids.Furniture).Id, Field(item, "TargetFurnitureID"));
         Assert.Equal(action.Id, Field(item, "UseAction"));
         Assert.Equal(Row(plan, Table.Effect, kind.Ids.Effect).Id, Field(action, "EffectConfigID"));
     }
 
-    // A built-in piece is only ever set down by its guidance row. A recipe or package of its own would be a second
+    // A built-in piece is only ever set down by its guidance row. A package of its own would be a second
     // way to make one.
     [Theory]
     [MemberData(nameof(BuiltInParts))]
@@ -232,7 +219,6 @@ public class PieceRowsTests
         if (!kind.IsCrafted) return;
 
         Assert.Equal(14043, Row(plan, Table.Item, kind.Ids.Item).CopyFrom);
-        Assert.Equal(339, Row(plan, Table.Recipe, kind.Ids.Recipe).CopyFrom);
     }
 
     // Workshop mods built with the game's mod kit get ids from 960000 to 969999.
@@ -249,7 +235,7 @@ public class PieceRowsTests
     [Fact]
     public void NoTwoPiecesShareAnIdInAnyTable()
     {
-        var rows = PieceRows.All.SelectMany(kind => Plan(kind).Rows.Concat(kind.IsCrafted ? Dyes.All.SelectMany(dye => Dyes.Rows(kind, dye, new[] { 20102 })) : Array.Empty<RowPlan>()))
+        var rows = PieceRows.All.SelectMany(kind => Plan(kind).Rows.Concat(kind.IsCrafted ? Dyes.All.SelectMany(dye => Dyes.Rows(kind, dye)) : Array.Empty<RowPlan>()))
             .Concat(PieceRows.BuiltIns.Select(PieceRows.GuidancePlan))
             .Select(row => (row.Table, row.Id)).ToList();
 
@@ -302,36 +288,27 @@ public class PieceRowsTests
 
     [Theory]
     [MemberData(nameof(CraftedParts))]
-    public void TheLevelPriceAndMaterialsGoIntoTheRows(string part)
+    public void ThePriceAndMaterialsGoIntoTheRows(string part)
     {
         var kind = Kind(part);
-        var plan = PieceRows.Plan(kind, new[] { 20104, 20104, 20210, 20210 }, kind.Defaults with { CraftLevel = 4, ShopPrice = 75 }, (8, 6));
-        var recipe = Row(plan, Table.Recipe, kind.Ids.Recipe);
+        var plan = PieceRows.Plan(kind, new[] { 20104, 20104, 20210, 20210 }, kind.Defaults with { ShopPrice = 75 }, (8, 6), 50);
         var furniture = Row(plan, Table.Furniture, kind.Ids.Furniture);
 
-        Assert.Equal((4, 4), ((int)Field(recipe, "show_level"), (int)Field(recipe, "craft_level")));
-        Assert.Equal(new[] { 20104, 20104, 20210, 20210 }, (int[])Field(recipe, "MaterialList"));
         Assert.Equal(75, Field(furniture, "FurniturePrice"));
         Assert.Equal(new[] { 20104, 20210 }, (int[])Field(furniture, "RemoveGet"));
     }
 
     [Fact]
-    public void EveryCraftedPieceIsInTheShopsAndAtAWorkbenchLevelThePlayerCanReach()
+    public void EveryCraftedPieceIsInTheShops()
     {
-        Assert.All(PieceRows.Crafted, kind =>
-        {
-            Assert.True(kind.Defaults.ShopStock > 0);
-            Assert.InRange(kind.Defaults.CraftLevel, PieceRows.LowestCraftLevel, PieceRows.TopCraftLevel);
-        });
+        Assert.All(PieceRows.Crafted, kind => Assert.True(kind.Defaults.ShopStock > 0));
     }
 
-    // Two recipes with one key are filed as one, and only one of them shows at the workbench.
+    // Everyone has scraps from the first day, so no piece waits on something the player has to craft first.
     [Fact]
-    public void NoTwoDefaultRecipesShareAKey()
+    public void EveryPieceCostsOnlyScraps()
     {
-        Assert.Equal(PieceRows.Crafted.Count, PieceRows.Crafted.Select(kind => PieceRows.MaterialKey(MaterialList.Standard(kind.Defaults.Materials))).Distinct().Count());
-        Assert.Equal(PieceRows.MaterialKey(new[] { 3, 1, 2, 1 }), PieceRows.MaterialKey(new[] { 1, 1, 2, 3 }));
-        Assert.NotEqual(PieceRows.MaterialKey(new[] { 1, 2 }), PieceRows.MaterialKey(new[] { 1, 2, 2 }));
+        Assert.All(PieceRows.Crafted, kind => Assert.All(MaterialList.Standard(kind.Defaults.Materials), id => Assert.Contains(id, Scraps.All)));
     }
 
     // The game shows the key itself when its line is missing, and the _Local fields hold the Chinese text directly.
@@ -375,22 +352,12 @@ public class PieceRowsTests
         var plan = Plan(kind).Rows;
         bool IsStock(Table table, int id) => plan.Any(row => row.Table == table && row.CopyFrom == id);
 
-        Assert.Empty(PieceRows.Problems(plan, (table, id) => IsStock(table, id) ? Slot.Stock : Slot.Empty, _ => null));
-        Assert.Empty(PieceRows.Problems(plan, (table, id) => IsStock(table, id) ? Slot.Stock : Slot.Ours, _ => null));
+        Assert.Empty(PieceRows.Problems(plan, (table, id) => IsStock(table, id) ? Slot.Stock : Slot.Empty));
+        Assert.Empty(PieceRows.Problems(plan, (table, id) => IsStock(table, id) ? Slot.Stock : Slot.Ours));
 
         Assert.Equal(new[] { $"Furniture {kind.Ids.Furniture} is already used by the game" },
-            PieceRows.Problems(plan, (table, id) => IsStock(table, id) || (table == Table.Furniture && id == kind.Ids.Furniture) ? Slot.Stock : Slot.Empty, _ => null));
+            PieceRows.Problems(plan, (table, id) => IsStock(table, id) || (table == Table.Furniture && id == kind.Ids.Furniture) ? Slot.Stock : Slot.Empty));
         Assert.Equal(new[] { $"Furniture {kind.SavedAs.Ids.Furniture}, the row to copy, is missing" },
-            PieceRows.Problems(plan, (table, id) => IsStock(table, id) && !(table == Table.Furniture && id == kind.SavedAs.Ids.Furniture) ? Slot.Stock : Slot.Empty, _ => null));
-    }
-
-    [Fact]
-    public void ACraftedPieceWithTheSameMaterialsAsAGameRecipeIsAProblem()
-    {
-        var plan = Plan(PieceRows.WideWallCabinet).Rows;
-        bool IsStock(Table table, int id) => plan.Any(row => row.Table == table && row.CopyFrom == id);
-
-        Assert.Equal(new[] { "Recipe 555 already uses the same materials, so only one of the two could be crafted" },
-            PieceRows.Problems(plan, (table, id) => IsStock(table, id) ? Slot.Stock : Slot.Empty, _ => 555));
+            PieceRows.Problems(plan, (table, id) => IsStock(table, id) && !(table == Table.Furniture && id == kind.SavedAs.Ids.Furniture) ? Slot.Stock : Slot.Empty));
     }
 }

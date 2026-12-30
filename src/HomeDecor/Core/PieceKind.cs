@@ -4,7 +4,7 @@ using ExiledToolkit.Kit;
 
 namespace HomeDecor.Core;
 
-/// <summary>The ids of one piece's rows for making and placing it: the recipe crafts the package item, whose unpack action and effect place the furniture.</summary>
+/// <summary>The ids of one piece's rows: its package item, whose unpack action and effect place the furniture. Recipe is the id 0.2.1 and older crafted it with, which a save can still list as unlocked.</summary>
 public sealed record RowIds(int Item, int Furniture, int Recipe, int Action, int Effect);
 
 /// <summary>
@@ -45,12 +45,11 @@ public readonly record struct Point(float X, float Y, float Z)
 public sealed record ScenerySpot(string Model, Point Pivot, float Turn, int MapPoint, int Home);
 
 /// <summary>
-/// What the player sets for one crafted piece. Materials is written as id:count pairs, "20106:2, 20376:1". PowerUse
+/// What the player sets for one crafted piece. Materials is what it costs, written as id:count pairs, "20005:8, 20004:2". PowerUse
 /// counts only for a lamp.
 /// </summary>
 public sealed record PieceSettings(
     string Materials,
-    int CraftLevel,
     int ShopPrice,
     int ShopStock,
     int BagWidth = 0,
@@ -58,8 +57,8 @@ public sealed record PieceSettings(
     int PowerUse = 0);
 
 /// <summary>
-/// One piece the mod adds: its own ids, model and text. A crafted piece has a recipe, a package and settings of its
-/// own. A built-in piece takes the place of a scenery cabinet in a home; it has no recipe or package, and takes its
+/// One piece the mod adds: its own ids, model and text. A crafted piece is one the player places from the
+/// decoration screen, with a package for the shops and settings of its own. A built-in piece takes the place of a scenery cabinet in a home; it has no package, and takes its
 /// numbers from the crafted piece it is like.
 /// </summary>
 public sealed record PieceKind
@@ -79,7 +78,7 @@ public sealed record PieceKind
 
     public RowIds Ids { get; init; } = new(0, 0, 0, 0, 0);
 
-    /// <summary>The stock piece its package, recipe and unpack rows are copied from.</summary>
+    /// <summary>The stock piece its package and unpack rows are copied from.</summary>
     public StockPiece Copied { get; init; } = PieceRows.Wardrobe;
 
     private readonly StockPiece? _savedAs;
@@ -98,6 +97,9 @@ public sealed record PieceKind
     public int SlotType { get; init; } = PieceRows.WallSlot;
 
     public Surface Surface { get; init; } = Surface.Wall;
+
+    /// <summary>Its tab on the decoration screen.</summary>
+    public DecorTab Tab { get; init; }
 
     /// <summary>The prefab name the furniture row gives. The game has no such prefab: the mod builds it.</summary>
     public string ResName { get; init; } = "";
@@ -126,7 +128,7 @@ public sealed record PieceKind
     /// <summary>Takes the game's eight dyes.</summary>
     public bool CanDye { get; init; } = true;
 
-    /// <summary>Has coloured packages to craft: a crafted piece that takes the dyes.</summary>
+    /// <summary>Has coloured packages. Versions up to 0.2.1 crafted them, so a save can still hold one.</summary>
     public bool HasDyedPackages => IsCrafted && CanDye;
 
     /// <summary>Lights up while the home has power, and has the Turn On and Turn Off buttons of a stock lamp.</summary>
@@ -141,7 +143,7 @@ public sealed record PieceKind
     /// </summary>
     public IReadOnlyList<int>? Functions { get; init; }
 
-    /// <summary>The DLC it needs to be crafted or sold (Config_Dlc), or 0 for none.</summary>
+    /// <summary>The DLC it needs to be placed or sold (Config_Dlc), or 0 for none.</summary>
     public int Dlc { get; init; }
 
     /// <summary>The crafted piece a built-in one takes its storage, price and what it gives back from. Null for a crafted piece.</summary>
@@ -166,7 +168,7 @@ public sealed record PieceKind
     /// <summary>What the save's name field starts with while this piece is saved as its stock piece.</summary>
     public string SaveMarker => $"{SaveTwin.MarkerStart}.{Part}:";
 
-    public PieceSettings Defaults { get; init; } = new("", 0, 0, 0);
+    public PieceSettings Defaults { get; init; } = new("", 0, 0);
 
     /// <summary>Where the web UI finds the icon. The cabinets use the game's wall cupboard icon.</summary>
     public string WebIcon { get; init; } = PieceRows.StockIcon;

@@ -9,6 +9,13 @@ On the Mod Manager's Mods screen (0.14.0 or newer), `Materials` shows as item ca
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `BuiltInCabinets` | `true` | On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted. |
+| `MaterialsReturned` | `100` | How much of its materials a piece from this mod gives back when you take it back on the decoration screen or take it apart, in percent. `100` gives everything back. `0` gives nothing back. Any value from `0` to `100`. |
+
+## Interface
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `IconSize` | `100` | How big the pictures on the decoration screen are, in percent. The slider on the screen changes this too. Any value from `75` to `200`. |
 
 ## WideWallCabinet
 
@@ -18,8 +25,7 @@ The Wide Wall Cabinet. Its storage size also counts for the wide cabinet on the 
 | --- | --- | --- |
 | `StorageWidth` | `8` | How many slots wide its storage is. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out. Any value from `1` to `8`. |
 | `StorageHeight` | `6` | How many slots high its storage is. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out. Any value from `1` to `10`. |
-| `Materials` | `20106:4, 20376:2, 20362:2` | What it takes to craft the piece, written as item id:count pairs split by commas. 20106 is Wooden Plank, 20376 Wood Strip and 20362 Iron Parts. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. |
-| `CraftLevel` | `2` | The Production level you need to craft it. Its recipe shows at the workbench once you reach it. Any value from `2` to `5`. |
+| `Materials` | `20005:12, 20004:4` | What it costs to place the piece from the decoration screen, written as item id:count pairs split by commas. 20005 is Wood Chips and 20004 Scrap Metal. Up to 7 different items and up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and `BepInEx\LogOutput.log` says why. |
 | `ShopPrice` | `35` | What the furniture shops ask for it before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many each furniture shop has for sale before the disaster. `0` takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours. Any value from `0` to `20`. |
 
@@ -31,8 +37,7 @@ The Small Wall Cabinet. Its storage size also counts for the three cabinets upst
 | --- | --- | --- |
 | `StorageWidth` | `6` | How many slots wide its storage is. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out. Any value from `1` to `8`. |
 | `StorageHeight` | `4` | How many slots high its storage is. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out. Any value from `1` to `10`. |
-| `Materials` | `20106:2, 20376:2, 20362:1` | What it takes to craft the piece, written as item id:count pairs split by commas. 20106 is Wooden Plank, 20376 Wood Strip and 20362 Iron Parts. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. |
-| `CraftLevel` | `2` | The Production level you need to craft it. Its recipe shows at the workbench once you reach it. Any value from `2` to `5`. |
+| `Materials` | `20005:8, 20004:2` | What it costs to place the piece from the decoration screen, written as item id:count pairs split by commas. 20005 is Wood Chips and 20004 Scrap Metal. Up to 7 different items and up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and `BepInEx\LogOutput.log` says why. |
 | `ShopPrice` | `20` | What the furniture shops ask for it before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many each furniture shop has for sale before the disaster. `0` takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours. Any value from `0` to `20`. |
 
@@ -43,8 +48,7 @@ The Wall Light. It lights up while your home has power.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `PowerUse` | `1` | How much power it uses while it is on. The game's wall lights use 1. Any value from `1` to `10`. |
-| `Materials` | `20004:1, 20002:3, 20210:1` | What it takes to craft the piece, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20002 Broken Glass and 20210 Electronic Components. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. |
-| `CraftLevel` | `2` | The Production level you need to craft it. Its recipe shows at the workbench once you reach it. Any value from `2` to `5`. |
+| `Materials` | `20002:3, 20004:2, 20003:1` | What it costs to place the piece from the decoration screen, written as item id:count pairs split by commas. 20002 is Broken Glass, 20004 Scrap Metal and 20003 Waste Plastic. Up to 7 different items and up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and `BepInEx\LogOutput.log` says why. |
 | `ShopPrice` | `15` | What the furniture shops ask for it before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many each furniture shop has for sale before the disaster. `0` takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours. Any value from `0` to `20`. |
 
@@ -55,8 +59,7 @@ The Ceiling Lamp. It lights up while your home has power.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `PowerUse` | `2` | How much power it uses while it is on. The game's wall lights use 1. Any value from `1` to `10`. |
-| `Materials` | `20004:2, 20002:3, 20210:1` | What it takes to craft the piece, written as item id:count pairs split by commas. 20004 is Scrap Metal, 20002 Broken Glass and 20210 Electronic Components. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. |
-| `CraftLevel` | `2` | The Production level you need to craft it. Its recipe shows at the workbench once you reach it. Any value from `2` to `5`. |
+| `Materials` | `20002:5, 20004:4` | What it costs to place the piece from the decoration screen, written as item id:count pairs split by commas. 20002 is Broken Glass and 20004 Scrap Metal. Up to 7 different items and up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and `BepInEx\LogOutput.log` says why. |
 | `ShopPrice` | `25` | What the furniture shops ask for it before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many each furniture shop has for sale before the disaster. `0` takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours. Any value from `0` to `20`. |
 
@@ -66,8 +69,7 @@ The Rug.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `Materials` | `20214:2, 20003:4, 20101:1` | What it takes to craft the piece, written as item id:count pairs split by commas. 20214 is Bandage, 20003 Waste Plastic and 20101 Cardboard. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. |
-| `CraftLevel` | `2` | The Production level you need to craft it. Its recipe shows at the workbench once you reach it. Any value from `2` to `5`. |
+| `Materials` | `20003:6, 20001:4` | What it costs to place the piece from the decoration screen, written as item id:count pairs split by commas. 20003 is Waste Plastic and 20001 Scrap Paper. Up to 7 different items and up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and `BepInEx\LogOutput.log` says why. |
 | `ShopPrice` | `30` | What the furniture shops ask for it before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many each furniture shop has for sale before the disaster. `0` takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours. Any value from `0` to `20`. |
 
@@ -77,19 +79,17 @@ The Framed Picture.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `Materials` | `20101:2, 20001:4` | What it takes to craft the piece, written as item id:count pairs split by commas. 20101 is Cardboard and 20001 Scrap Paper. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. |
-| `CraftLevel` | `2` | The Production level you need to craft it. Its recipe shows at the workbench once you reach it. Any value from `2` to `5`. |
+| `Materials` | `20001:4, 20005:2` | What it costs to place the piece from the decoration screen, written as item id:count pairs split by commas. 20001 is Scrap Paper and 20005 Wood Chips. Up to 7 different items and up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and `BepInEx\LogOutput.log` says why. |
 | `ShopPrice` | `20` | What the furniture shops ask for it before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many each furniture shop has for sale before the disaster. `0` takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours. Any value from `0` to `20`. |
 
 ## StringLights
 
-The String Lights. They need the Christmas DLC, which is free on Steam. Without it, the recipe and the shop stock go away, whatever these settings say.
+The String Lights. They need the Christmas DLC, which is free on Steam. Without it, they don't show on the decoration screen or in the shops, whatever these settings say.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `Materials` | `20003:2, 20002:2, 20210:1` | What it takes to craft the piece, written as item id:count pairs split by commas. 20003 is Waste Plastic, 20002 Broken Glass and 20210 Electronic Components. Up to 7 different items and up to 99 of each. A list the game cannot use (one it cannot read, an item that does not exist, a dye, or the same materials as another recipe) falls back to the default, with a line in `BepInEx\LogOutput.log` saying why. |
-| `CraftLevel` | `2` | The Production level you need to craft it. Its recipe shows at the workbench once you reach it. Any value from `2` to `5`. |
+| `Materials` | `20002:4, 20003:3` | What it costs to place the piece from the decoration screen, written as item id:count pairs split by commas. 20002 is Broken Glass and 20003 Waste Plastic. Up to 7 different items and up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and `BepInEx\LogOutput.log` says why. |
 | `ShopPrice` | `15` | What the furniture shops ask for it before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many each furniture shop has for sale before the disaster. `0` takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours. Any value from `0` to `20`. |
 

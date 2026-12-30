@@ -1,6 +1,6 @@
 # Home Decor
 
-The cabinets that hang on the walls of your home in Survival Log become real furniture. Move them, take them down, dye them and keep things in them. You can craft more at the workbench, or buy them in the furniture shops before the disaster.
+The cabinets that hang on the walls of your home in Survival Log become real furniture. Move them, take them down, dye them and keep things in them. You can place more of them from a decoration screen in Planning Mode, or buy them in the furniture shops before the disaster.
 
 It also adds a few things to make a home look lived in: a Wall Light and a Ceiling Lamp that light up the room, a Rug, a Framed Picture and String Lights.
 
@@ -15,37 +15,49 @@ Each one has storage, and you can move it to another wall spot, pack it up, take
 
 The `BuiltInCabinets` setting turns this off. A cabinet you moved or that holds things then stays where it is. An empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted.
 
-## Crafted cabinets
+## The decoration screen
 
-| Piece | Storage | Production level | Materials | Shop price | In each shop |
-| --- | --- | --- | --- | --- | --- |
-| Wide Wall Cabinet | 8 x 6 | 2 | 4 Wooden Plank, 2 Wood Strip, 2 Iron Parts | 35 | 2 |
-| Small Wall Cabinet | 6 x 4 | 2 | 2 Wooden Plank, 2 Wood Strip, 1 Iron Parts | 20 | 2 |
+Open Planning Mode and press **Decorate** in the bottom right corner. The screen shows a picture of every decoration, with what it costs. There are tabs, a search box, a button that shows only what you can make now, and a slider for the size of the pictures.
 
-The wide one is a kitchen cabinet with a range hood in the middle. The small one is a bathroom cabinet with open shelves. Both go on a wall spot. You can craft one in any of the game's 8 colors, or dye it later like other furniture. These are the defaults, and you can change all of them. Taking a piece down gives back about half of its materials.
+1. Pick a decoration. If it comes in colors, pick one too. Colors cost nothing extra.
+2. Press **Place**, then click a spot in your home. It appears right away and takes its materials from your bag and storage.
+3. Keep clicking to place more. Right click or press Esc to stop.
+
+To take a decoration back, click it while the screen is open. You get all of its materials back. A cabinet has to be empty first.
+
+Everything costs only scraps you can pick up: Scrap Paper, Broken Glass, Waste Plastic, Scrap Metal and Wood Chips. Nothing has to be crafted first, and no Production level is needed. The decorations are not in the workbench list.
+
+## Cabinets to add
+
+| Piece | Storage | Materials | Shop price | In each shop |
+| --- | --- | --- | --- | --- |
+| Wide Wall Cabinet | 8 x 6 | 12 Wood Chips, 4 Scrap Metal | 35 | 2 |
+| Small Wall Cabinet | 6 x 4 | 8 Wood Chips, 2 Scrap Metal | 20 | 2 |
+
+The wide one is a kitchen cabinet with a range hood in the middle. The small one is a bathroom cabinet with open shelves. Both go on a wall spot. You can place one in any of the game's 8 colors, or dye it later like other furniture. These are the defaults, and you can change all of them.
 
 A cabinet never gets smaller than what it holds. If you make the storage smaller and things in it need more room, it keeps that room until you take them out.
 
 ## Lamps and decorations
 
-| Piece | Where it goes | Power | Production level | Materials | Shop price | In each shop |
-| --- | --- | --- | --- | --- | --- | --- |
-| Wall Light | wall spot | 1 | 2 | 1 Scrap Metal, 3 Broken Glass, 1 Electronic Components | 15 | 2 |
-| Ceiling Lamp | wall spot, or the ceiling with Floor Plan | 2 | 2 | 2 Scrap Metal, 3 Broken Glass, 1 Electronic Components | 25 | 2 |
-| Rug | medium floor spot | none | 2 | 2 Bandage, 4 Waste Plastic, 1 Cardboard | 30 | 2 |
-| Framed Picture | wall spot | none | 2 | 2 Cardboard, 4 Scrap Paper | 20 | 2 |
-| String Lights | wall spot | none | 2 | 2 Waste Plastic, 2 Broken Glass, 1 Electronic Components | 15 | 2 |
+| Piece | Where it goes | Power | Materials | Shop price | In each shop |
+| --- | --- | --- | --- | --- | --- |
+| Wall Light | wall spot | 1 | 3 Broken Glass, 2 Scrap Metal, 1 Waste Plastic | 15 | 2 |
+| Ceiling Lamp | wall spot, or the ceiling with Floor Plan | 2 | 5 Broken Glass, 4 Scrap Metal | 25 | 2 |
+| Rug | medium floor spot | none | 6 Waste Plastic, 4 Scrap Paper | 30 | 2 |
+| Framed Picture | wall spot | none | 4 Scrap Paper, 2 Wood Chips | 20 | 2 |
+| String Lights | wall spot | none | 4 Broken Glass, 3 Waste Plastic | 15 | 2 |
 
 These are the defaults, and you can change all of them. None of these pieces can be dyed.
 
 - **The lamps** work like the game's wall lights. They light up while your home has power, use power while they are on, and you can turn them on and off.
-- **The Ceiling Lamp** goes on a wall spot like the Wall Light. To hang it from the ceiling, you need [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.8.0 or newer.
+- **The Ceiling Lamp** goes on a wall spot like the Wall Light. To hang it from the ceiling, you need [Floor Plan](https://www.nexusmods.com/survivallog/mods/158).
 - **The Rug** takes a medium floor spot, like a Sofa. People walk right over it. It is only a decoration: nobody sleeps, naps or does yoga on it.
-- **The String Lights** come from the Christmas DLC, which is free on Steam. Without the DLC their recipe and shop stock go away. String Lights you already placed stay where they are.
+- **The String Lights** come from the Christmas DLC, which is free on Steam. Without the DLC they don't show on the decoration screen or in the shops. String Lights you already placed stay where they are.
 
-With Floor Plan 0.8.0 or newer you can put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall or the ceiling.
+With [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.8.4 or newer, the decoration screen lets you put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall or the ceiling. Without Floor Plan, pieces go on the furniture spots of your home.
 
-**Test buttons**: with Cheat Menu installed, its Mod tests tab gets three buttons. **Show pieces** lists the numbers each piece is using. **Show built-in cabinets** says for each cabinet in your home whether it stands, is packed or was taken down, and whether the old one on the wall is hidden. **Unlock all recipes now** unlocks every recipe right away. The String Lights recipe stays locked without the Christmas DLC.
+**Test buttons**: with Cheat Menu installed, its Mod tests tab gets three buttons. **Show pieces** lists the numbers each piece is using. **Show built-in cabinets** says for each cabinet in your home whether it stands, is packed or was taken down, and whether the old one on the wall is hidden. **Give scraps** puts 50 of each scrap in your bag.
 
 ## Settings
 
@@ -78,10 +90,10 @@ The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean,
 
 ## Requirements
 
-- Survival Log 1.3.25706.
+- Survival Log 1.3.26018.
 - BepInEx for Survival Log.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.50.0 or newer. Home Decor does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
-- Optional: [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.8.0 or newer, to place the pieces anywhere on a wall, the floor or the ceiling instead of only on furniture spots. The Ceiling Lamp needs it to hang from the ceiling.
+- Optional: [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.8.4 or newer, to place the pieces anywhere on a wall, the floor or the ceiling instead of only on furniture spots. The Ceiling Lamp needs it to hang from the ceiling.
 - Optional: the Christmas DLC, free on Steam, for the String Lights.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each piece's materials show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.
 

@@ -11,12 +11,12 @@ namespace HomeDecor.Core;
 public sealed record MaterialProblem(string Log, FilledPhrase Reason);
 
 /// <summary>
-/// A recipe's materials as the player writes them in the settings, id:count pairs ("20004:4, 20104:2"), and as the
-/// recipe table holds them, each id once per piece.
+/// What a piece costs, as the player writes it in the settings, id:count pairs ("20004:4, 20005:2"), and as a list with
+/// each id once per scrap.
 /// </summary>
 public static class MaterialList
 {
-    /// <summary>The most different materials a stock recipe asks for (1.1.20151), so the crafting menu has room for them.</summary>
+    /// <summary>The most different materials a piece can cost, so the decoration screen has room for them.</summary>
     public const int MostKinds = 7;
 
     public const int MostOfOne = 99;
@@ -83,13 +83,9 @@ public static class MaterialList
 
     /// <summary>
     /// The materials to use: the player's, or the default when theirs cannot be used, with why. Theirs cannot be used
-    /// when the text cannot be read, names an item the game does not have, holds a dye (each coloured recipe is these
-    /// materials plus its dye), or matches another recipe's materials (a stock recipe's, or one <paramref name="taken"/>
-    /// by another piece), since the game files recipes by their materials and only one of two alike could be crafted.
+    /// when the text cannot be read or names an item the game does not have.
     /// </summary>
-    /// <param name="taken">Each other piece's materials, and whether they are its default, kept for it in case it falls back.</param>
-    /// <param name="recipeName">The name of what a stock recipe makes, in both languages, when it can be found.</param>
-    public static (int[] Materials, MaterialProblem? Problem) Choose(string? text, PieceKind kind, Func<int, bool> isItem, Func<IReadOnlyList<int>, int?> recipeUsing, IEnumerable<(PieceKind Kind, IReadOnlyList<int> Materials, bool IsDefault)> taken, Func<int, Phrase?>? recipeName = null)
+    public static (int[] Materials, MaterialProblem? Problem) Choose(string? text, PieceKind kind, Func<int, bool> isItem)
     {
         var standard = Standard(kind.Defaults.Materials);
 
@@ -101,34 +97,14 @@ public static class MaterialList
 
         if (materials.Distinct().FirstOrDefault(id => !isItem(id)) is var missing and > 0) return (standard, Problem($"the game has no item {missing}", Texts.MaterialsNotes.NoSuchItem.With(missing)));
 
-        if (materials.FirstOrDefault(Dyes.IsDye) is var dye and > 0) return (standard, Problem($"item {dye} is a dye, and picking a colour adds one when crafting", Texts.MaterialsNotes.Dye.With()));
-
-        if (recipeUsing(materials) is int other)
-        {
-            var reason = recipeName?.Invoke(other) is { } made ? Texts.MaterialsNotes.RecipeUses.With(made) : Texts.MaterialsNotes.SomeRecipeUses.With();
-
-            return (standard, Problem($"recipe {other} already uses them", reason));
-        }
-
-        var key = PieceRows.MaterialKey(materials);
-
-        foreach (var (piece, list, isDefault) in taken)
-        {
-            if (PieceRows.MaterialKey(list) != key) continue;
-
-            return isDefault
-                ? (standard, Problem($"they are the {piece.Name}'s default materials", Texts.MaterialsNotes.OtherDefault.With(piece.Title)))
-                : (standard, Problem($"the {piece.Name} already uses them", Texts.MaterialsNotes.OtherUses.With(piece.Title)));
-        }
-
         return (materials, null);
     }
 
     /// <summary>Pieces written back the way the settings hold them, "20102:3,20104:2", in the order they first appear.</summary>
     public static string Pairs(IEnumerable<int> pieces) => string.Join(",", pieces.GroupBy(id => id).Select(group => group.Key.ToString(CultureInfo.InvariantCulture) + ":" + group.Count().ToString(CultureInfo.InvariantCulture)));
 
-    /// <summary>The share of its materials a piece gives back when taken down by default, about what the game's furniture gives.</summary>
-    public const int DefaultReturnPercent = 50;
+    /// <summary>The share of its materials a piece gives back when taken down by default, so moving things around by taking them back costs nothing.</summary>
+    public const int DefaultReturnPercent = 100;
 
     /// <summary>
     /// What taking a piece down gives back: <paramref name="percent"/> of what it was made from. Each material gives
@@ -136,7 +112,7 @@ public static class MaterialList
     /// that share of all the pieces (at least one, unless the share is 0) is back. No material comes back more than it
     /// went in.
     /// </summary>
-    public static int[] GivenBack(IReadOnlyList<int> materials, int percent = DefaultReturnPercent)
+    public static int[] GivenBack(IReadOnlyList<int> materials, int percent)
     {
         var share = Math.Clamp(percent, 0, 100);
         var order = new List<int>();

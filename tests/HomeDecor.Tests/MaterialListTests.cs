@@ -13,10 +13,6 @@ public class MaterialListTests
 
     private static bool AnyItem(int id) => true;
 
-    private static int? NoOtherRecipe(IReadOnlyList<int> materials) => null;
-
-    private static readonly (PieceKind, IReadOnlyList<int>, bool)[] NothingTaken = Array.Empty<(PieceKind, IReadOnlyList<int>, bool)>();
-
     [Fact]
     public void EachPairBecomesThatManyPiecesInOrder()
     {
@@ -59,7 +55,7 @@ public class MaterialListTests
     [Fact]
     public void AUsableListIsChosen()
     {
-        var (materials, problem) = MaterialList.Choose("20373:2", Cabinet, AnyItem, NoOtherRecipe, NothingTaken);
+        var (materials, problem) = MaterialList.Choose("20373:2", Cabinet, AnyItem);
 
         Assert.Equal(new[] { 20373, 20373 }, materials);
         Assert.Null(problem);
@@ -68,7 +64,7 @@ public class MaterialListTests
     [Fact]
     public void AnEmptyListFallsBackToTheDefaultAndSaysSo()
     {
-        var (materials, problem) = MaterialList.Choose(" ", Cabinet, AnyItem, NoOtherRecipe, NothingTaken);
+        var (materials, problem) = MaterialList.Choose(" ", Cabinet, AnyItem);
 
         Assert.Equal(Fallback, materials);
         Assert.Equal("The list is empty, so this piece keeps its default materials.", problem!.Reason.En);
@@ -77,7 +73,7 @@ public class MaterialListTests
     [Fact]
     public void AnUnreadableListFallsBackToTheDefault()
     {
-        var (materials, problem) = MaterialList.Choose("scrap", Cabinet, AnyItem, NoOtherRecipe, NothingTaken);
+        var (materials, problem) = MaterialList.Choose("scrap", Cabinet, AnyItem);
 
         Assert.Equal(Fallback, materials);
         Assert.Contains("not written as item id:count", problem!.Log);
@@ -86,41 +82,11 @@ public class MaterialListTests
     [Fact]
     public void AnItemTheGameDoesNotHaveFallsBackToTheDefault()
     {
-        var (materials, problem) = MaterialList.Choose("20373:1, 99999:1", Cabinet, id => id != 99999, NoOtherRecipe, NothingTaken);
+        var (materials, problem) = MaterialList.Choose("20373:1, 99999:1", Cabinet, id => id != 99999);
 
         Assert.Equal(Fallback, materials);
         Assert.Equal("The game has no item 99999, so this piece keeps its default materials.", problem!.Reason.En);
         Assert.Equal("游戏里没有物品 99999，这件家具会改用默认材料。", problem.Reason.Zh);
-    }
-
-    // The game files recipes by their materials, so a list another recipe already uses would hide one of the two.
-    [Fact]
-    public void AnotherRecipesMaterialsFallBackToTheDefault()
-    {
-        var (materials, problem) = MaterialList.Choose("20373:1", Cabinet, AnyItem, list => list.SequenceEqual(new[] { 20373 }) ? 42 : null, NothingTaken);
-
-        Assert.Equal(Fallback, materials);
-        Assert.Contains("recipe 42", problem!.Log);
-        Assert.StartsWith("A recipe the game already has takes exactly these materials.", problem.Reason.En);
-    }
-
-    [Fact]
-    public void AStockRecipesMaterialsAreRefusedWithWhatItMakes()
-    {
-        var (materials, problem) = MaterialList.Choose("20373:1", Cabinet, AnyItem, _ => 42, NothingTaken, id => id == 42 ? new Phrase("Refrigerator Package", "冰箱包裹") : null);
-
-        Assert.Equal(Fallback, materials);
-        Assert.StartsWith("The game's Refrigerator Package recipe takes exactly these materials.", problem!.Reason.En);
-    }
-
-    [Fact]
-    public void AnotherPiecesMaterialsInAnyOrderFallBackToTheDefault()
-    {
-        var taken = new (PieceKind, IReadOnlyList<int>, bool)[] { (PieceRows.SmallWallCabinet, new[] { 20104, 20373, 20373 }, false) };
-        var (materials, problem) = MaterialList.Choose("20373:2, 20104:1", Cabinet, AnyItem, NoOtherRecipe, taken);
-
-        Assert.Equal(Fallback, materials);
-        Assert.StartsWith("The Small Wall Cabinet already takes exactly these materials.", problem!.Reason.En);
     }
 
     [Fact]
@@ -135,15 +101,14 @@ public class MaterialListTests
         Assert.All(PieceRows.Crafted, kind => Assert.NotEmpty(MaterialList.Standard(kind.Defaults.Materials)));
     }
 
-    // Taking a piece down gives back about half of its materials by default, like the game's furniture: half of
-    // each, rounded down, then the odd ones one more each until half the pieces are back.
+    // At 50 percent: half of each, rounded down, then the odd ones one more each until half the pieces are back.
     [Theory]
     [InlineData("20004:3, 20104:1, 20210:1", "20004:2")]
     [InlineData("20004:4, 20104:2, 20210:2", "20004:2, 20104:1, 20210:1")]
     [InlineData("20004:5, 20104:3, 20210:3, 20373:1", "20004:3, 20104:2, 20210:1")]
     public void TakingAPieceDownGivesBackAboutHalf(string made, string back)
     {
-        Assert.Equal(MaterialList.Standard(back), MaterialList.GivenBack(MaterialList.Standard(made)));
+        Assert.Equal(MaterialList.Standard(back), MaterialList.GivenBack(MaterialList.Standard(made), 50));
     }
 
     // The share given back of the recipe comes back, rounded down per material, topped up to the total.
@@ -170,16 +135,16 @@ public class MaterialListTests
     }
 
     [Fact]
-    public void ARecipeOfOnePieceStillGivesThatPieceBack()
+    public void APieceThatCostOneItemStillGivesItBack()
     {
-        Assert.Equal(new[] { 20004 }, MaterialList.GivenBack(new[] { 20004 }));
+        Assert.Equal(new[] { 20004 }, MaterialList.GivenBack(new[] { 20004 }, 50));
     }
 
     [Fact]
     public void NothingComesBackMoreThanItWentIn()
     {
         var materials = new[] { 1, 2, 3, 4, 5, 6, 7 };
-        var back = MaterialList.GivenBack(materials);
+        var back = MaterialList.GivenBack(materials, 50);
 
         Assert.Equal(3, back.Length);
         Assert.Equal(back.Length, back.Distinct().Count());

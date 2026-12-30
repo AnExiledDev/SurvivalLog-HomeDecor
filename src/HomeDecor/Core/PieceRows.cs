@@ -9,7 +9,6 @@ public enum Table
 {
     Item,
     Furniture,
-    Recipe,
     Action,
     Effect,
     Bag,
@@ -46,7 +45,7 @@ public enum Slot
 }
 
 /// <summary>
-/// The pieces and the table rows that make each one. Every package, recipe and unpack row is a copy of the game's
+/// The pieces and the table rows that make each one. Every package and unpack row is a copy of the game's
 /// Wardrobe rows. The furniture row is a copy of the stock piece a save writes it as: the Wardrobe for the cabinets, so
 /// they install, store and dye the same way, and a lamp, a mat or a frame for the others.
 /// </summary>
@@ -66,7 +65,7 @@ public static class PieceRows
     public static readonly (int Width, int Height) WardrobeBag = (8, 10);
 
     /// <summary>
-    /// The LED Light, a wall lamp that runs on power. The lamps are saved as one. It has no package or recipe of its
+    /// The LED Light, a wall lamp that runs on power. The lamps are saved as one. It has no package of its
     /// own, so their packages are saved as Electronic Components. It has no guidance row.
     /// </summary>
     public static readonly StockPiece LedLight = new(new RowIds(Item: 20210, Furniture: 64000, Recipe: 0, Action: 0, Effect: 0), DyedItem: 0, DyedRecipe: 0, "P_WallLight_002_S1_M02");
@@ -108,13 +107,6 @@ public static class PieceRows
     /// <summary>The game's wall cupboard icon, which every piece uses.</summary>
     public const string StockIcon = "../../Res/Furniture/UI_Item_Icon_Furnit_M_831300310.png";
 
-    /// <summary>
-    /// The Production levels a recipe can ask for. A new game starts at 1, and the game never hides a level 1 recipe, so
-    /// the lowest is 2.
-    /// </summary>
-    public const int LowestCraftLevel = 2;
-    public const int TopCraftLevel = 5;
-
     /// <summary>The pre-disaster shops (Config_ShopFurniture) that sell home furniture.</summary>
     public static readonly IReadOnlyList<int> Shops = new[] { 1, 14, 15, 16 };
 
@@ -125,17 +117,18 @@ public static class PieceRows
     /// <summary>P_Cupboard_006 has its pivot at the bottom. Its copy gets one at mid height, half a meter up.</summary>
     public const float UpstairsLift = 0.5f;
 
-    // Ids 995000 to 995999 for items and furniture, 99500 to 99599 for recipes, 100995000 and up for actions and effects.
+    // Ids 995000 to 995999 for items and furniture, 100995000 and up for actions and effects.
     public static readonly PieceKind WideWallCabinet = new()
     {
         Title = Texts.WideWallCabinet.Name,
         Description = Texts.WideWallCabinet.Description,
         Part = "WideWallCabinet",
+        Tab = DecorTab.Storage,
         Number = 1,
         Ids = CraftedIds(1),
         ResName = "Mod_HomeDecor_WideWallCabinet",
         Model = WideModel,
-        Defaults = new PieceSettings("20106:4, 20376:2, 20362:2", CraftLevel: 2, ShopPrice: 35, ShopStock: 2, BagWidth: 8, BagHeight: 6),
+        Defaults = new PieceSettings("20005:12, 20004:4", ShopPrice: 35, ShopStock: 2, BagWidth: 8, BagHeight: 6),
     };
 
     public static readonly PieceKind SmallWallCabinet = new()
@@ -143,11 +136,12 @@ public static class PieceRows
         Title = Texts.SmallWallCabinet.Name,
         Description = Texts.SmallWallCabinet.Description,
         Part = "SmallWallCabinet",
+        Tab = DecorTab.Storage,
         Number = 2,
         Ids = CraftedIds(2),
         ResName = "Mod_HomeDecor_SmallWallCabinet",
         Model = SmallModel,
-        Defaults = new PieceSettings("20106:2, 20376:2, 20362:1", CraftLevel: 2, ShopPrice: 20, ShopStock: 2, BagWidth: 6, BagHeight: 4),
+        Defaults = new PieceSettings("20005:8, 20004:2", ShopPrice: 20, ShopStock: 2, BagWidth: 6, BagHeight: 4),
     };
 
     /// <summary>The stock wall light. Both lamps are built on it, for its light and the switch that turns it on and off.</summary>
@@ -160,6 +154,7 @@ public static class PieceRows
         Title = Texts.WallLight.Name,
         Description = Texts.WallLight.Description,
         Part = "WallLight",
+        Tab = DecorTab.Lights,
         Number = 3,
         Ids = CraftedIds(3),
         SavedAs = LedLight,
@@ -170,7 +165,7 @@ public static class PieceRows
         IsLamp = true,
         Functions = new[] { TurnOn, TurnOff },
         WebIcon = "../../Res/Furniture/UI_Item_Icon_bideng.png",
-        Defaults = new PieceSettings("20004:1, 20002:3, 20210:1", CraftLevel: 2, ShopPrice: 15, ShopStock: 2, PowerUse: 1),
+        Defaults = new PieceSettings("20002:3, 20004:2, 20003:1", ShopPrice: 15, ShopStock: 2, PowerUse: 1),
     };
 
     public static readonly PieceKind CeilingLamp = new()
@@ -178,6 +173,7 @@ public static class PieceRows
         Title = Texts.CeilingLamp.Name,
         Description = Texts.CeilingLamp.Description,
         Part = "CeilingLamp",
+        Tab = DecorTab.Lights,
         Number = 4,
         Ids = CraftedIds(4),
         SavedAs = LedLight,
@@ -189,7 +185,7 @@ public static class PieceRows
         IsLamp = true,
         Functions = new[] { TurnOn, TurnOff },
         WebIcon = "../../Res/Furniture/UI_Item_Icon_dengguan.png",
-        Defaults = new PieceSettings("20004:2, 20002:3, 20210:1", CraftLevel: 2, ShopPrice: 25, ShopStock: 2, PowerUse: 2),
+        Defaults = new PieceSettings("20002:5, 20004:4", ShopPrice: 25, ShopStock: 2, PowerUse: 2),
     };
 
     public static readonly PieceKind Rug = new()
@@ -197,6 +193,7 @@ public static class PieceRows
         Title = Texts.Rug.Name,
         Description = Texts.Rug.Description,
         Part = "Rug",
+        Tab = DecorTab.Floor,
         Number = 5,
         Ids = CraftedIds(5),
         SavedAs = YogaMat,
@@ -209,7 +206,7 @@ public static class PieceRows
         // Only a decoration: the Yoga Mat's row it is copied from would let people do yoga on it.
         Functions = Array.Empty<int>(),
         WebIcon = "../../Res/Furniture/UI_Item_Icon_yujiadian.png",
-        Defaults = new PieceSettings("20214:2, 20003:4, 20101:1", CraftLevel: 2, ShopPrice: 30, ShopStock: 2),
+        Defaults = new PieceSettings("20003:6, 20001:4", ShopPrice: 30, ShopStock: 2),
     };
 
     public static readonly PieceKind FramedPicture = new()
@@ -217,6 +214,7 @@ public static class PieceRows
         Title = Texts.FramedPicture.Name,
         Description = Texts.FramedPicture.Description,
         Part = "FramedPicture",
+        Tab = DecorTab.Wall,
         Number = 6,
         Ids = CraftedIds(6),
         SavedAs = PhotoFrame,
@@ -225,7 +223,7 @@ public static class PieceRows
         CanDye = false,
         Functions = Array.Empty<int>(),
         WebIcon = "../../Res/Furniture/UI_Item_Icon_biaokuanghua.png",
-        Defaults = new PieceSettings("20101:2, 20001:4", CraftLevel: 2, ShopPrice: 20, ShopStock: 2),
+        Defaults = new PieceSettings("20001:4, 20005:2", ShopPrice: 20, ShopStock: 2),
     };
 
     public static readonly PieceKind StringLights = new()
@@ -233,6 +231,7 @@ public static class PieceRows
         Title = Texts.StringLights.Name,
         Description = Texts.StringLights.Description,
         Part = "StringLights",
+        Tab = DecorTab.Christmas,
         Number = 7,
         Ids = CraftedIds(7),
         SavedAs = PhotoFrame,
@@ -246,7 +245,7 @@ public static class PieceRows
         Functions = Array.Empty<int>(),
         Dlc = ChristmasDlc,
         WebIcon = "../../Res/Furniture/UI_Item_Icon_LED.png",
-        Defaults = new PieceSettings("20003:2, 20002:2, 20210:1", CraftLevel: 2, ShopPrice: 15, ShopStock: 2),
+        Defaults = new PieceSettings("20002:4, 20003:3", ShopPrice: 15, ShopStock: 2),
     };
 
     public static readonly PieceKind HomeGround = BuiltIn(995101, "HomeGroundCabinet", WideWallCabinet, WideWallCabinet.ResName, WideModel, 0f,
@@ -298,20 +297,14 @@ public static class PieceRows
         Scenery = scenery,
     };
 
-    /// <summary>The key the game files a recipe under: its materials, sorted.</summary>
-    public static string MaterialKey(IEnumerable<int> materials) => string.Join(",", materials.OrderBy(id => id));
-
     /// <summary>The name of the map point a built-in piece stands at. The mod adds it to the map's list of points.</summary>
     public static string NodeName(PieceKind kind) => "HomeDecor_" + kind.Part;
 
-    /// <param name="materials">The recipe's materials, each id once per piece. For a built-in piece, those of the piece it is like.</param>
+    /// <param name="materials">What the piece costs, each id once per scrap. For a built-in piece, that of the piece it is like.</param>
     /// <param name="settings">The numbers to write. For a built-in piece, those of the piece it is like.</param>
     /// <param name="bag">The storage grid to write, already held to what the piece's stored things need.</param>
-    /// <param name="isOffered">
-    /// Whether it can be crafted and sold now (see <see cref="IsOffered"/>). One that cannot gets no recipe, but keeps
-    /// its package and furniture rows, so the ones a save already holds still load.
-    /// </param>
-    public static PiecePlan Plan(PieceKind kind, IReadOnlyList<int> materials, PieceSettings settings, (int Width, int Height) bag, bool isOffered = true)
+    /// <param name="returnPercent">How much of its cost it gives back when it is taken down.</param>
+    public static PiecePlan Plan(PieceKind kind, IReadOnlyList<int> materials, PieceSettings settings, (int Width, int Height) bag, int returnPercent)
     {
         var lines = kind.Lines;
 
@@ -319,9 +312,9 @@ public static class PieceRows
 
         var rows = new List<RowPlan>();
 
-        if (kind.IsCrafted) rows.AddRange(PackageRows(kind, materials, settings, Zh).Where(row => isOffered || row.Table != Table.Recipe));
+        if (kind.IsCrafted) rows.AddRange(PackageRows(kind, Zh));
 
-        rows.Add(new RowPlan(Table.Furniture, kind.Ids.Furniture, kind.SavedAs.Ids.Furniture, FurnitureFields(kind, settings, MaterialList.GivenBack(materials), Zh)));
+        rows.Add(new RowPlan(Table.Furniture, kind.Ids.Furniture, kind.SavedAs.Ids.Furniture, FurnitureFields(kind, settings, MaterialList.GivenBack(materials, returnPercent), Zh)));
 
         if (kind.HasBag)
         {
@@ -337,25 +330,13 @@ public static class PieceRows
         return new PiecePlan(rows, lines);
     }
 
-    private static IEnumerable<RowPlan> PackageRows(PieceKind kind, IReadOnlyList<int> materials, PieceSettings settings, Func<string, string> zh)
+    private static IEnumerable<RowPlan> PackageRows(PieceKind kind, Func<string, string> zh)
     {
         var ids = kind.Ids;
         var package = kind.Key("Package");
         var unpack = kind.Key("Unpack");
         var unpacking = kind.Key("Unpacking");
 
-        yield return new RowPlan(Table.Recipe, ids.Recipe, kind.Copied.Ids.Recipe, new[]
-        {
-            new RowField("ID", ids.Recipe),
-            new RowField("ShopName", package),
-            new RowField("ShopName_Local", zh(package)),
-            new RowField("ProductID", new[] { ids.Item }),
-            new RowField("MaterialList", materials.ToArray()),
-            new RowField("perfect_item_id", materials.ToArray()),
-            // The Production level that shows it at the workbench and lets it be crafted.
-            new RowField("show_level", settings.CraftLevel),
-            new RowField("craft_level", settings.CraftLevel),
-        });
         yield return new RowPlan(Table.Item, ids.Item, kind.Copied.Ids.Item, new[]
         {
             new RowField("ID", ids.Item),
@@ -422,7 +403,7 @@ public static class PieceRows
         return fields;
     }
 
-    /// <summary>Whether a piece can be crafted and sold now: it needs no DLC, or the player has the one it needs.</summary>
+    /// <summary>Whether a piece can be placed and sold now: it needs no DLC, or the player has the one it needs.</summary>
     public static bool IsOffered(PieceKind kind, Func<int, bool> ownsDlc) => kind.Dlc == 0 || ownsDlc(kind.Dlc);
 
     /// <summary>
@@ -457,11 +438,10 @@ public static class PieceRows
     }
 
     /// <summary>
-    /// Why the plan cannot be written, or nothing if it can. Writing is all or nothing: a piece missing its recipe or
+    /// Why the plan cannot be written, or nothing if it can. Writing is all or nothing: a piece missing
     /// its storage is worse than no piece, and a stock row at one of our ids must never be replaced.
     /// </summary>
-    /// <param name="recipeUsing">The id of another recipe made of these materials in any order, or null.</param>
-    public static List<string> Problems(IEnumerable<RowPlan> rows, Func<Table, int, Slot> slotAt, Func<IReadOnlyList<int>, int?> recipeUsing)
+    public static List<string> Problems(IEnumerable<RowPlan> rows, Func<Table, int, Slot> slotAt)
     {
         var problems = new List<string>();
 
@@ -470,9 +450,6 @@ public static class PieceRows
             if (slotAt(row.Table, row.CopyFrom) == Slot.Empty) problems.Add($"{row.Table} {row.CopyFrom}, the row to copy, is missing");
 
             if (slotAt(row.Table, row.Id) == Slot.Stock) problems.Add($"{row.Table} {row.Id} is already used by the game");
-
-            if (row.Fields.FirstOrDefault(field => field.Name == "MaterialList")?.Value is int[] materials && recipeUsing(materials) is int other)
-                problems.Add($"Recipe {other} already uses the same materials, so only one of the two could be crafted");
         }
 
         return problems;

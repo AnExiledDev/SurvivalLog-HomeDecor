@@ -12,12 +12,9 @@ public sealed record Dye(int Slot, int Item, Phrase Name)
 }
 
 /// <summary>
-/// The coloured packages, made the way the game makes its coloured stock pieces (game 1.2.24510): for each dye a
-/// recipe of the plain recipe's materials plus that dye, crafting a package of its own that unpacks into the same
-/// piece, dyed. The game pairs a coloured recipe with its plain one by those materials, shows the dyes on the plain
-/// recipe's card and unlocks a coloured recipe along with its plain one (<c>ConfigManager::EnsureDyedFurnitureMaps</c>,
-/// <c>ToolTableManager::GetProductionCraftLockReason</c>). All four rows are copies of the
-/// stock piece's coloured rows of the same slot. A coloured recipe needs no level: the game asks for the plain one's.
+/// The game's eight dyes, which are the looks of a piece that takes them, and the coloured packages that versions up to
+/// 0.2.1 crafted. Nothing makes those any more, but their rows stay so one in a save still loads and installs. The rows
+/// are copies of the stock piece's coloured rows of the same slot.
 /// </summary>
 public static class Dyes
 {
@@ -32,8 +29,6 @@ public static class Dyes
         new(7, 20369, Texts.DyeColours.MistPurple),
         new(8, 20370, Texts.DyeColours.OchreRed),
     };
-
-    public static bool IsDye(int item) => All.Any(dye => dye.Item == item);
 
     /// <summary>
     /// The ids of a crafted piece's coloured rows for one dye. Piece 1 has packages 995201 to 995208 and recipes 99511
@@ -84,25 +79,15 @@ public static class Dyes
         };
     }
 
-    /// <summary>The four rows of one coloured package: its recipe, the package, and its unpack action and effect.</summary>
-    public static IReadOnlyList<RowPlan> Rows(PieceKind kind, Dye dye, IReadOnlyList<int> materials)
+    /// <summary>The three rows of one coloured package: the package, and its unpack action and effect.</summary>
+    public static IReadOnlyList<RowPlan> Rows(PieceKind kind, Dye dye)
     {
         var ids = Ids(kind, dye);
         var stock = StockIds(kind.Copied, dye);
         var lines = Lines(kind, dye);
-        var recipe = materials.Append(dye.Item).ToArray();
 
         return new[]
         {
-            new RowPlan(Table.Recipe, ids.Recipe, stock.Recipe, new[]
-            {
-                new RowField("ID", ids.Recipe),
-                new RowField("ShopName", lines[0].Key),
-                new RowField("ShopName_Local", lines[0].Zh),
-                new RowField("ProductID", new[] { ids.Item }),
-                new RowField("MaterialList", recipe),
-                new RowField("perfect_item_id", recipe),
-            }),
             new RowPlan(Table.Item, ids.Item, stock.Item, new[]
             {
                 new RowField("ID", ids.Item),
