@@ -5,15 +5,18 @@ namespace HomeDecor.Tests;
 
 public class PieceRowsTests
 {
-    public static IEnumerable<object[]> Parts => PieceRows.All.Select(kind => new object[] { kind.Part });
+    // The pieces that do something or are built in. DecorationsTests has the ones that are only decoration.
+    private static readonly IReadOnlyList<PieceKind> Own = PieceRows.Crafted.Concat(PieceRows.BuiltIns).ToList();
+
+    public static IEnumerable<object[]> Parts => Own.Select(kind => new object[] { kind.Part });
 
     public static IEnumerable<object[]> CraftedParts => PieceRows.Crafted.Select(kind => new object[] { kind.Part });
 
     public static IEnumerable<object[]> BuiltInParts => PieceRows.BuiltIns.Select(kind => new object[] { kind.Part });
 
-    public static IEnumerable<object[]> BagParts => PieceRows.All.Where(kind => kind.HasBag).Select(kind => new object[] { kind.Part });
+    public static IEnumerable<object[]> BagParts => Own.Where(kind => kind.HasBag).Select(kind => new object[] { kind.Part });
 
-    private static PieceKind Kind(string part) => PieceRows.All.Single(kind => kind.Part == part);
+    private static PieceKind Kind(string part) => Own.Single(kind => kind.Part == part);
 
     private static PiecePlan Plan(PieceKind kind, PieceSettings? settings = null, (int, int)? bag = null)
     {
@@ -37,7 +40,7 @@ public class PieceRowsTests
         Assert.Equal(new[] { 100995001, 100995002, 100995003, 100995004, 100995005, 100995006, 100995007 }, PieceRows.Crafted.Select(kind => kind.Ids.Action));
         Assert.Equal(new[] { 995003, 995004, 995005, 995006, 995007 }, new[] { PieceRows.WallLight, PieceRows.CeilingLamp, PieceRows.Rug, PieceRows.FramedPicture, PieceRows.StringLights }.Select(kind => kind.Ids.Furniture));
         Assert.Equal(new[] { 995101, 995102, 995103, 995104, 995105 }, PieceRows.BuiltIns.Select(kind => kind.Ids.Furniture));
-        Assert.All(PieceRows.All, kind =>
+        Assert.All(Own, kind =>
         {
             Assert.InRange(kind.Ids.Furniture, 995000, 995999);
 
@@ -75,7 +78,7 @@ public class PieceRowsTests
     {
         Assert.Equal(new[] { Surface.Wall, Surface.Wall, Surface.Wall, Surface.Ceiling, Surface.Floor, Surface.Wall, Surface.WallAndCeiling }, PieceRows.Crafted.Select(kind => kind.Surface));
         Assert.All(PieceRows.BuiltIns, kind => Assert.Equal(Surface.Wall, kind.Surface));
-        Assert.All(PieceRows.All.Where(kind => kind != PieceRows.Rug), kind => Assert.Equal(PieceRows.WallSlot, Field(Furniture(kind), "SlotType")));
+        Assert.All(Own.Where(kind => kind != PieceRows.Rug), kind => Assert.Equal(PieceRows.WallSlot, Field(Furniture(kind), "SlotType")));
         Assert.Equal(PieceRows.FloorSlot, Field(Furniture(PieceRows.Rug), "SlotType"));
     }
 
@@ -134,8 +137,8 @@ public class PieceRowsTests
     [Fact]
     public void OnlyTheLampsUsePower()
     {
-        Assert.Equal(new[] { PieceRows.WallLight, PieceRows.CeilingLamp }, PieceRows.All.Where(kind => kind.IsLamp));
-        Assert.All(PieceRows.All.Where(kind => !kind.IsLamp), kind => Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "PowerCost"));
+        Assert.Equal(new[] { PieceRows.WallLight, PieceRows.CeilingLamp }, Own.Where(kind => kind.IsLamp));
+        Assert.All(Own.Where(kind => !kind.IsLamp), kind => Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "PowerCost"));
         Assert.Equal((1, 2), (PieceRows.WallLight.Defaults.PowerUse, PieceRows.CeilingLamp.Defaults.PowerUse));
     }
 
@@ -143,8 +146,8 @@ public class PieceRowsTests
     [Fact]
     public void PeopleWorkAtTheNewPiecesThemselves()
     {
-        Assert.All(PieceRows.All.Where(kind => kind.SavedAs != PieceRows.Wardrobe), kind => Assert.Equal("", Field(Furniture(kind), "ActionPos")));
-        Assert.All(PieceRows.All.Where(kind => kind.SavedAs == PieceRows.Wardrobe), kind => Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "ActionPos"));
+        Assert.All(Own.Where(kind => kind.SavedAs != PieceRows.Wardrobe), kind => Assert.Equal("", Field(Furniture(kind), "ActionPos")));
+        Assert.All(Own.Where(kind => kind.SavedAs == PieceRows.Wardrobe), kind => Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "ActionPos"));
     }
 
     // The String Lights use the Christmas DLC's model. Without the DLC they are not offered, but placed ones still load.
@@ -154,7 +157,7 @@ public class PieceRowsTests
         Assert.False(PieceRows.IsOffered(PieceRows.StringLights, _ => false));
         Assert.True(PieceRows.IsOffered(PieceRows.StringLights, dlc => dlc == PieceRows.ChristmasDlc));
         Assert.False(PieceRows.IsOffered(PieceRows.StringLights, dlc => dlc != PieceRows.ChristmasDlc));
-        Assert.All(PieceRows.All.Where(kind => kind != PieceRows.StringLights), kind => Assert.True(PieceRows.IsOffered(kind, _ => false)));
+        Assert.All(Own.Where(kind => kind != PieceRows.StringLights), kind => Assert.True(PieceRows.IsOffered(kind, _ => false)));
     }
 
     // A model that cannot be loaded shows the picture instead, so a String Lights piece never turns invisible.
@@ -246,8 +249,8 @@ public class PieceRowsTests
     [Fact]
     public void OnlyTheCabinetsHaveStorage()
     {
-        Assert.All(PieceRows.All, kind => Assert.Equal(kind.SavedAs == PieceRows.Wardrobe, kind.HasBag));
-        Assert.All(PieceRows.All.Where(kind => !kind.HasBag), kind =>
+        Assert.All(Own, kind => Assert.Equal(kind.SavedAs == PieceRows.Wardrobe, kind.HasBag));
+        Assert.All(Own.Where(kind => !kind.HasBag), kind =>
         {
             Assert.DoesNotContain(Plan(kind).Rows, row => row.Table == Table.Bag);
             Assert.DoesNotContain(Furniture(kind).Fields, field => field.Name == "BagId");
@@ -269,7 +272,7 @@ public class PieceRowsTests
     [Fact]
     public void NoPieceHoldsMoreThanTheWardrobeItIsSavedAs()
     {
-        Assert.All(PieceRows.All, kind =>
+        Assert.All(Own, kind =>
         {
             Assert.Equal((8, 10), kind.LargestBag);
             Assert.True(kind.SettingsFrom.Defaults.BagWidth <= kind.LargestBag.Width);

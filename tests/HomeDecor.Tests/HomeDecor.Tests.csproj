@@ -30,5 +30,6 @@
     <Compile Include="$(ToolkitSrc)\Core\TranslationFile.cs" Link="Toolkit\TranslationFile.cs" />
     <Compile Include="$(ToolkitSrc)\Core\TranslationCheck.cs" Link="Toolkit\TranslationCheck.cs" />
     <EmbeddedResource Include="..\..\src\HomeDecor\translations\*.json" LogicalName="HomeDecor.translations.%(Filename)%(Extension)" Link="translations\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\src\HomeDecor\icons\*.webp" LogicalName="HomeDecor.icons.%(Filename)%(Extension)" Link="icons\%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

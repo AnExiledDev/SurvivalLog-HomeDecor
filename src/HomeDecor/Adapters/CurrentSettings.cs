@@ -16,6 +16,8 @@ internal static class CurrentSettings
     private static PieceSettings[] _current = PieceRows.Crafted.Select(kind => kind.Defaults).ToArray();
     private static volatile bool _isSwapOn = true;
     private static volatile int _returnPercent = MaterialList.DefaultReturnPercent;
+    private static volatile int _decorationCost = DecorationCost.NormalPercent;
+    private static volatile bool _isForCats = true;
     private static int _version;
 
     public static IReadOnlyList<PieceSettings> Current => _current;
@@ -29,7 +31,7 @@ internal static class CurrentSettings
     public static int Version => Volatile.Read(ref _version);
 
     /// <summary>The settings a piece follows: its own, or those of the crafted piece a built-in one is like.</summary>
-    public static PieceSettings Of(PieceKind kind) => _current[IndexOf(kind.SettingsFrom)];
+    public static PieceSettings Of(PieceKind kind) => kind.IsDecoration ? kind.Defaults : _current[IndexOf(kind.SettingsFrom)];
 
     public static void Set(PieceKind kind, PieceSettings settings)
     {
@@ -49,6 +51,19 @@ internal static class CurrentSettings
     public static void SetReturnPercent(int percent)
     {
         _returnPercent = percent;
+        Interlocked.Increment(ref _version);
+    }
+
+    /// <summary>What the decorations cost, in percent of their own prices.</summary>
+    public static int DecorationCostPercent => _decorationCost;
+
+    /// <summary>The cat may sit on the pieces made for it.</summary>
+    public static bool IsForCats => _isForCats;
+
+    public static void SetDecorations(int costPercent, bool isForCats)
+    {
+        _decorationCost = costPercent;
+        _isForCats = isForCats;
         Interlocked.Increment(ref _version);
     }
 

@@ -46,6 +46,9 @@ internal sealed class DecorSession
 
     private int _settingsSeen = -1;
     private object? _writtenSeen;
+
+    /// <summary>The tiles as last made. Null when something they show changed.</summary>
+    private IReadOnlyList<DecorItem>? _items;
     private (bool, int) _languageSeen;
 
     public DecorSession(PieceTables tables, Action<string> log, Action<string> warn)
@@ -227,6 +230,7 @@ internal sealed class DecorSession
         _writtenSeen = PieceTables.Written;
         _languageSeen = language;
         _isDirty = true;
+        _items = null;
     }
 
     private void Show()
@@ -242,11 +246,18 @@ internal sealed class DecorSession
 
         if (config == null) return DecorView.Closed(_iconSize);
 
-        var choices = Choices(config);
-        var items = PieceRows.Crafted.Where(CanOffer).Select(kind => DecorItem.Of(kind, PieceChoices.MaterialsOf(choices, kind), isChinese)).ToList();
-        var materials = Scraps.Shown(items.Select(item => item.Costs)).Select(id => Material(config, id)).ToList();
+        if (_items == null)
+        {
+            var choices = Choices(config);
 
-        return new DecorView(true, _hand?.Kind.Ids.Furniture ?? 0, _iconSize, materials, items);
+            _items = DecorItem.Of(PieceRows.Crafted.Concat(PieceRows.Decorations).Where(CanOffer), kind => MaterialsOf(choices, kind), isChinese);
+        }
+
+        _page.List(_items);
+
+        var materials = Scraps.Shown(_items.SelectMany(item => item.Looks).Select(look => look.Costs)).Select(id => Material(config, id)).ToList();
+
+        return new DecorView(true, _hand?.Kind.Ids.Furniture ?? 0, _iconSize, materials);
     }
 
     private static DecorMaterial Material(ConfigManager config, int id)
@@ -261,13 +272,15 @@ internal sealed class DecorSession
     private bool CanOffer(PieceKind kind) => PieceTables.Written.Contains(kind) && PieceRows.IsOffered(kind, _tables.OwnsDlc);
 
     private static IReadOnlyList<Cost> CostsOf(PieceKind kind) =>
-        GameSingleton.Existing<ConfigManager>() is { } config ? Scraps.Costs(PieceChoices.MaterialsOf(Choices(config), kind)) : Array.Empty<Cost>();
+        GameSingleton.Existing<ConfigManager>() is { } config ? Scraps.Costs(MaterialsOf(Choices(config), kind)) : Array.Empty<Cost>();
+
+    private static int[] MaterialsOf(IReadOnlyList<PieceChoice> choices, PieceKind kind) => PieceChoices.MaterialsOf(choices, kind, CurrentSettings.DecorationCostPercent);
 
     private void StartPlacing(int furniture, int dye)
     {
         StopPlacing();
 
-        if (PieceRows.OfFurniture(furniture) is not { IsCrafted: true } kind || !CanOffer(kind) || (dye > 0 && !kind.CanDye)) return;
+        if (PieceRows.OfFurniture(furniture) is not { IsPlaceable: true } kind || !CanOffer(kind) || (dye > 0 && !kind.CanDye)) return;
 
         _isDirty = true;
 
@@ -408,7 +421,7 @@ internal sealed class DecorSession
             return;
         }
 
-        var materials = GameSingleton.Existing<ConfigManager>() is { } config ? PieceChoices.MaterialsOf(Choices(config), kind) : Array.Empty<int>();
+        var materials = GameSingleton.Existing<ConfigManager>() is { } config ? MaterialsOf(Choices(config), kind) : Array.Empty<int>();
 
         HomeStock.Give(Scraps.Costs(MaterialList.GivenBack(materials, CurrentSettings.ReturnPercent)));
         _isDirty = true;

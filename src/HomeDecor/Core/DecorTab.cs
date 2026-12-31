@@ -5,7 +5,15 @@ public enum DecorTab
 {
     Storage,
     Lights,
+    Furniture,
     Wall,
     Floor,
+    Plants,
+    Food,
+    Shelf,
+    Books,
+    Tools,
+    Fences,
+    Street,
     Christmas,
 }

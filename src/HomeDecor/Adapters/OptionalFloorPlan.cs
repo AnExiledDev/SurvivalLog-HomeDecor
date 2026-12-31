@@ -5,7 +5,7 @@ using System.Reflection;
 namespace HomeDecor.Adapters;
 
 /// <summary>
-/// Floor Plan, when it is installed (0.8.4 or newer). It is optional: with it a decoration goes anywhere, without it on
+/// Floor Plan, when it is installed (0.9.0 or newer). It is optional: with it a decoration goes anywhere, without it on
 /// the game's furniture spots. Its API is found by name the first time it is needed, so this mod builds and loads
 /// without it, and every call fails soft.
 /// </summary>
@@ -60,7 +60,7 @@ internal static class OptionalFloorPlan
 
             if (begin == null || cancel == null)
             {
-                log("Floor Plan 0.8.4 or newer is not installed, so decorations go on the game's furniture spots");
+                log("Floor Plan 0.9.0 or newer is not installed, so decorations go on the game's furniture spots");
 
                 return false;
             }

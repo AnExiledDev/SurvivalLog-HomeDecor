@@ -81,7 +81,7 @@ internal static class SpotPlacer
 
         if (kind.IsLamp) world.__PowerManager_k__BackingField?.RefreshBudgetAndPanel();
 
-        world.__CodexManager_k__BackingField?.TryUnlock(CodexCategory.Furniture, kind.Ids.Furniture);
+        if (kind.IsCrafted) world.__CodexManager_k__BackingField?.TryUnlock(CodexCategory.Furniture, kind.Ids.Furniture);
         plans.NotifyFurnitureOccupancy(furniture);
         EventDispatcherTools.NotifyGlobal<string, long, string>(EnumNotify_Fmod.Fmod_Play2dAction, PlaceSound, furniture.InstanceId, "");
 
@@ -93,7 +93,7 @@ internal static class SpotPlacer
     {
         if (GameSingleton.Existing<BattleLogicWorld>()?._InstallPlanManager?.FindCellOccupant(spot) is not { } furniture) return null;
 
-        return PieceRows.OfFurniture(furniture.AgentConfigId) is { IsCrafted: true } kind ? (kind, furniture) : null;
+        return PieceRows.OfFurniture(furniture.AgentConfigId) is { IsPlaceable: true } kind ? (kind, furniture) : null;
     }
 
     /// <summary>Takes the piece out of the home. False when the game kept it.</summary>

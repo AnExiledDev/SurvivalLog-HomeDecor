@@ -26,8 +26,9 @@ public static class PieceChoices
         }).ToList();
 
     /// <summary>The materials of a piece as chosen. A built-in piece has those of the crafted piece it is like.</summary>
-    public static int[] MaterialsOf(IReadOnlyList<PieceChoice> choices, PieceKind kind) =>
-        choices.First(choice => choice.Kind == kind.SettingsFrom).Materials;
+    /// <param name="costPercent">The setting all decorations share. The other pieces have settings of their own.</param>
+    public static int[] MaterialsOf(IReadOnlyList<PieceChoice> choices, PieceKind kind, int costPercent = DecorationCost.NormalPercent) =>
+        kind.Decoration is { } decoration ? DecorationCost.Of(decoration, costPercent) : choices.First(choice => choice.Kind == kind.SettingsFrom).Materials;
 
     /// <summary>Why the piece cannot use the list in this setting, in the player's language, or "" when it can.</summary>
     public static string Problem(IReadOnlyList<PieceChoice> choices, string section, string key, bool isChinese) =>

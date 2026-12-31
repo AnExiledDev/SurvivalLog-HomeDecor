@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+- Adds 420 decorations to the decoration screen: furniture, rugs, plants, food, books, tools, wall pieces, fences, street pieces and small things for shelves and tables. They only cost scraps, and bigger ones cost more.
+- Colors and versions of the same decoration share one picture. Pick the one you want under its name.
+- The screen has a tab for each kind of decoration.
+- Your cat sits on the new rugs, chairs, stools, benches, counters, the pillow and the folded clothes. It climbs the Christmas Cat Tree like the game's Cat Tree. The new `CatUsesThem` setting turns this off.
+- With Floor Plan 0.9.0 or newer, small things can stand on tables, shelves and other furniture.
+- The new `CostPercent` setting makes these decorations cheaper or more expensive.
+- Eight of them come from the free Christmas DLC, and you only see those when you have it.
+
 ## 0.3.1
 
 - Adds a decoration screen to Planning Mode. Press Decorate in the bottom right corner, pick a decoration from the pictures, then click where you want it. It is placed right away.

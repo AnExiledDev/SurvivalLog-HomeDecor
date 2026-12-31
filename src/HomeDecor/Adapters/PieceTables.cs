@@ -139,10 +139,10 @@ internal sealed class PieceTables
 
         foreach (var kind in PieceRows.All)
         {
-            var materials = PieceChoices.MaterialsOf(choices, kind);
+            var materials = PieceChoices.MaterialsOf(choices, kind, CurrentSettings.DecorationCostPercent);
             var wanted = CurrentSettings.Of(kind);
-            var bag = BagSize(agents, kind, wanted);
-            var plan = PieceRows.Plan(kind, materials, wanted, bag, CurrentSettings.ReturnPercent);
+            var bag = kind.HasBag ? BagSize(agents, kind, wanted) : (Width: 0, Height: 0);
+            var plan = PieceRows.Plan(kind, materials, wanted, bag, CurrentSettings.ReturnPercent, CurrentSettings.IsForCats);
             var problems = PieceRows.Problems(plan.Rows, (table, id) => views[table].SlotAt(id, _ours));
 
             if (problems.Count > 0)
@@ -167,8 +167,9 @@ internal sealed class PieceTables
             written.Add(kind);
         }
 
-        Skipped = skipped;
-        Written = written;
+        Skipped = skipped.ToHashSet<PieceKind>(ReferenceEqualityComparer.Instance);
+        Written = written.ToHashSet<PieceKind>(ReferenceEqualityComparer.Instance);
+        Step("the cat's favourite spots", () => SetCatSpots(config, written));
 
         if (written.Count == 0) return;
 
@@ -181,6 +182,8 @@ internal sealed class PieceTables
         Step("shop lists", () => AddToShops(tables.Shops, crafted));
         ShopStock.Restock(crafted.Select(pair => (pair.Kind.Ids.Furniture, pair.Stock)).ToList());
 
+        _log($"{written.Count(kind => kind.IsDecoration)} of {PieceRows.Decorations.Count} decorations added at {CurrentSettings.DecorationCostPercent}% of their cost, {written.Count(kind => kind.CatHeight > 0)} pieces for the cat {(CurrentSettings.IsForCats ? "on" : "off")}");
+
         foreach (var (kind, stock) in crafted)
         {
             var wanted = CurrentSettings.Of(kind);
@@ -189,6 +192,34 @@ internal sealed class PieceTables
 
             _log($"{kind.Name} added: item {kind.Ids.Item}, furniture {kind.Ids.Furniture}, materials {MaterialText(PieceChoices.MaterialsOf(choices, kind))}, price {wanted.ShopPrice}, stock {stock}{power}{offer}");
         }
+    }
+
+    /// <summary>Puts our pieces on the list of furniture the cat likes best, or takes them off it. The game reads the list each time the cat picks a spot.</summary>
+    private void SetCatSpots(ConfigManager config, IReadOnlyCollection<PieceKind> written)
+    {
+        var cat = config.Get_Config_Pet(CatSpots.Cat);
+
+        if (cat == null)
+        {
+            _log("the game has no cat in its tables, so the cat does not use the decorations");
+
+            return;
+        }
+
+        var now = new List<int>();
+
+        if (cat.PreferredFurnitureIds != null)
+            foreach (var id in cat.PreferredFurnitureIds) now.Add(id);
+
+        var wanted = CurrentSettings.IsForCats ? written.Where(kind => CatSpots.Ids.Contains(kind.Ids.Furniture)).Select(kind => kind.Ids.Furniture).ToArray() : Array.Empty<int>();
+
+        if (CatSpots.Preferred(now, wanted) is not { } next) return;
+
+        var list = new Il2CppSystem.Collections.Generic.List<int>();
+
+        foreach (var id in next) list.Add(id);
+
+        cat.PreferredFurnitureIds = list;
     }
 
     /// <summary>
@@ -321,16 +352,16 @@ internal sealed class PieceTables
 
         var stale = false;
 
-        foreach (var kind in PieceRows.All)
-            if (kind.CanDye && !names.Contains(kind.ResName)) stale |= names.Add(kind.ResName);
+        foreach (var kind in PieceRows.Dyeable)
+            if (!names.Contains(kind.ResName)) stale |= names.Add(kind.ResName);
 
         // A lookup built before our rows were written lacks them too.
         var ids = config._dyeableFurnitureIds;
         var furniture = config._Config_Furniture_Dict;
 
         if (ids != null && furniture != null && config._dyeableSourceDict?.Pointer == furniture.Pointer)
-            foreach (var kind in PieceRows.All)
-                if (kind.CanDye && furniture.ContainsKey(kind.Ids.Furniture) && !ids.Contains(kind.Ids.Furniture)) stale = true;
+            foreach (var kind in PieceRows.Dyeable)
+                if (furniture.ContainsKey(kind.Ids.Furniture) && !ids.Contains(kind.Ids.Furniture)) stale = true;
 
         if (!stale) return false;
 

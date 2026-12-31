@@ -1,7 +1,10 @@
 // Home Decor's web half. Runs in Root.html, the document every game page iframe sits in. While Planning Mode is up it
-// puts a Decorate button on that screen, and the decoration screen the button opens. Names, counts and costs come from
-// the plugin in the view it sends, and labels in window.__homedecorWords. Talks to the plugin through Exiled's Toolkit's
-// page API ("slmod|homedecor|<verb>") and is driven by window.__homedecor.show(view).
+// puts a Decorate button on that screen, and the decoration screen the button opens. The pieces, with
+// their names and costs, come from the plugin through window.__homedecor.list(items), and what changes while decorating
+// (material counts, the piece being placed) through window.__homedecor.show(view). Labels are in window.__homedecorWords.
+// Talks to the plugin through Exiled's Toolkit's page API ("slmod|homedecor|<verb>").
+//
+// A tile is one piece in all its looks. A look is a dye, or a version of a decoration with its own picture and cost.
 (function () {
   if (window.__homedecor) return;
 
@@ -12,6 +15,7 @@
   var TILE = 130;
   var FIRST_TILES = 40;
   var MORE_TILES = 40;
+  var TABS = ['Storage', 'Lights', 'Furniture', 'Wall', 'Floor', 'Plants', 'Food', 'Shelf', 'Books', 'Tools', 'Fences', 'Street', 'Christmas'];
 
   var CSS = [
     '#hd-root{position:fixed;inset:0;z-index:60;pointer-events:none;color:#efe7d8;font:15px/1.4 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;user-select:none}',
@@ -24,8 +28,8 @@
     '.hd-placing .hd-panel{opacity:.35}.hd-placing .hd-panel:hover{opacity:1}',
     '.hd-head{display:flex;align-items:center;padding:16px 20px 10px;font-size:25px;font-weight:700}',
     '.hd-x{margin-left:auto!important;background:none;border:0;color:#b8ab95!important;font-size:24px!important;padding:0 6px}.hd-x:hover{color:#ffc93c!important}',
-    '.hd-tabs{display:flex;border-bottom:2px solid #4a3b28;padding:0 12px}',
-    '.hd-tabs button{flex:1 1 auto;min-width:0;background:none;border:0;border-bottom:4px solid transparent;padding:8px 2px 9px;font-size:16px;color:#b8ab95;white-space:nowrap}',
+    '.hd-tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid #4a3b28;padding:0 12px}',
+    '.hd-tabs button{flex:0 0 auto;background:none;border:0;border-bottom:4px solid transparent;padding:6px 9px 5px;font-size:16px;color:#b8ab95;white-space:nowrap}',
     '.hd-tabs button:hover{color:#efe7d8}.hd-tabs button.hd-on{color:#ffc93c;border-color:#ffc93c}',
     '.hd-row{display:flex;gap:10px;align-items:center;padding:12px 20px 4px;white-space:nowrap}',
     '.hd-search{flex:1;min-width:0;background:#120d08;border:1px solid #4a3b28;border-radius:7px;padding:8px 12px;font-size:16px!important;cursor:text!important;outline:0;user-select:text}.hd-search:focus{border-color:#ffc93c}',
@@ -36,6 +40,8 @@
     '.hd-grid{flex:1;min-height:0;overflow-y:auto;padding:4px 20px 14px;display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;scrollbar-color:#5b4a33 #17110b}',
     '.hd-t{position:relative;background:#17110b;border:2px solid #8f3b32;border-radius:8px;cursor:pointer;overflow:hidden;text-align:center;min-width:0}',
     '.hd-t:hover{background:#2b2117}.hd-t.hd-ok{border-color:#5f9a3c}.hd-t.hd-sel{outline:3px solid #ffc93c}',
+    // Pictures off the screen are not drawn until they scroll in.
+    '.hd-t{content-visibility:auto;contain-intrinsic-size:auto 200px}',
     '.hd-t .hd-pic{display:block;width:100%;aspect-ratio:1;object-fit:contain;padding:7%;background:radial-gradient(#554a3c,#2b231a)}.hd-t:not(.hd-ok) .hd-pic{filter:saturate(.45) brightness(.7)}',
     '.hd-t b{font-size:14px;font-weight:600;line-height:1.25;margin:5px 4px 2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}',
     '.hd-c{display:flex;flex-wrap:wrap;justify-content:center;gap:0 5px;padding:1px 2px 6px;font-size:14px}.hd-c span{display:flex;align-items:center}.hd-c img{width:20px;height:20px;object-fit:contain}',
@@ -47,6 +53,7 @@
     '.hd-info>img{flex:none;width:170px;height:170px;object-fit:contain;background:radial-gradient(#6a5d4b,#322a20);border-radius:8px;padding:8px}.hd-info>div{flex:1;min-width:0}',
     '.hd-info h3{margin:0;font-size:21px}.hd-info p{margin:2px 0 7px;color:#b8ab95}',
     '.hd-sw{display:flex;align-items:center;gap:6px;margin-bottom:8px}.hd-sw button{width:30px;height:30px;padding:0;border:2px solid #4a3b28;border-radius:6px;background:linear-gradient(135deg,#7a6a55 50%,#40362a 50%)}.hd-sw button:hover{border-color:#efe7d8}.hd-sw button.hd-on{border-color:#ffc93c;box-shadow:0 0 0 1px #ffc93c}',
+    '.hd-names{flex-wrap:wrap;max-height:112px;overflow-y:auto;scrollbar-color:#5b4a33 #17110b}.hd-names button{width:auto;height:auto;padding:4px 11px;background:#17110b;font-size:14px}',
     '.hd-need{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}.hd-need .hd-m{font-size:15px}',
     '.hd-go{background:#ffc93c;color:#231a05!important;font-weight:700!important;border:0;border-radius:7px;padding:10px 26px;font-size:17px!important}.hd-go:disabled{background:#4a3f30;color:#94866f!important;cursor:default}',
     '.hd-hint{position:absolute;left:calc((100% - 620px)/2);bottom:130px;transform:translateX(-50%);background:#17110bf0;border:1px solid #ffc93c;border-radius:9px;padding:12px 22px;font-size:19px;text-align:center;width:max-content;max-width:calc(100% - 660px)}',
@@ -55,6 +62,7 @@
   var etk = null;
   var pageWatch = null;
   var view = null;
+  var items = [];
   var placed = null;
   var isTyping = false;
 
@@ -63,7 +71,7 @@
   var query = '';
   var isOnlyMakeable = false;
   var selected = 0;
-  var looks = {};
+  var picked = {};
   var drawnLimit = FIRST_TILES;
   var size = 100;
   var sizeSent = null;
@@ -106,30 +114,44 @@
   }
 
   function canMake(item) {
-    return item.cost.every(function (cost) { return owned(cost[0]) >= cost[1]; });
+    return lookOf(item).cost.every(function (cost) { return owned(cost[0]) >= cost[1]; });
   }
 
   function itemOf(id) {
-    return view.items.find(function (item) { return item.id === id; });
+    return items.find(function (item) { return item.looks.some(function (look) { return look.id === id; }); });
+  }
+
+  // A tile goes by the furniture id of its first look.
+  function keyOf(item) {
+    return item.looks[0].id;
   }
 
   function lookOf(item) {
-    var slot = looks[item.id] || 0;
+    return item.looks[picked[keyOf(item)] || 0] || item.looks[0];
+  }
 
-    return item.looks.some(function (look) { return look.slot === slot; }) ? slot : 0;
+  // Versions of a decoration have names of their own. Dyes go by their colour.
+  function hasVersions(item) {
+    return item.looks.length > 1 && !item.looks.some(function (look) { return look.color; });
+  }
+
+  function isCalled(item, wanted) {
+    return item.name.toLowerCase().indexOf(wanted) >= 0 || hasVersions(item) && item.looks.some(function (look) { return look.name.toLowerCase().indexOf(wanted) >= 0; });
   }
 
   function matches(item) {
     var wanted = query.trim().toLowerCase();
 
-    return (tab === 'All' || item.tab === tab) && (!wanted || item.name.toLowerCase().indexOf(wanted) >= 0) && (!isOnlyMakeable || canMake(item));
+    return (tab === 'All' || item.tab === tab) && (!wanted || isCalled(item, wanted)) && (!isOnlyMakeable || canMake(item));
   }
 
   function place(item) {
     if (!item || !canMake(item)) return;
 
+    var look = lookOf(item);
+
     stopTyping();
-    send('place|' + item.id + '|' + lookOf(item));
+    send('place|' + look.id + '|' + look.slot);
   }
 
   // One set of nodes per Planning Mode page, filled in again on each draw.
@@ -216,12 +238,12 @@
 
       if (!button || !item) return;
 
-      if (button.dataset.slot === undefined) { place(item); return; }
+      if (button.dataset.look === undefined) { place(item); return; }
 
-      looks[item.id] = Number(button.dataset.slot);
+      picked[selected] = Number(button.dataset.look);
 
-      // A new colour while placing goes on with the piece in that colour.
-      if (view.placing === item.id) place(item);
+      // A new look while placing goes on with the piece in that look.
+      if (view.placing && itemOf(view.placing) === item) place(item);
       draw();
     });
 
@@ -287,8 +309,8 @@
   function drawTabs(ui) {
     var tabs = ['All'];
 
-    ['Storage', 'Lights', 'Wall', 'Floor', 'Christmas'].forEach(function (name) {
-      if (view.items.some(function (item) { return item.tab === name; })) tabs.push(name);
+    TABS.forEach(function (name) {
+      if (items.some(function (item) { return item.tab === name; })) tabs.push(name);
     });
 
     if (tabs.indexOf(tab) < 0) tab = 'All';
@@ -314,23 +336,24 @@
   }
 
   function drawGrid(ui) {
-    var found = view.items.filter(matches);
+    var found = items.filter(matches);
     var scrolled = ui.grid.scrollTop;
 
-    if (!found.some(function (item) { return item.id === selected; })) selected = found.length ? found[0].id : 0;
+    if (!found.some(function (item) { return keyOf(item) === selected; })) selected = found.length ? keyOf(found[0]) : 0;
 
     ui.grid.replaceChildren();
     found.slice(0, drawnLimit).forEach(function (item) {
-      var tile = ui.el('div', 'hd-t' + (canMake(item) ? ' hd-ok' : '') + (item.id === selected ? ' hd-sel' : ''), ui.grid);
+      var look = lookOf(item);
+      var tile = ui.el('div', 'hd-t' + (canMake(item) ? ' hd-ok' : '') + (keyOf(item) === selected ? ' hd-sel' : ''), ui.grid);
 
-      tile.dataset.id = item.id;
+      tile.dataset.id = keyOf(item);
       tile.title = item.name + '\n' + item.about;
-      picture(tile, item.icon, 'hd-pic');
+      picture(tile, look.icon, 'hd-pic');
       ui.el('b', '', tile).textContent = item.name;
 
       var costs = ui.el('div', 'hd-c', tile);
 
-      item.cost.forEach(function (cost) {
+      look.cost.forEach(function (cost) {
         var chip = ui.el('span', owned(cost[0]) < cost[1] ? 'hd-no' : '', costs);
 
         picture(chip, materialOf(cost[0]).icon);
@@ -352,28 +375,33 @@
 
     if (!item) return;
 
-    picture(ui.info, item.icon);
+    var shown = lookOf(item);
+
+    picture(ui.info, shown.icon);
 
     var side = ui.el('div', '', ui.info);
 
     ui.el('h3', '', side).textContent = item.name;
     ui.el('p', '', side).textContent = say('on' + item.on) + (item.power ? ' \u00b7 ' + say('power') : '');
+    ui.el('p', '', side).textContent = item.about;
 
     if (item.looks.length > 1) {
-      var swatches = ui.el('div', 'hd-sw', side);
+      var isNamed = hasVersions(item);
+      var swatches = ui.el('div', 'hd-sw' + (isNamed ? ' hd-names' : ''), side);
 
-      item.looks.forEach(function (look) {
-        var button = ui.el('button', look.slot === lookOf(item) ? 'hd-on' : '', swatches);
+      item.looks.forEach(function (look, index) {
+        var button = ui.el('button', look === shown ? 'hd-on' : '', swatches);
 
-        button.dataset.slot = look.slot;
+        button.dataset.look = index;
         button.title = look.name;
+        if (isNamed) button.textContent = look.name;
         if (look.color) button.style.background = look.color;
       });
     }
 
     var need = ui.el('div', 'hd-need', side);
 
-    item.cost.forEach(function (cost) {
+    shown.cost.forEach(function (cost) {
       var material = materialOf(cost[0]);
       var chip = ui.el('span', 'hd-m' + (material.n < cost[1] ? ' hd-no' : ''), need);
 
@@ -432,7 +460,12 @@
     else if (pageWatch) pageWatch.refresh();
   }
 
-  window.__homedecor = { show: show, stopTyping: stopTyping };
+  // The plugin sends the list just before the view that needs it, so nothing is drawn here.
+  function list(next) {
+    items = next;
+  }
+
+  window.__homedecor = { list: list, show: show, stopTyping: stopTyping };
 
   (window.ExiledToolkitReady = window.ExiledToolkitReady || []).push(function (toolkit) {
     etk = toolkit;

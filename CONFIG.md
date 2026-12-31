@@ -11,6 +11,15 @@ On the Mod Manager's Mods screen (0.14.0 or newer), `Materials` shows as item ca
 | `BuiltInCabinets` | `true` | On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted. |
 | `MaterialsReturned` | `100` | How much of its materials a piece from this mod gives back when you take it back on the decoration screen or take it apart, in percent. `100` gives everything back. `0` gives nothing back. Any value from `0` to `100`. |
 
+## Decorations
+
+These two are for the 420 decorations that have no section of their own.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `CostPercent` | `100` | How many scraps the decorations cost, in percent. `100` is their normal cost. `50` is half, `200` is double. Every decoration costs at least one of each scrap it needs. Any value from `10` to `500`. |
+| `CatUsesThem` | `true` | On, your cat sits on rugs, chairs, stools and other decorations it fits on, and uses the Christmas cat tree. Off, it leaves them alone. A cat tree that already stands follows this after you load the save again. |
+
 ## Interface
 
 | Setting | Default | What it does |

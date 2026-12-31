@@ -28,7 +28,7 @@ public static class DevCheats
 
         var lines = new List<string>();
 
-        foreach (var kind in PieceRows.All)
+        foreach (var kind in PieceRows.Crafted.Concat(PieceRows.BuiltIns))
         {
             var ids = kind.Ids;
 
@@ -45,6 +45,8 @@ public static class DevCheats
 
             lines.Add($"{kind.Name} ({kind.Part}): furniture {ids.Furniture}{storage}, price {row.FurniturePrice}{cost}");
         }
+
+        lines.Add($"Decorations: {PieceRows.Decorations.Count(kind => furniture.ContainsKey(kind.Ids.Furniture))} of {PieceRows.Decorations.Count} in the game's tables, at {CurrentSettings.DecorationCostPercent}% of their cost");
 
         return string.Join("\n", lines);
     }

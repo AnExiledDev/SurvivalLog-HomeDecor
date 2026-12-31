@@ -16,19 +16,20 @@ namespace HomeDecor;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.homedecor";
-    private const string Version = "0.3.1";
+    private const string Version = "0.4.0";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const string ToolkitVersion = ">=0.50.0";
 
     private const string HomeSection = "Home";
+    private const string DecorationsSection = "Decorations";
 
     public override void Load()
     {
         _uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
-            "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a package from the game: cabinets into Wardrobe packages, lamps into Electronic Components, the rug into a Yoga Mat Package, and the picture and string lights into Collage Photo Frame Packages. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Pieces you placed are already saved as the game's furniture (cabinets as Wardrobes, lamps as LED Lights, the rug as a Yoga Mat, the picture and string lights as Collage Photo Frames), so nothing in them is lost. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.\n" +
-            "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的包裹都会变成游戏里原有的包裹：吊柜变成衣柜包裹，灯变成电器元件，地毯变成瑜伽垫包裹，装饰画和串灯变成拼贴相框包裹。背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。摆好的家具本来就按游戏里原有的家具保存（吊柜是衣柜，灯是LED照明灯，地毯是瑜伽垫，装饰画和串灯是拼贴相框），里面的东西不会丢。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。");
+            "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a package from the game: cabinets into Wardrobe packages, lamps into Electronic Components, the rug into a Yoga Mat Package, and the picture and string lights into Collage Photo Frame Packages. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Pieces you placed are already saved as the game's furniture (cabinets as Wardrobes, lamps as LED Lights, the rug as a Yoga Mat, the picture and string lights as Collage Photo Frames), so nothing in them is lost. The other decorations turn into Yoga Mats on the floor and Collage Photo Frames on walls and ceilings. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.\n" +
+            "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的包裹都会变成游戏里原有的包裹：吊柜变成衣柜包裹，灯变成电器元件，地毯变成瑜伽垫包裹，装饰画和串灯变成拼贴相框包裹。背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。摆好的家具本来就按游戏里原有的家具保存（吊柜是衣柜，灯是LED照明灯，地毯是瑜伽垫，装饰画和串灯是拼贴相框），里面的东西不会丢。其他装饰品，地上的会变成瑜伽垫，墙上和天花板上的会变成拼贴相框。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。");
 
         _builtInSwap = Config.Bind(HomeSection, "BuiltInCabinets", true,
             "On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted.\n" +
@@ -42,6 +43,14 @@ public sealed class Plugin : BasePlugin
             "How big the pictures on the decoration screen are, in percent. The slider on the screen changes this too.\n" +
             "装饰界面上图片的大小（百分比）。界面上的滑块也会改这个数值。",
             new AcceptableValueRange<int>(IconSizes.Smallest, IconSizes.Biggest)));
+
+        var cost = Config.Bind(DecorationsSection, "CostPercent", DecorationCost.NormalPercent, new ConfigDescription(
+            "How many scraps the decorations cost, in percent. 100 is their normal cost. 50 is half, 200 is double. Every decoration costs at least one of each scrap it needs. The cabinets, lamps, rug, picture and string lights have their own settings below.\n" +
+            "装饰品需要多少废料（百分比）。100 是正常价格，50 是一半，200 是两倍。每件装饰品需要的每种废料至少要一个。吊柜、灯、地毯、装饰画和串灯在下面有各自的设置。",
+            new AcceptableValueRange<int>(DecorationCost.LeastPercent, DecorationCost.MostPercent)));
+        var isForCats = Config.Bind(DecorationsSection, "CatUsesThem", true,
+            "On, your cat sits on rugs, chairs, stools and other decorations it fits on, and uses the Christmas cat tree. Off, it leaves them alone.\n" +
+            "打开时，猫会坐在地毯、椅子、凳子和其他适合它的装饰品上，也会用圣诞猫爬架。关闭后，它不会去用这些东西。");
 
         foreach (var kind in PieceRows.Crafted) BindSettings(kind);
 
@@ -59,6 +68,14 @@ public sealed class Plugin : BasePlugin
             CurrentSettings.SetReturnPercent(percent);
             TableWakes.Wake();
         });
+        LiveSettings.Watch(cost, _ => UseDecorations());
+        LiveSettings.Watch(isForCats, _ => UseDecorations());
+
+        void UseDecorations()
+        {
+            CurrentSettings.SetDecorations(cost.Value, isForCats.Value);
+            TableWakes.Wake();
+        }
 
         var tables = new PieceTables(message => Log.LogInfo(message));
         var hooks = new PatchKit(new Harmony(Guid), Warn);
@@ -68,6 +85,7 @@ public sealed class Plugin : BasePlugin
         ShopStock.Apply(hooks);
         UninstallPrep.Apply(hooks);
         PieceModel.Apply(hooks, message => Log.LogInfo(message));
+        PieceIcons.Place();
         BuiltInSwap.Apply(hooks);
         SceneryHider.Apply(hooks);
         SpotClicks.Apply(hooks);
@@ -90,6 +108,7 @@ public sealed class Plugin : BasePlugin
             BuiltInSwap.Tick();
             SceneryHider.Tick();
             decor.Tick();
+            PieceIcons.Report(message => Log.LogInfo(message));
         };
         AddComponent<PieceTicker>();
         Log.LogInfo($"Home Decor {Version} loaded");

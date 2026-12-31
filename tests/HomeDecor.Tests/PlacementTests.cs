@@ -49,7 +49,7 @@ public class PlacementTests
     public void PiecesThatShareAModelNameShareItsMeshesAndPivot()
     {
         Assert.Equal(PieceRows.Models.Count, PieceRows.Models.Select(model => model.ResName).Distinct().Count());
-        Assert.Equal(8, PieceRows.Models.Count);
+        Assert.Equal(8 + PieceRows.Decorations.Count, PieceRows.Models.Count);
     }
 
     [Fact]
@@ -86,8 +86,8 @@ public class PlacementTests
         Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.WallAndCeiling }));
         Assert.False(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Floor, IsWalkedOver = true }));
         Assert.True(Placement.KeepsObstacle(new PieceKind { Surface = Surface.Floor }));
-        Assert.All(PieceRows.All, kind => Assert.False(Placement.KeepsObstacle(kind)));
-        Assert.All(PieceRows.Models, model => Assert.False(model.KeepsObstacle));
+        Assert.All(PieceRows.Crafted.Concat(PieceRows.BuiltIns), kind => Assert.False(Placement.KeepsObstacle(kind)));
+        Assert.Equal(PieceRows.Decorations.Where(kind => kind.Decoration!.Spot == DecorSpot.Floor).Select(kind => kind.ResName), PieceRows.Models.Where(model => model.KeepsObstacle).Select(model => model.ResName));
     }
 
     // Each built-in cabinet stands on its own map point in its own home.
@@ -118,5 +118,15 @@ public class PlacementTests
             Assert.Equal(0, fields["PackageID"]);
         });
         Assert.Throws<ArgumentException>(() => PieceRows.GuidancePlan(PieceRows.WideWallCabinet));
+    }
+
+    // Models have their pivot anywhere, so this is what makes a piece touch the surface it is put on.
+    [Theory]
+    [InlineData(Surface.Floor, -2f, -1f, -4f)]
+    [InlineData(Surface.Wall, -2f, -3f, -5f)]
+    [InlineData(Surface.Ceiling, -2f, -5f, -4f)]
+    public void ADecorationTouchesItsSurfaceByTheMiddle(Surface surface, float x, float y, float z)
+    {
+        Near(new Point(x, y, z), Placement.CentreOffset(surface, new Point(1f, 1f, 3f), new Point(3f, 5f, 5f)));
     }
 }

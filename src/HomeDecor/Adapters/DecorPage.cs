@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ExiledToolkit.Game;
 using ExiledToolkit.Web;
 using HomeDecor.Core;
@@ -13,6 +14,7 @@ internal sealed class DecorPage
 {
     private readonly WebPage _page;
     private string? _sent;
+    private string? _sentList;
 
     public DecorPage(Action<string> log)
     {
@@ -36,7 +38,19 @@ internal sealed class DecorPage
     public void Forget()
     {
         _sent = null;
+        _sentList = null;
         _page.ForgetWords();
+    }
+
+    /// <summary>Sends every piece the screen can show, unless the page has this list already.</summary>
+    public void List(IReadOnlyList<DecorItem> items)
+    {
+        var script = DecorList.ToScript(items);
+
+        if (script == _sentList) return;
+
+        _sentList = script;
+        _page.Call($"list({script})");
     }
 
     /// <summary>Draws the view, or takes everything off the page with null. The same view is sent once.</summary>

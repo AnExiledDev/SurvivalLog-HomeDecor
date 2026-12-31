@@ -11,7 +11,7 @@ public static class FloorPlanPieces
 {
     public static IEnumerable<KeyValuePair<int, string>> Pieces()
     {
-        foreach (var kind in PieceRows.All) yield return new KeyValuePair<int, string>(kind.Ids.Furniture, SurfaceName(kind.Surface));
+        foreach (var kind in PieceRows.All) yield return new KeyValuePair<int, string>(kind.Ids.Furniture, kind.GoesOnTop ? "floor+top" : SurfaceName(kind.Surface));
     }
 
     public static string SurfaceName(Surface surface) => surface switch

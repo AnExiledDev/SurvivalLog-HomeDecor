@@ -27,6 +27,7 @@ internal static class PieceModel
     private const string Folder = "Assets/RuntimeAssets/Prefabs/Furniture/";
     private const string ModelName = "HomeDecorModel";
     private const string OurPrefix = "HomeDecor_";
+    private const string CatPoint = "PetPoint";
 
     /// <summary>How far the bar over the piece floats above its top, in meters.</summary>
     private const float HeadBarAboveTop = 0.15f;
@@ -49,6 +50,8 @@ internal static class PieceModel
 
     private static readonly Look[] Looks = PieceRows.Models.Select(model => new Look(model)).ToArray();
 
+    private static readonly Dictionary<string, Look> ByPath = Looks.ToDictionary(look => look.Path);
+
     private static Action<string> _log = _ => { };
     private static GameObject? _holder;
 
@@ -59,7 +62,8 @@ internal static class PieceModel
 
         _log = log;
 
-        foreach (var look in Looks) look.Build = ModelBuilds.Add("Home Decor", look.ResName, () => Template(look));
+        // The decorations are built when one is first needed. Building hundreds of them on every load would be slow.
+        foreach (var look in Looks.Where(look => !look.Data.IsCentred)) look.Build = ModelBuilds.Add("Home Decor", look.ResName, () => Template(look));
 
         hooks.Patch(typeof(PieceModel), typeof(BattleResource), "LoadOfficialPrefab", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
         hooks.Patch(typeof(PieceModel), typeof(PreLoaderDataExtension), "AddChild", prefix: nameof(SkipPreloadingOurModel), consequence: ifMissed);
@@ -68,17 +72,14 @@ internal static class PieceModel
     /// <summary>The model whose prefab is at <paramref name="path"/>, or null.</summary>
     private static Look? LookAt(string? path)
     {
-        for (var i = 0; i < Looks.Length; i++)
-            if (Looks[i].Path == path) return Looks[i];
-
-        return null;
+        return path != null && ByPath.TryGetValue(path, out var look) ? look : null;
     }
 
     private static bool GiveOurModel(string __0, ref GameObject __result)
     {
         if (LookAt(__0) is not { } look) return true;
 
-        __result = look.Build?.Get() ?? StockPrefab(look);
+        __result = (look.Data.IsCentred ? BuildNow(look) : look.Build?.Get()) ?? StockPrefab(look);
 
         return false;
     }
@@ -170,11 +171,12 @@ internal static class PieceModel
         // The stock cabinet hangs from its pivot. One with its pivot at the bottom is moved down, so its middle is on the spot.
         ours.transform.localPosition = new UnityEngine.Vector3(0f, Placement.MeshOffset(look.PivotLift) / scale.y, 0f);
 
-        var made = CopyMeshes(shown.transform, ours.transform, layer, meshName);
+        var made = CopyMeshes(shown.transform, ours.transform, layer, meshName, look.Data.IsCentred);
 
         if (made.Count == 0) throw new InvalidOperationException(shown.name + " has no meshes to copy");
 
-        if (meshName != null) Hang(ours.transform, made);
+        if (meshName != null) Move(ours.transform, made, isStraight: true, Placement.HangOffset);
+        else if (look.Data.IsCentred) Move(ours.transform, made, isStraight: false, (min, max) => Placement.CentreOffset(look.Data.Surface, min, max));
 
         var (worldMin, worldMax) = WorldBounds(made);
 
@@ -183,6 +185,10 @@ internal static class PieceModel
         // A hanging piece must not stop people walking under it, and the base's box would sit on the floor below it.
         if (!look.Data.KeepsObstacle)
             foreach (var obstacle in copy.GetComponentsInChildren<NavMeshObstacle>(true)) Object.DestroyImmediate(obstacle);
+        else if (look.Data.IsCentred)
+            foreach (var obstacle in copy.GetComponentsInChildren<NavMeshObstacle>(true)) (obstacle.center, obstacle.size) = Fit(obstacle.transform, worldMin, worldMax);
+
+        if (look.Data.CatHeight > 0) AddCatPoint(root, look.Data.CatHeight, worldMin, worldMax);
 
         if (look.Data.IsLamp && look.Data.Surface == Surface.Ceiling) HangBulb(copy, look, worldMin, worldMax);
 
@@ -209,21 +215,25 @@ internal static class PieceModel
         if (look.Data.CanDye) SetDyes(copy, look, made);
         else ClearDyes(copy);
 
-        _log($"{look.ResName} model built from {shown.name} on {look.Data.ModelBase}: {made.Count} meshes, {worldMax.x - worldMin.x:0.00} x {worldMax.y - worldMin.y:0.00} x {worldMax.z - worldMin.z:0.00} m");
+        if (!look.Data.IsCentred) _log($"{look.ResName} model built from {shown.name} on {look.Data.ModelBase}: {made.Count} meshes, {worldMax.x - worldMin.x:0.00} x {worldMax.y - worldMin.y:0.00} x {worldMax.z - worldMin.z:0.00} m");
     }
 
     /// <summary>
     /// Hangs one mesh taken out of a bigger model from the pivot of <paramref name="into"/>. Its place and turn in the
     /// bigger model are dropped: the string of lights lies flat in the fallen tree, but the mesh itself is upright.
     /// </summary>
-    private static void Hang(Transform into, List<MeshRenderer> made)
+    private static void Move(Transform into, List<MeshRenderer> made, bool isStraight, Func<Point, Point, Point> offset)
     {
-        foreach (var renderer in made) renderer.transform.localRotation = Quaternion.identity;
+        if (isStraight)
+            foreach (var renderer in made) renderer.transform.localRotation = Quaternion.identity;
 
         var (worldMin, worldMax) = WorldBounds(made);
         var min = into.InverseTransformPoint(worldMin);
         var max = into.InverseTransformPoint(worldMax);
-        var by = Placement.HangOffset(new Point(min.x, min.y, min.z), new Point(max.x, max.y, max.z));
+        // The base prefab may be turned, which swaps which corner is the lower one.
+        var by = offset(
+            new Point(Math.Min(min.x, max.x), Math.Min(min.y, max.y), Math.Min(min.z, max.z)),
+            new Point(Math.Max(min.x, max.x), Math.Max(min.y, max.y), Math.Max(min.z, max.z)));
 
         foreach (var renderer in made) renderer.transform.localPosition += new UnityEngine.Vector3(by.X, by.Y, by.Z);
     }
@@ -264,7 +274,7 @@ internal static class PieceModel
     /// Hangs a mesh on <paramref name="into"/> for each mesh of the stock prefab, or only for the one called
     /// <paramref name="meshName"/>, where it sits in the prefab. The meshes and materials are the stock ones, shared.
     /// </summary>
-    private static List<MeshRenderer> CopyMeshes(Transform shown, Transform into, int layer, string? meshName)
+    private static List<MeshRenderer> CopyMeshes(Transform shown, Transform into, int layer, string? meshName, bool isShownOnly)
     {
         var made = new List<MeshRenderer>();
         var inverse = Quaternion.Inverse(shown.rotation);
@@ -277,6 +287,9 @@ internal static class PieceModel
             if (filter == null || filter.sharedMesh == null) continue;
 
             if (meshName != null && !IsMesh(source, meshName)) continue;
+
+            // Some decorations carry hidden parts, like a second set of ornaments.
+            if (isShownOnly && !IsShown(source, shown)) continue;
 
             var at = source.transform;
             // Never the stock name: a part with it, at the spot, would look like the scenery cabinet and get hidden.
@@ -296,6 +309,50 @@ internal static class PieceModel
         }
 
         return made;
+    }
+
+    /// <summary>A part shows when it and everything above it, up to the prefab, is on.</summary>
+    private static bool IsShown(MeshRenderer renderer, Transform prefab)
+    {
+        if (!renderer.enabled) return false;
+
+        for (var at = renderer.transform; at != null && at.Pointer != prefab.Pointer; at = at.parent)
+            if (!at.gameObject.activeSelf) return false;
+
+        return true;
+    }
+
+    /// <summary>The cat jumps to the child of the prefab with this name. Without one it stays beside the piece.</summary>
+    private static void AddCatPoint(Transform root, float height, UnityEngine.Vector3 worldMin, UnityEngine.Vector3 worldMax)
+    {
+        var point = root.Find(CatPoint);
+
+        if (point == null)
+        {
+            point = new GameObject(CatPoint).transform;
+            point.SetParent(root, false);
+        }
+
+        point.position = new UnityEngine.Vector3((worldMin.x + worldMax.x) / 2f, worldMin.y + height, (worldMin.z + worldMax.z) / 2f);
+    }
+
+    /// <summary>One decoration's model, or null when it can't be built, so the game shows the piece it is saved as.</summary>
+    private static GameObject? BuildNow(Look look)
+    {
+        if (look.HasFailed) return null;
+
+        try
+        {
+            if (Template(look) is { } template) return template;
+        }
+        catch (Exception ex)
+        {
+            _log($"{look.ResName} could not be built: {ex.Message}");
+        }
+
+        look.HasFailed = true;
+
+        return null;
     }
 
     /// <summary>The world box around every mesh, from the meshes' own bounds, which can be read even when the mesh cannot.</summary>
@@ -560,6 +617,9 @@ internal static class PieceModel
         public string ScenerySource { get; }
 
         public GameObject? Template { get; set; }
+
+        /// <summary>It could not be built once, so it is not tried again.</summary>
+        public bool HasFailed { get; set; }
 
         public ModelBuild? Build { get; set; }
     }

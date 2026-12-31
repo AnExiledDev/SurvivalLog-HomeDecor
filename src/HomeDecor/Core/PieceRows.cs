@@ -54,6 +54,9 @@ public static class PieceRows
     /// <summary>The kind of spot a wall piece goes in (Config_SlotType).</summary>
     public const int WallSlot = 4;
 
+    /// <summary>Where the decorations' icons go, inside the game's WebUI folder.</summary>
+    public const string WebIconFolder = "Res/Mods/HomeDecor";
+
     /// <summary>
     /// The Wardrobe. The cabinets are saved as one, and every package row is copied from its rows. It has no guidance
     /// row, so a save that holds one never stops the game from setting down a piece of its own. Its storage is the
@@ -206,6 +209,7 @@ public static class PieceRows
         // Only a decoration: the Yoga Mat's row it is copied from would let people do yoga on it.
         Functions = Array.Empty<int>(),
         WebIcon = "../../Res/Furniture/UI_Item_Icon_yujiadian.png",
+        CatHeight = 0.05f,
         Defaults = new PieceSettings("20003:6, 20001:4", ShopPrice: 30, ShopStock: 2),
     };
 
@@ -267,20 +271,22 @@ public static class PieceRows
 
     public static readonly IReadOnlyList<PieceKind> BuiltIns = new[] { HomeGround, HomeUpstairsLeft, HomeUpstairsSide, HomeUpstairsRight, GirlHome };
 
-    public static readonly IReadOnlyList<PieceKind> All = Crafted.Concat(BuiltIns).ToArray();
+    /// <summary>The pieces that are only decoration. They share their settings.</summary>
+    public static readonly IReadOnlyList<PieceKind> Decorations = DecorationRows.All.Select(row => row.ToKind()).ToArray();
+
+    public static readonly IReadOnlyList<PieceKind> All = Crafted.Concat(BuiltIns).Concat(Decorations).ToArray();
+
+    /// <summary>The pieces that take dyes.</summary>
+    public static readonly IReadOnlyList<PieceKind> Dyeable = All.Where(kind => kind.CanDye).ToArray();
+
+    private static readonly Dictionary<int, PieceKind> ByFurniture = All.ToDictionary(kind => kind.Ids.Furniture);
 
     /// <summary>The models the mod builds, each once. Two pieces with the same made-up name share one model.</summary>
     public static IReadOnlyList<PieceLook> Models =>
         All.Select(PieceLook.Of).Distinct().ToList();
 
     /// <summary>The piece with this furniture id, or null for any other furniture.</summary>
-    public static PieceKind? OfFurniture(int furniture)
-    {
-        for (var i = 0; i < All.Count; i++)
-            if (All[i].Ids.Furniture == furniture) return All[i];
-
-        return null;
-    }
+    public static PieceKind? OfFurniture(int furniture) => ByFurniture.TryGetValue(furniture, out var kind) ? kind : null;
 
     private static RowIds CraftedIds(int number) => new(Item: 995000 + number, Furniture: 995000 + number, Recipe: 99500 + number, Action: 100995000 + number, Effect: 100995000 + number);
 
@@ -304,7 +310,8 @@ public static class PieceRows
     /// <param name="settings">The numbers to write. For a built-in piece, those of the piece it is like.</param>
     /// <param name="bag">The storage grid to write, already held to what the piece's stored things need.</param>
     /// <param name="returnPercent">How much of its cost it gives back when it is taken down.</param>
-    public static PiecePlan Plan(PieceKind kind, IReadOnlyList<int> materials, PieceSettings settings, (int Width, int Height) bag, int returnPercent)
+    /// <param name="isForCats">The cat may use the decorations.</param>
+    public static PiecePlan Plan(PieceKind kind, IReadOnlyList<int> materials, PieceSettings settings, (int Width, int Height) bag, int returnPercent, bool isForCats = true)
     {
         var lines = kind.Lines;
 
@@ -314,7 +321,7 @@ public static class PieceRows
 
         if (kind.IsCrafted) rows.AddRange(PackageRows(kind, Zh));
 
-        rows.Add(new RowPlan(Table.Furniture, kind.Ids.Furniture, kind.SavedAs.Ids.Furniture, FurnitureFields(kind, settings, MaterialList.GivenBack(materials, returnPercent), Zh)));
+        rows.Add(new RowPlan(Table.Furniture, kind.Ids.Furniture, kind.SavedAs.Ids.Furniture, FurnitureFields(kind, settings, MaterialList.GivenBack(materials, returnPercent), isForCats, Zh)));
 
         if (kind.HasBag)
         {
@@ -362,7 +369,7 @@ public static class PieceRows
         });
     }
 
-    private static IReadOnlyList<RowField> FurnitureFields(PieceKind kind, PieceSettings settings, IReadOnlyList<int> givenBack, Func<string, string> zh)
+    private static IReadOnlyList<RowField> FurnitureFields(PieceKind kind, PieceSettings settings, IReadOnlyList<int> givenBack, bool isForCats, Func<string, string> zh)
     {
         var fields = new List<RowField>
         {
@@ -391,6 +398,8 @@ public static class PieceRows
             fields.Add(new RowField("ActionPos", ""));
             fields.Add(new RowField("InstallTime", InstallTime));
         }
+
+        if (kind.IsDecoration) fields.Add(new RowField("PetFuncType", isForCats && CatSpots.IsCatTree(kind) ? CatSpots.CatTree : 0));
 
         if (kind.IsLamp)
         {

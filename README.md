@@ -2,7 +2,7 @@
 
 The cabinets that hang on the walls of your home in Survival Log become real furniture. Move them, take them down, dye them and keep things in them. You can place more of them from a decoration screen in Planning Mode, or buy them in the furniture shops before the disaster.
 
-It also adds a few things to make a home look lived in: a Wall Light and a Ceiling Lamp that light up the room, a Rug, a Framed Picture and String Lights.
+It also adds over 400 things to make a home look lived in: chairs, rugs, plants, food, books, tools, fences, small things for your shelves, and lamps that light up the room.
 
 ## The cabinets in your home
 
@@ -17,9 +17,9 @@ The `BuiltInCabinets` setting turns this off. A cabinet you moved or that holds 
 
 ## The decoration screen
 
-Open Planning Mode and press **Decorate** in the bottom right corner. The screen shows a picture of every decoration, with what it costs. There are tabs, a search box, a button that shows only what you can make now, and a slider for the size of the pictures.
+Open Planning Mode and press **Decorate** in the bottom right corner. The screen shows a picture of every decoration, with what it costs. There is a tab for each kind of decoration, a search box, a button that shows only what you can make now, and a slider for the size of the pictures.
 
-1. Pick a decoration. If it comes in colors, pick one too. Colors cost nothing extra.
+1. Pick a decoration. If it comes in colors or versions, pick one too. They all share one picture on the screen.
 2. Press **Place**, then click a spot in your home. It appears right away and takes its materials from your bag and storage.
 3. Keep clicking to place more. Right click or press Esc to stop.
 
@@ -38,7 +38,17 @@ The wide one is a kitchen cabinet with a range hood in the middle. The small one
 
 A cabinet never gets smaller than what it holds. If you make the storage smaller and things in it need more room, it keeps that room until you take them out.
 
-## Lamps and decorations
+## Over 400 decorations
+
+The screen has 420 more decorations: furniture, rugs, plants, food, books, tools, wall pieces, fences, street pieces and small things. They are only for looks. They hold nothing, and nobody eats the food or reads the books.
+
+- **They only cost scraps.** A cup costs a few, and a big piece costs a lot more. The `CostPercent` setting changes the cost of all of them.
+- **Your cat uses the ones it fits on.** It sits on the rugs, chairs, stools, benches, counters, the pillow and the folded clothes, and climbs the Christmas Cat Tree. Turn this off with the `CatUsesThem` setting. A cat tree that already stands follows that setting after you load the save again.
+- **Small things can stand on furniture** with [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.9.0 or newer. Without it they go on the floor.
+- **Some are very big**, like the power poles. They fit best outside.
+- **Eight come from the Christmas DLC**, which is free on Steam. They don't show on the screen without it.
+
+## Lamps and more
 
 | Piece | Where it goes | Power | Materials | Shop price | In each shop |
 | --- | --- | --- | --- | --- | --- |
@@ -55,7 +65,7 @@ These are the defaults, and you can change all of them. None of these pieces can
 - **The Rug** takes a medium floor spot, like a Sofa. People walk right over it. It is only a decoration: nobody sleeps, naps or does yoga on it.
 - **The String Lights** come from the Christmas DLC, which is free on Steam. Without the DLC they don't show on the decoration screen or in the shops. String Lights you already placed stay where they are.
 
-With [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.8.4 or newer, the decoration screen lets you put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall or the ceiling. Without Floor Plan, pieces go on the furniture spots of your home.
+With [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.9.0 or newer, the decoration screen lets you put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall or the ceiling. Without Floor Plan, pieces go on the furniture spots of your home.
 
 **Test buttons**: with Cheat Menu installed, its Mod tests tab gets three buttons. **Show pieces** lists the numbers each piece is using. **Show built-in cabinets** says for each cabinet in your home whether it stands, is packed or was taken down, and whether the old one on the wall is hidden. **Give scraps** puts 50 of each scrap in your bag.
 
@@ -71,6 +81,7 @@ The game saves each piece as furniture it already has, and the mod turns it back
 - The Wall Light and the Ceiling Lamp save as LED Lights.
 - The Rug saves as a Yoga Mat.
 - The Framed Picture and the String Lights save as Collage Photo Frames.
+- The other decorations save as Yoga Mats on the floor, and as Collage Photo Frames on walls and ceilings.
 
 Without the mod, the save still loads and each piece becomes that furniture, with everything still inside. A Wardrobe stands on the floor, so one left on a wall spot looks out of place. Pack it up and place it somewhere else. A Rug becomes a real Yoga Mat, so people can do yoga on it again.
 
@@ -93,8 +104,8 @@ The mod comes in English, Chinese, Korean, Japanese, Russian, French and Spanish
 - Survival Log 1.3.26018.
 - BepInEx for Survival Log.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.50.0 or newer. Home Decor does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
-- Optional: [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.8.4 or newer, to place the pieces anywhere on a wall, the floor or the ceiling instead of only on furniture spots. The Ceiling Lamp needs it to hang from the ceiling.
-- Optional: the Christmas DLC, free on Steam, for the String Lights.
+- Optional: [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) 0.9.0 or newer, to place the pieces anywhere on a wall, the floor or the ceiling instead of only on furniture spots. The Ceiling Lamp needs it to hang from the ceiling.
+- Optional: the Christmas DLC, free on Steam, for the String Lights and eight other decorations.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each piece's materials show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.
 
 ## Install

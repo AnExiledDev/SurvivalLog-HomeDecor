@@ -38,7 +38,7 @@
   <!-- What the Mod Manager's Mods screen shows about this mod. -->
   <ItemGroup>
     <AssemblyMetadata Include="ModManager.Name" Value="Home Decor&#10;家居装饰" />
-    <AssemblyMetadata Include="ModManager.Description" Value="The cabinets on the walls of your home become real furniture you can move, take down, dye and fill. Open Planning Mode and press Decorate to add more cabinets, lamps that light up, a rug, a framed picture and string lights, all paid for with scraps.&#10;家里墙上的吊柜变成真正的家具，可以移动、拆下、染色，也能在里面放东西。打开规划模式后点「装饰」，就能用废料摆放更多吊柜，以及会亮的灯、地毯、装饰画和串灯。" />
+    <AssemblyMetadata Include="ModManager.Description" Value="The cabinets on the walls of your home become real furniture you can move, take down, dye and fill. Open Planning Mode and press Decorate to add more cabinets, lamps, a rug and over 400 decorations, all paid for with scraps. Your cat can sit on some of them.&#10;家里墙上的吊柜变成真正的家具，可以移动、拆下、染色，也能在里面放东西。打开规划模式后点「装饰」，就能用废料摆放更多吊柜、灯、地毯和 400 多件装饰品。有些还能让猫坐上去。" />
     <AssemblyMetadata Include="ModManager.Author" Value="AnExiledDev" />
     <AssemblyMetadata Include="ModManager.Category" Value="Gameplay" />
     <AssemblyMetadata Include="ModManager.GameVersion" Value="1.3.26018" />
@@ -49,6 +49,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="page.js" LogicalName="HomeDecor.page.js" />
+    <EmbeddedResource Include="icons\*.webp" LogicalName="HomeDecor.icons.%(Filename)%(Extension)" />
     <EmbeddedResource Include="translations\*.json" LogicalName="HomeDecor.translations.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

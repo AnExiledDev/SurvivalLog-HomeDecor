@@ -154,6 +154,20 @@ public sealed record PieceKind
 
     public bool IsBuiltIn => Scenery != null;
 
+    /// <summary>The line of the decoration list this piece comes from. Null for the pieces with settings of their own and the built-in ones.</summary>
+    public Decoration? Decoration { get; init; }
+
+    public bool IsDecoration => Decoration != null;
+
+    /// <summary>The player can place it from the decoration screen.</summary>
+    public bool IsPlaceable => IsCrafted || IsDecoration;
+
+    /// <summary>Can also stand on tables and shelves, when Floor Plan is there to put it on one.</summary>
+    public bool GoesOnTop { get; init; }
+
+    /// <summary>How far above its bottom the cat sits on it, or 0 when the cat does not use it.</summary>
+    public float CatHeight { get; init; }
+
     public bool IsCrafted => Ids.Recipe > 0;
 
     /// <summary>The piece whose settings this one follows: itself, or the one a built-in piece is like.</summary>

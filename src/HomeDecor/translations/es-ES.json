@@ -11,9 +11,9 @@
       "text": "Home Decor"
     },
     "HomeDecor.about.Description": {
-      "en": "The cabinets on the walls of your home become real furniture you can move, take down, dye and fill. Open Planning Mode and press Decorate to add more cabinets, lamps that light up, a rug, a framed picture and string lights, all paid for with scraps.",
-      "zh": "家里墙上的吊柜变成真正的家具，可以移动、拆下、染色，也能在里面放东西。打开规划模式后点「装饰」，就能用废料摆放更多吊柜，以及会亮的灯、地毯、装饰画和串灯。",
-      "text": "Los armarios de las paredes de tu casa pasan a ser muebles de verdad que puedes mover, quitar, teñir y llenar. Abre el modo de planificación y pulsa «Decorar» para añadir más armarios, lámparas que se encienden, una alfombra, un cuadro enmarcado y guirnaldas de luces, todo a cambio de materiales de desecho."
+      "en": "The cabinets on the walls of your home become real furniture you can move, take down, dye and fill. Open Planning Mode and press Decorate to add more cabinets, lamps, a rug and over 400 decorations, all paid for with scraps. Your cat can sit on some of them.",
+      "zh": "家里墙上的吊柜变成真正的家具，可以移动、拆下、染色，也能在里面放东西。打开规划模式后点「装饰」，就能用废料摆放更多吊柜、灯、地毯和 400 多件装饰品。有些还能让猫坐上去。",
+      "text": "Los armarios de las paredes de tu casa se convierten en muebles de verdad que puedes mover, desmontar, teñir y llenar. Abre el modo de planificación y pulsa «Decorar» para añadir más armarios, lámparas, una alfombra y más de 400 decoraciones, todo a cambio de materiales de desecho. Tu gato puede sentarse en algunas."
     },
     "HomeDecor.Texts.Package": {
       "en": "{0} Package",
@@ -191,9 +191,9 @@
       "text": "El juego no tiene ningún objeto {0}, así que este mueble conserva sus materiales predeterminados."
     },
     "HomeDecor.config.Uninstall.UninstallPrep": {
-      "en": "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a package from the game: cabinets into Wardrobe packages, lamps into Electronic Components, the rug into a Yoga Mat Package, and the picture and string lights into Collage Photo Frame Packages. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Pieces you placed are already saved as the game's furniture (cabinets as Wardrobes, lamps as LED Lights, the rug as a Yoga Mat, the picture and string lights as Collage Photo Frames), so nothing in them is lost. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.",
-      "zh": "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的包裹都会变成游戏里原有的包裹：吊柜变成衣柜包裹，灯变成电器元件，地毯变成瑜伽垫包裹，装饰画和串灯变成拼贴相框包裹。背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。摆好的家具本来就按游戏里原有的家具保存（吊柜是衣柜，灯是LED照明灯，地毯是瑜伽垫，装饰画和串灯是拼贴相框），里面的东西不会丢。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。",
-      "text": "Activa esto antes de quitar Home Decor y luego carga tu partida. Cada paquete de este mod se convierte en un paquete del juego: los armarios en paquetes de armario alto grande, las lámparas en componentes eléctricos, la alfombra en un paquete de esterilla de yoga, y el cuadro y la guirnalda de luces en paquetes de marco para collage de fotos. Esto incluye tus mochilas, el almacenamiento, el suelo y cualquier otro lugar de la partida. Los armarios vacíos que siguen colgados donde estaban al principio se desmontan, y los armarios antiguos vuelven a verse en la pared. Los muebles que colocaste ya están guardados como muebles del juego (los armarios como armarios altos grandes, las lámparas como lámparas LED, la alfombra como esterilla de yoga, el cuadro y la guirnalda de luces como marcos para collage de fotos), así que no se pierde nada de lo que hay dentro. Las tiendas dejan de vender estos muebles. Después guarda la partida, sal del juego y elimina HomeDecor.dll. LogOutput.log muestra lo que se cambió. Volver a desactivar esto no deshace ningún cambio."
+      "en": "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a package from the game: cabinets into Wardrobe packages, lamps into Electronic Components, the rug into a Yoga Mat Package, and the picture and string lights into Collage Photo Frame Packages. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Pieces you placed are already saved as the game's furniture (cabinets as Wardrobes, lamps as LED Lights, the rug as a Yoga Mat, the picture and string lights as Collage Photo Frames), so nothing in them is lost. The other decorations turn into Yoga Mats on the floor and Collage Photo Frames on walls and ceilings. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.",
+      "zh": "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的包裹都会变成游戏里原有的包裹：吊柜变成衣柜包裹，灯变成电器元件，地毯变成瑜伽垫包裹，装饰画和串灯变成拼贴相框包裹。背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。摆好的家具本来就按游戏里原有的家具保存（吊柜是衣柜，灯是LED照明灯，地毯是瑜伽垫，装饰画和串灯是拼贴相框），里面的东西不会丢。其他装饰品，地上的会变成瑜伽垫，墙上和天花板上的会变成拼贴相框。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。",
+      "text": "Activa esto antes de quitar Home Decor y luego carga tu partida. Cada paquete de este mod se convierte en un paquete del juego: los armarios en paquetes de armario alto grande, las lámparas en componentes eléctricos, la alfombra en un paquete de esterilla de yoga, y el cuadro y la guirnalda de luces en paquetes de marco para collage de fotos. Esto incluye tus mochilas, el almacenamiento, el suelo y cualquier otro lugar de la partida. Los armarios vacíos que siguen colgados donde estaban al principio se desmontan, y los armarios antiguos vuelven a verse en la pared. Los muebles que colocaste ya están guardados como muebles del juego (los armarios como armarios altos grandes, las lámparas como lámparas LED, la alfombra como esterilla de yoga, el cuadro y la guirnalda de luces como marcos para collage de fotos), así que no se pierde nada de lo que hay dentro. Las demás decoraciones se convierten en esterillas de yoga en el suelo y en marcos para collage de fotos en paredes y techos. Las tiendas dejan de vender estos muebles. Después guarda la partida, sal del juego y elimina HomeDecor.dll. LogOutput.log muestra lo que se cambió. Volver a desactivar esto no deshace ningún cambio."
     },
     "HomeDecor.config.Home.BuiltInCabinets": {
       "en": "On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted.",
@@ -445,6 +445,61 @@
       "zh": "挂在墙上或天花板上",
       "text": "Va en una pared o en el techo"
     },
+    "HomeDecor.Texts.JustForLooks": {
+      "en": "Just for looks. It holds nothing and does nothing.",
+      "zh": "只是装饰，不能放东西，也没有别的作用。",
+      "text": "Solo es decoración. No guarda nada ni hace nada."
+    },
+    "HomeDecor.Texts.ForCats": {
+      "en": "Your cat can sit on it. Apart from that, it is just for looks.",
+      "zh": "猫可以坐在上面，除此之外只是装饰。",
+      "text": "Tu gato puede sentarse encima. Por lo demás, solo es decoración."
+    },
+    "HomeDecor.Texts.Page.tabFurniture": {
+      "en": "Furniture",
+      "zh": "家具",
+      "text": "Muebles"
+    },
+    "HomeDecor.Texts.Page.tabPlants": {
+      "en": "Plants",
+      "zh": "植物",
+      "text": "Plantas"
+    },
+    "HomeDecor.Texts.Page.tabFood": {
+      "en": "Food",
+      "zh": "食物",
+      "text": "Comida"
+    },
+    "HomeDecor.Texts.Page.tabShelf": {
+      "en": "Shelf items",
+      "zh": "小摆件",
+      "text": "Adornos"
+    },
+    "HomeDecor.Texts.Page.tabBooks": {
+      "en": "Books and paper",
+      "zh": "书和纸张",
+      "text": "Libros y papeles"
+    },
+    "HomeDecor.Texts.Page.tabTools": {
+      "en": "Tools",
+      "zh": "工具",
+      "text": "Herramientas"
+    },
+    "HomeDecor.Texts.Page.tabFences": {
+      "en": "Fences",
+      "zh": "围栏",
+      "text": "Vallas"
+    },
+    "HomeDecor.Texts.Page.tabStreet": {
+      "en": "Street",
+      "zh": "街道",
+      "text": "Calle"
+    },
+    "HomeDecor.Texts.Page.onTop": {
+      "en": "Goes on the floor, or on tables and shelves with the Floor Plan mod",
+      "zh": "放在地上，装了 Floor Plan 模组还能放在桌子和架子上",
+      "text": "Va en el suelo, o sobre mesas y estantes con el mod Floor Plan"
+    },
     "HomeDecor.Texts.PageCounts.looks.One": {
       "en": "{0} look",
       "zh": "{0} 种外观",
@@ -485,10 +540,1705 @@
       "zh": "在装饰界面收回或拆解本模组的家具时，返还多少材料（百分比）。100 表示全部返还，0 表示不返还。",
       "text": "Qué parte de sus materiales devuelve un mueble de este mod cuando lo recoges en la pantalla de decoración o lo desmontas, en porcentaje. Con 100 se devuelve todo. Con 0 no se devuelve nada."
     },
+    "HomeDecor.config.Decorations.CostPercent": {
+      "en": "How many scraps the decorations cost, in percent. 100 is their normal cost. 50 is half, 200 is double. Every decoration costs at least one of each scrap it needs. The cabinets, lamps, rug, picture and string lights have their own settings below.",
+      "zh": "装饰品需要多少废料（百分比）。100 是正常价格，50 是一半，200 是两倍。每件装饰品需要的每种废料至少要一个。吊柜、灯、地毯、装饰画和串灯在下面有各自的设置。",
+      "text": "Cuántos materiales de desecho cuestan las decoraciones, en porcentaje. 100 es el coste normal, 50 la mitad y 200 el doble. Cada decoración cuesta al menos uno de cada material que necesita. Los armarios, las lámparas, la alfombra, el cuadro y la guirnalda de luces tienen sus propios ajustes más abajo."
+    },
+    "HomeDecor.config.Decorations.CatUsesThem": {
+      "en": "On, your cat sits on rugs, chairs, stools and other decorations it fits on, and uses the Christmas cat tree. Off, it leaves them alone.",
+      "zh": "打开时，猫会坐在地毯、椅子、凳子和其他适合它的装饰品上，也会用圣诞猫爬架。关闭后，它不会去用这些东西。",
+      "text": "Si está activado, tu gato se sienta en alfombras, sillas, taburetes y otras decoraciones donde quepa, y usa el árbol para gatos de Navidad. Si está desactivado, no las usa."
+    },
     "HomeDecor.config.Interface.IconSize": {
       "en": "How big the pictures on the decoration screen are, in percent. The slider on the screen changes this too.",
       "zh": "装饰界面上图片的大小（百分比）。界面上的滑块也会改这个数值。",
       "text": "El tamaño de las imágenes en la pantalla de decoración, en porcentaje. El control deslizante de la pantalla también cambia esto."
+    },
+    "HomeDecor.Texts.Decorations.DetergentJug": {
+      "en": "Detergent Jug",
+      "zh": "大桶洗涤剂",
+      "text": "Garrafa de detergente"
+    },
+    "HomeDecor.Texts.Decorations.BleachJug": {
+      "en": "Bleach Jug",
+      "zh": "漂白剂桶",
+      "text": "Garrafa de lejía"
+    },
+    "HomeDecor.Texts.Decorations.DetergentBottle": {
+      "en": "Detergent Bottle",
+      "zh": "洗洁精瓶",
+      "text": "Botella de detergente"
+    },
+    "HomeDecor.Texts.Decorations.LaundryDetergent": {
+      "en": "Laundry Detergent",
+      "zh": "洗衣液",
+      "text": "Detergente para ropa"
+    },
+    "HomeDecor.Texts.Decorations.Stepladder": {
+      "en": "Stepladder",
+      "zh": "人字梯",
+      "text": "Escalera de tijera"
+    },
+    "HomeDecor.Texts.Decorations.JerryCan": {
+      "en": "Jerry Can",
+      "zh": "油桶",
+      "text": "Bidón de combustible"
+    },
+    "HomeDecor.Texts.Decorations.WhiteFryingPan": {
+      "en": "White Frying Pan",
+      "zh": "白色煎锅",
+      "text": "Sartén blanca"
+    },
+    "HomeDecor.Texts.Decorations.PizzaBox": {
+      "en": "Pizza Box",
+      "zh": "披萨盒",
+      "text": "Caja de pizza"
+    },
+    "HomeDecor.Texts.Decorations.OpenPizzaBox": {
+      "en": "Open Pizza Box",
+      "zh": "打开的披萨盒",
+      "text": "Caja de pizza abierta"
+    },
+    "HomeDecor.Texts.Decorations.FirewoodRack": {
+      "en": "Firewood Rack",
+      "zh": "柴火架",
+      "text": "Leñero"
+    },
+    "HomeDecor.Texts.Decorations.Spatula": {
+      "en": "Spatula",
+      "zh": "锅铲",
+      "text": "Espátula"
+    },
+    "HomeDecor.Texts.Decorations.SprayCan": {
+      "en": "Spray Can",
+      "zh": "喷雾罐",
+      "text": "Aerosol"
+    },
+    "HomeDecor.Texts.Decorations.Syringe": {
+      "en": "Syringe",
+      "zh": "注射器",
+      "text": "Jeringa"
+    },
+    "HomeDecor.Texts.Decorations.Plunger": {
+      "en": "Plunger",
+      "zh": "马桶搋",
+      "text": "Desatascador"
+    },
+    "HomeDecor.Texts.Decorations.TowelRack": {
+      "en": "Towel Rack",
+      "zh": "毛巾架",
+      "text": "Toallero"
+    },
+    "HomeDecor.Texts.Decorations.HandSoap": {
+      "en": "Hand Soap",
+      "zh": "洗手液",
+      "text": "Jabón de manos"
+    },
+    "HomeDecor.Texts.Decorations.LaundryPowder": {
+      "en": "Laundry Powder",
+      "zh": "洗衣粉",
+      "text": "Detergente en polvo"
+    },
+    "HomeDecor.Texts.Decorations.PipeWrench": {
+      "en": "Pipe Wrench",
+      "zh": "管钳",
+      "text": "Llave para tubos"
+    },
+    "HomeDecor.Texts.Decorations.Wrench": {
+      "en": "Wrench",
+      "zh": "扳手",
+      "text": "Llave fija"
+    },
+    "HomeDecor.Texts.Decorations.Screwdriver": {
+      "en": "Screwdriver",
+      "zh": "螺丝刀",
+      "text": "Destornillador"
+    },
+    "HomeDecor.Texts.Decorations.AdjustableWrench": {
+      "en": "Adjustable Wrench",
+      "zh": "活动扳手",
+      "text": "Llave inglesa"
+    },
+    "HomeDecor.Texts.Decorations.StackOfPlanks": {
+      "en": "Stack of Planks",
+      "zh": "木板堆",
+      "text": "Pila de tablas"
+    },
+    "HomeDecor.Texts.Decorations.RustyPatchedBoards": {
+      "en": "Rusty Patched Boards",
+      "zh": "锈铁皮木板",
+      "text": "Tablas con chapa oxidada"
+    },
+    "HomeDecor.Texts.Decorations.ThreeNailedBoards": {
+      "en": "Three Nailed Boards",
+      "zh": "三块钉板",
+      "text": "Tres tablas clavadas"
+    },
+    "HomeDecor.Texts.Decorations.NailedBoard": {
+      "en": "Nailed Board",
+      "zh": "钉板",
+      "text": "Tabla clavada"
+    },
+    "HomeDecor.Texts.Decorations.CatAndTomatoDrawing": {
+      "en": "Cat and Tomato Drawing",
+      "zh": "猫与番茄的画",
+      "text": "Dibujo de gato y tomate"
+    },
+    "HomeDecor.Texts.Decorations.Envelope": {
+      "en": "Envelope",
+      "zh": "信封",
+      "text": "Sobre"
+    },
+    "HomeDecor.Texts.Decorations.FishDrawing": {
+      "en": "Fish Drawing",
+      "zh": "小鱼的画",
+      "text": "Dibujo de pez"
+    },
+    "HomeDecor.Texts.Decorations.CatNote": {
+      "en": "Cat Note",
+      "zh": "猫咪字条",
+      "text": "Nota del gato"
+    },
+    "HomeDecor.Texts.Decorations.WrinkledCatNote": {
+      "en": "Wrinkled Cat Note",
+      "zh": "皱掉的猫咪字条",
+      "text": "Nota arrugada del gato"
+    },
+    "HomeDecor.Texts.Decorations.ShortCatNote": {
+      "en": "Short Cat Note",
+      "zh": "猫咪短笺",
+      "text": "Nota corta del gato"
+    },
+    "HomeDecor.Texts.Decorations.WoodShavings": {
+      "en": "Wood Shavings",
+      "zh": "木屑",
+      "text": "Virutas de madera"
+    },
+    "HomeDecor.Texts.Decorations.TomatoStem": {
+      "en": "Tomato Stem",
+      "zh": "番茄蒂",
+      "text": "Rabito de tomate"
+    },
+    "HomeDecor.Texts.Decorations.Tomato": {
+      "en": "Tomato",
+      "zh": "番茄",
+      "text": "Tomate"
+    },
+    "HomeDecor.Texts.Decorations.RedCatCollar": {
+      "en": "Red Cat Collar",
+      "zh": "红色猫项圈",
+      "text": "Collar de gato rojo"
+    },
+    "HomeDecor.Texts.Decorations.DirtMound": {
+      "en": "Dirt Mound",
+      "zh": "土堆",
+      "text": "Montículo de tierra"
+    },
+    "HomeDecor.Texts.Decorations.KittenDrawing": {
+      "en": "Kitten Drawing",
+      "zh": "小猫的画",
+      "text": "Dibujo de gatito"
+    },
+    "HomeDecor.Texts.Decorations.ScratchMarks": {
+      "en": "Scratch Marks",
+      "zh": "抓痕",
+      "text": "Marcas de arañazos"
+    },
+    "HomeDecor.Texts.Decorations.PillPack": {
+      "en": "Pill Pack",
+      "zh": "药片板",
+      "text": "Blíster de pastillas"
+    },
+    "HomeDecor.Texts.Decorations.YellowBlossoms": {
+      "en": "Yellow Blossoms",
+      "zh": "黄色落花",
+      "text": "Flores amarillas"
+    },
+    "HomeDecor.Texts.Decorations.Plank": {
+      "en": "Plank",
+      "zh": "木板条",
+      "text": "Tabla"
+    },
+    "HomeDecor.Texts.Decorations.PaperBoat": {
+      "en": "Paper Boat",
+      "zh": "纸船",
+      "text": "Barco de papel"
+    },
+    "HomeDecor.Texts.Decorations.MedicineBox": {
+      "en": "Medicine Box",
+      "zh": "药盒",
+      "text": "Caja de medicinas"
+    },
+    "HomeDecor.Texts.Decorations.OrangeLump": {
+      "en": "Orange Lump",
+      "zh": "橙色小团",
+      "text": "Bulto naranja"
+    },
+    "HomeDecor.Texts.Decorations.LuckyCharm": {
+      "en": "Lucky Charm",
+      "zh": "红色护身符",
+      "text": "Amuleto rojo"
+    },
+    "HomeDecor.Texts.Decorations.Screw": {
+      "en": "Screw",
+      "zh": "螺丝钉",
+      "text": "Tornillo"
+    },
+    "HomeDecor.Texts.Decorations.BlueTowel": {
+      "en": "Blue Towel",
+      "zh": "蓝色毛巾",
+      "text": "Toalla azul"
+    },
+    "HomeDecor.Texts.Decorations.RedBottleCap": {
+      "en": "Red Bottle Cap",
+      "zh": "红色瓶盖",
+      "text": "Chapa roja"
+    },
+    "HomeDecor.Texts.Decorations.BottleCaps": {
+      "en": "Bottle Caps",
+      "zh": "散落的瓶盖",
+      "text": "Chapas sueltas"
+    },
+    "HomeDecor.Texts.Decorations.ChessBoard": {
+      "en": "Chess Board",
+      "zh": "国际象棋盘",
+      "text": "Tablero de ajedrez"
+    },
+    "HomeDecor.Texts.Decorations.GreenGloves": {
+      "en": "Green Gloves",
+      "zh": "绿色手套",
+      "text": "Guantes verdes"
+    },
+    "HomeDecor.Texts.Decorations.KnitHat": {
+      "en": "Knit Hat",
+      "zh": "毛线帽",
+      "text": "Gorro de lana"
+    },
+    "HomeDecor.Texts.Decorations.SnowMound": {
+      "en": "Snow Mound",
+      "zh": "雪堆",
+      "text": "Montículo de nieve"
+    },
+    "HomeDecor.Texts.Decorations.OrangeCollar": {
+      "en": "Orange Collar",
+      "zh": "橙色项圈",
+      "text": "Collar naranja"
+    },
+    "HomeDecor.Texts.Decorations.TornPhoto": {
+      "en": "Torn Photo",
+      "zh": "撕破的照片",
+      "text": "Foto rota"
+    },
+    "HomeDecor.Texts.Decorations.HalfAPhoto": {
+      "en": "Half a Photo",
+      "zh": "半张照片",
+      "text": "Media foto"
+    },
+    "HomeDecor.Texts.Decorations.PotLid": {
+      "en": "Pot Lid",
+      "zh": "锅盖",
+      "text": "Tapa de olla"
+    },
+    "HomeDecor.Texts.Decorations.WhiteRag": {
+      "en": "White Rag",
+      "zh": "白抹布",
+      "text": "Trapo blanco"
+    },
+    "HomeDecor.Texts.Decorations.OldWoodStove": {
+      "en": "Old Wood Stove",
+      "zh": "旧柴火炉",
+      "text": "Estufa de leña vieja"
+    },
+    "HomeDecor.Texts.Decorations.FamilyDrawing": {
+      "en": "Family Drawing",
+      "zh": "全家福画",
+      "text": "Dibujo de familia"
+    },
+    "HomeDecor.Texts.Decorations.WoodenBench": {
+      "en": "Wooden Bench",
+      "zh": "木长凳",
+      "text": "Banco de madera"
+    },
+    "HomeDecor.Texts.Decorations.YellowFoldingChair": {
+      "en": "Yellow Folding Chair",
+      "zh": "黄色折叠椅",
+      "text": "Silla plegable amarilla"
+    },
+    "HomeDecor.Texts.Decorations.Footstool": {
+      "en": "Footstool",
+      "zh": "脚凳",
+      "text": "Reposapiés"
+    },
+    "HomeDecor.Texts.Decorations.SimpleWoodenChair": {
+      "en": "Simple Wooden Chair",
+      "zh": "简易木椅",
+      "text": "Silla de madera sencilla"
+    },
+    "HomeDecor.Texts.Decorations.OfficeSwivelChair": {
+      "en": "Office Swivel Chair",
+      "zh": "办公转椅",
+      "text": "Silla de oficina"
+    },
+    "HomeDecor.Texts.Decorations.YellowPlasticChair": {
+      "en": "Yellow Plastic Chair",
+      "zh": "黄色塑料椅",
+      "text": "Silla de plástico amarilla"
+    },
+    "HomeDecor.Texts.Decorations.OrangeBarStool": {
+      "en": "Orange Bar Stool",
+      "zh": "橙色吧台凳",
+      "text": "Taburete de bar naranja"
+    },
+    "HomeDecor.Texts.Decorations.WoodenBarStool": {
+      "en": "Wooden Bar Stool",
+      "zh": "木制吧台凳",
+      "text": "Taburete de bar de madera"
+    },
+    "HomeDecor.Texts.Decorations.FoldedChair": {
+      "en": "Folded Chair",
+      "zh": "收起的折叠椅",
+      "text": "Silla plegada"
+    },
+    "HomeDecor.Texts.Decorations.WaitingRoomSeats": {
+      "en": "Waiting Room Seats",
+      "zh": "等候椅",
+      "text": "Asientos de sala de espera"
+    },
+    "HomeDecor.Texts.Decorations.RoundRug": {
+      "en": "Round Rug",
+      "zh": "圆地毯",
+      "text": "Alfombra redonda"
+    },
+    "HomeDecor.Texts.Decorations.CheckeredRug": {
+      "en": "Checkered Rug",
+      "zh": "格子地毯",
+      "text": "Alfombra a cuadros"
+    },
+    "HomeDecor.Texts.Decorations.RedWindowFrame": {
+      "en": "Red Window Frame",
+      "zh": "红色窗框",
+      "text": "Marco de ventana rojo"
+    },
+    "HomeDecor.Texts.Decorations.RedWindowPane": {
+      "en": "Red Window Pane",
+      "zh": "红色窗扇",
+      "text": "Hoja de ventana roja"
+    },
+    "HomeDecor.Texts.Decorations.GlassAwning": {
+      "en": "Glass Awning",
+      "zh": "玻璃雨棚",
+      "text": "Toldo de vidrio"
+    },
+    "HomeDecor.Texts.Decorations.WoodenRailing": {
+      "en": "Wooden Railing",
+      "zh": "木栏杆",
+      "text": "Barandilla de madera"
+    },
+    "HomeDecor.Texts.Decorations.WoodenRailingPost": {
+      "en": "Wooden Railing Post",
+      "zh": "木栏杆立柱",
+      "text": "Poste de barandilla"
+    },
+    "HomeDecor.Texts.Decorations.TallWallPanel": {
+      "en": "Tall Wall Panel",
+      "zh": "高墙板",
+      "text": "Panel de pared alto"
+    },
+    "HomeDecor.Texts.Decorations.LowWall": {
+      "en": "Low Wall",
+      "zh": "矮墙",
+      "text": "Muro bajo"
+    },
+    "HomeDecor.Texts.Decorations.MintScallopedAwning": {
+      "en": "Mint Scalloped Awning",
+      "zh": "薄荷绿波浪雨棚",
+      "text": "Toldo ondulado menta"
+    },
+    "HomeDecor.Texts.Decorations.WindowArmor": {
+      "en": "Window Armor",
+      "zh": "窗户护甲",
+      "text": "Blindaje de ventana"
+    },
+    "HomeDecor.Texts.Decorations.WideGreyWindowFrame": {
+      "en": "Wide Grey Window Frame",
+      "zh": "宽灰窗框",
+      "text": "Marco de ventana gris ancho"
+    },
+    "HomeDecor.Texts.Decorations.WindowPane": {
+      "en": "Window Pane",
+      "zh": "窗玻璃",
+      "text": "Cristal de ventana"
+    },
+    "HomeDecor.Texts.Decorations.BrokenWindowPane": {
+      "en": "Broken Window Pane",
+      "zh": "碎窗玻璃",
+      "text": "Cristal de ventana roto"
+    },
+    "HomeDecor.Texts.Decorations.NarrowWindowFrame": {
+      "en": "Narrow Window Frame",
+      "zh": "窄窗框",
+      "text": "Marco de ventana estrecho"
+    },
+    "HomeDecor.Texts.Decorations.LargeWindowFrame": {
+      "en": "Large Window Frame",
+      "zh": "大窗框",
+      "text": "Marco de ventana grande"
+    },
+    "HomeDecor.Texts.Decorations.LargeWindowPane": {
+      "en": "Large Window Pane",
+      "zh": "大窗扇",
+      "text": "Hoja de ventana grande"
+    },
+    "HomeDecor.Texts.Decorations.WhiteGridWindow": {
+      "en": "White Grid Window",
+      "zh": "白色格子窗",
+      "text": "Ventana blanca de cuadrícula"
+    },
+    "HomeDecor.Texts.Decorations.GreyAwning": {
+      "en": "Grey Awning",
+      "zh": "灰色雨棚",
+      "text": "Toldo gris"
+    },
+    "HomeDecor.Texts.Decorations.TealAwning": {
+      "en": "Teal Awning",
+      "zh": "青绿色雨棚",
+      "text": "Toldo turquesa"
+    },
+    "HomeDecor.Texts.Decorations.MetalRailing": {
+      "en": "Metal Railing",
+      "zh": "金属栏杆",
+      "text": "Barandilla de metal"
+    },
+    "HomeDecor.Texts.Decorations.YellowRailing": {
+      "en": "Yellow Railing",
+      "zh": "黄色栏杆",
+      "text": "Barandilla amarilla"
+    },
+    "HomeDecor.Texts.Decorations.WhitePicketFence": {
+      "en": "White Picket Fence",
+      "zh": "白色尖桩篱笆",
+      "text": "Valla blanca"
+    },
+    "HomeDecor.Texts.Decorations.WireFence": {
+      "en": "Wire Fence",
+      "zh": "铁丝网围栏",
+      "text": "Valla de alambre"
+    },
+    "HomeDecor.Texts.Decorations.BarrierTape": {
+      "en": "Barrier Tape",
+      "zh": "警戒带",
+      "text": "Cinta de seguridad"
+    },
+    "HomeDecor.Texts.Decorations.BarrierPost": {
+      "en": "Barrier Post",
+      "zh": "隔离柱",
+      "text": "Poste de barrera"
+    },
+    "HomeDecor.Texts.Decorations.RedColaCan": {
+      "en": "Red Cola Can",
+      "zh": "红色可乐罐",
+      "text": "Lata de cola roja"
+    },
+    "HomeDecor.Texts.Decorations.LemonLimeSodaCan": {
+      "en": "Lemon Lime Soda Can",
+      "zh": "柠檬汽水罐",
+      "text": "Lata de refresco de lima"
+    },
+    "HomeDecor.Texts.Decorations.GreenSodaBottle": {
+      "en": "Green Soda Bottle",
+      "zh": "绿色汽水瓶",
+      "text": "Botella de refresco verde"
+    },
+    "HomeDecor.Texts.Decorations.OrangeSodaBottle": {
+      "en": "Orange Soda Bottle",
+      "zh": "橙味汽水瓶",
+      "text": "Botella de refresco de naranja"
+    },
+    "HomeDecor.Texts.Decorations.ColaBottle": {
+      "en": "Cola Bottle",
+      "zh": "可乐瓶",
+      "text": "Botella de cola"
+    },
+    "HomeDecor.Texts.Decorations.MilkJug": {
+      "en": "Milk Jug",
+      "zh": "牛奶壶",
+      "text": "Garrafa de leche"
+    },
+    "HomeDecor.Texts.Decorations.MilkCarton": {
+      "en": "Milk Carton",
+      "zh": "牛奶纸盒",
+      "text": "Cartón de leche"
+    },
+    "HomeDecor.Texts.Decorations.MilkBottle": {
+      "en": "Milk Bottle",
+      "zh": "牛奶瓶",
+      "text": "Botella de leche"
+    },
+    "HomeDecor.Texts.Decorations.MilkBox": {
+      "en": "Milk Box",
+      "zh": "牛奶箱",
+      "text": "Caja de leche"
+    },
+    "HomeDecor.Texts.Decorations.CrateOfCola": {
+      "en": "Crate of Cola",
+      "zh": "一箱可乐",
+      "text": "Caja de colas"
+    },
+    "HomeDecor.Texts.Decorations.GreenCrateOfBottles": {
+      "en": "Green Crate of Bottles",
+      "zh": "绿箱瓶装饮料",
+      "text": "Caja verde de botellas"
+    },
+    "HomeDecor.Texts.Decorations.WhiteCrateOfBottles": {
+      "en": "White Crate of Bottles",
+      "zh": "白箱瓶装饮料",
+      "text": "Caja blanca de botellas"
+    },
+    "HomeDecor.Texts.Decorations.PackOfWaterBottles": {
+      "en": "Pack of Water Bottles",
+      "zh": "一提瓶装水",
+      "text": "Paquete de botellas de agua"
+    },
+    "HomeDecor.Texts.Decorations.TrayOfPotatoes": {
+      "en": "Tray of Potatoes",
+      "zh": "一盘土豆",
+      "text": "Bandeja de patatas"
+    },
+    "HomeDecor.Texts.Decorations.TrayOfTomatoes": {
+      "en": "Tray of Tomatoes",
+      "zh": "一盘番茄",
+      "text": "Bandeja de tomates"
+    },
+    "HomeDecor.Texts.Decorations.TrayOfBananas": {
+      "en": "Tray of Bananas",
+      "zh": "一盘香蕉",
+      "text": "Bandeja de plátanos"
+    },
+    "HomeDecor.Texts.Decorations.TrayOfCucumbers": {
+      "en": "Tray of Cucumbers",
+      "zh": "一盘黄瓜",
+      "text": "Bandeja de pepinos"
+    },
+    "HomeDecor.Texts.Decorations.TrayOfSlicedMeat": {
+      "en": "Tray of Sliced Meat",
+      "zh": "一盘肉片",
+      "text": "Bandeja de carne en lonchas"
+    },
+    "HomeDecor.Texts.Decorations.CoconutDrink": {
+      "en": "Coconut Drink",
+      "zh": "椰子饮料",
+      "text": "Bebida de coco"
+    },
+    "HomeDecor.Texts.Decorations.CutWatermelon": {
+      "en": "Cut Watermelon",
+      "zh": "切开的西瓜",
+      "text": "Sandía cortada"
+    },
+    "HomeDecor.Texts.Decorations.Pudding": {
+      "en": "Pudding",
+      "zh": "布丁",
+      "text": "Flan"
+    },
+    "HomeDecor.Texts.Decorations.BubbleMilkTea": {
+      "en": "Bubble Milk Tea",
+      "zh": "珍珠奶茶",
+      "text": "Té con leche y perlas"
+    },
+    "HomeDecor.Texts.Decorations.GrilledFishPlate": {
+      "en": "Grilled Fish Plate",
+      "zh": "烤鱼木盘",
+      "text": "Plato de pescado asado"
+    },
+    "HomeDecor.Texts.Decorations.BowlOfDumplings": {
+      "en": "Bowl of Dumplings",
+      "zh": "一碗饺子",
+      "text": "Tazón de empanadillas"
+    },
+    "HomeDecor.Texts.Decorations.StuffedEggs": {
+      "en": "Stuffed Eggs",
+      "zh": "酿鸡蛋",
+      "text": "Huevos rellenos"
+    },
+    "HomeDecor.Texts.Decorations.SashimiBowl": {
+      "en": "Sashimi Bowl",
+      "zh": "刺身碗",
+      "text": "Tazón de sashimi"
+    },
+    "HomeDecor.Texts.Decorations.SushiBoard": {
+      "en": "Sushi Board",
+      "zh": "寿司拼盘",
+      "text": "Tabla de sushi"
+    },
+    "HomeDecor.Texts.Decorations.SteamedFishPlate": {
+      "en": "Steamed Fish Plate",
+      "zh": "清蒸鱼",
+      "text": "Plato de pescado al vapor"
+    },
+    "HomeDecor.Texts.Decorations.Blueprint": {
+      "en": "Blueprint",
+      "zh": "蓝图",
+      "text": "Plano azul"
+    },
+    "HomeDecor.Texts.Decorations.EmptyCan": {
+      "en": "Empty Can",
+      "zh": "空罐头",
+      "text": "Lata vacía"
+    },
+    "HomeDecor.Texts.Decorations.EmptyPlasticBottle": {
+      "en": "Empty Plastic Bottle",
+      "zh": "空塑料瓶",
+      "text": "Botella de plástico vacía"
+    },
+    "HomeDecor.Texts.Decorations.EmptyGlassBottle": {
+      "en": "Empty Glass Bottle",
+      "zh": "空玻璃瓶",
+      "text": "Botella de vidrio vacía"
+    },
+    "HomeDecor.Texts.Decorations.Branch": {
+      "en": "Branch",
+      "zh": "树枝",
+      "text": "Rama"
+    },
+    "HomeDecor.Texts.Decorations.RawMeat": {
+      "en": "Raw Meat",
+      "zh": "生肉",
+      "text": "Carne cruda"
+    },
+    "HomeDecor.Texts.Decorations.RawRibs": {
+      "en": "Raw Ribs",
+      "zh": "生排骨",
+      "text": "Costillas crudas"
+    },
+    "HomeDecor.Texts.Decorations.RawSteak": {
+      "en": "Raw Steak",
+      "zh": "生牛排",
+      "text": "Filete crudo"
+    },
+    "HomeDecor.Texts.Decorations.SpottedEgg": {
+      "en": "Spotted Egg",
+      "zh": "斑点蛋",
+      "text": "Huevo moteado"
+    },
+    "HomeDecor.Texts.Decorations.SnackBag": {
+      "en": "Snack Bag",
+      "zh": "零食袋",
+      "text": "Bolsa de aperitivos"
+    },
+    "HomeDecor.Texts.Decorations.PotatoChips": {
+      "en": "Potato Chips",
+      "zh": "薯片",
+      "text": "Patatas fritas de bolsa"
+    },
+    "HomeDecor.Texts.Decorations.BagOfCrisps": {
+      "en": "Bag of Crisps",
+      "zh": "脆片",
+      "text": "Bolsa de crujientes"
+    },
+    "HomeDecor.Texts.Decorations.JuiceBox": {
+      "en": "Juice Box",
+      "zh": "盒装果汁",
+      "text": "Zumo en cartón"
+    },
+    "HomeDecor.Texts.Decorations.CookieBag": {
+      "en": "Cookie Bag",
+      "zh": "袋装饼干",
+      "text": "Bolsa de galletas"
+    },
+    "HomeDecor.Texts.Decorations.CookieBox": {
+      "en": "Cookie Box",
+      "zh": "盒装饼干",
+      "text": "Caja de galletas"
+    },
+    "HomeDecor.Texts.Decorations.RoundSnackTub": {
+      "en": "Round Snack Tub",
+      "zh": "圆桶零食",
+      "text": "Bote redondo de aperitivos"
+    },
+    "HomeDecor.Texts.Decorations.SquareTin": {
+      "en": "Square Tin",
+      "zh": "方形铁盒",
+      "text": "Lata cuadrada"
+    },
+    "HomeDecor.Texts.Decorations.WideSnackTub": {
+      "en": "Wide Snack Tub",
+      "zh": "宽桶零食",
+      "text": "Bote ancho de aperitivos"
+    },
+    "HomeDecor.Texts.Decorations.FruitCandyTin": {
+      "en": "Fruit Candy Tin",
+      "zh": "水果糖铁盒",
+      "text": "Lata de caramelos de fruta"
+    },
+    "HomeDecor.Texts.Decorations.RangeHood": {
+      "en": "Range Hood",
+      "zh": "抽油烟机",
+      "text": "Campana extractora"
+    },
+    "HomeDecor.Texts.Decorations.LightSwitch": {
+      "en": "Light Switch",
+      "zh": "电灯开关",
+      "text": "Interruptor"
+    },
+    "HomeDecor.Texts.Decorations.SmokeAlarm": {
+      "en": "Smoke Alarm",
+      "zh": "烟雾报警器",
+      "text": "Detector de humo"
+    },
+    "HomeDecor.Texts.Decorations.SwitchAndSockets": {
+      "en": "Switch and Sockets",
+      "zh": "开关插座",
+      "text": "Interruptor y enchufes"
+    },
+    "HomeDecor.Texts.Decorations.WeatherStation": {
+      "en": "Weather Station",
+      "zh": "气象站",
+      "text": "Estación meteorológica"
+    },
+    "HomeDecor.Texts.Decorations.DroneCargoBox": {
+      "en": "Drone Cargo Box",
+      "zh": "无人机货箱",
+      "text": "Caja de carga de dron"
+    },
+    "HomeDecor.Texts.Decorations.DroneHook": {
+      "en": "Drone Hook",
+      "zh": "无人机挂钩",
+      "text": "Gancho de dron"
+    },
+    "HomeDecor.Texts.Decorations.DroneAntennas": {
+      "en": "Drone Antennas",
+      "zh": "无人机天线",
+      "text": "Antenas de dron"
+    },
+    "HomeDecor.Texts.Decorations.DroneCamera": {
+      "en": "Drone Camera",
+      "zh": "无人机摄像头",
+      "text": "Cámara de dron"
+    },
+    "HomeDecor.Texts.Decorations.DroneSensor": {
+      "en": "Drone Sensor",
+      "zh": "无人机传感器",
+      "text": "Sensor de dron"
+    },
+    "HomeDecor.Texts.Decorations.VacuumCleaner": {
+      "en": "Vacuum Cleaner",
+      "zh": "吸尘器",
+      "text": "Aspiradora"
+    },
+    "HomeDecor.Texts.Decorations.VentilationFan": {
+      "en": "Ventilation Fan",
+      "zh": "排气扇",
+      "text": "Extractor de aire"
+    },
+    "HomeDecor.Texts.Decorations.Flashlight": {
+      "en": "Flashlight",
+      "zh": "手电筒",
+      "text": "Linterna"
+    },
+    "HomeDecor.Texts.Decorations.OutdoorACUnit": {
+      "en": "Outdoor AC Unit",
+      "zh": "空调外机",
+      "text": "Unidad exterior de aire"
+    },
+    "HomeDecor.Texts.Decorations.WoodTopCounter": {
+      "en": "Wood Top Counter",
+      "zh": "木面柜台",
+      "text": "Mostrador de madera"
+    },
+    "HomeDecor.Texts.Decorations.ChristmasCatTree": {
+      "en": "Christmas Cat Tree",
+      "zh": "圣诞猫爬架",
+      "text": "Árbol para gatos navideño"
+    },
+    "HomeDecor.Texts.Decorations.DumbbellRack": {
+      "en": "Dumbbell Rack",
+      "zh": "哑铃架",
+      "text": "Estante de mancuernas"
+    },
+    "HomeDecor.Texts.Decorations.OrangeMailbox": {
+      "en": "Orange Mailbox",
+      "zh": "橙色邮箱",
+      "text": "Buzón naranja"
+    },
+    "HomeDecor.Texts.Decorations.FlatACUnit": {
+      "en": "Flat AC Unit",
+      "zh": "扁平空调",
+      "text": "Aire acondicionado plano"
+    },
+    "HomeDecor.Texts.Decorations.RetroToaster": {
+      "en": "Retro Toaster",
+      "zh": "复古面包机",
+      "text": "Tostadora retro"
+    },
+    "HomeDecor.Texts.Decorations.WaterBarrelRack": {
+      "en": "Water Barrel Rack",
+      "zh": "水桶架",
+      "text": "Soporte de barriles de agua"
+    },
+    "HomeDecor.Texts.Decorations.WaterTrough": {
+      "en": "Water Trough",
+      "zh": "水槽",
+      "text": "Abrevadero"
+    },
+    "HomeDecor.Texts.Decorations.CrushedRustyBarrel": {
+      "en": "Crushed Rusty Barrel",
+      "zh": "压扁的锈铁桶",
+      "text": "Barril oxidado aplastado"
+    },
+    "HomeDecor.Texts.Decorations.WhiteBucket": {
+      "en": "White Bucket",
+      "zh": "白色水桶",
+      "text": "Cubo blanco"
+    },
+    "HomeDecor.Texts.Decorations.OutdoorCounter": {
+      "en": "Outdoor Counter",
+      "zh": "户外柜台",
+      "text": "Mostrador de exterior"
+    },
+    "HomeDecor.Texts.Decorations.PegHookWall": {
+      "en": "Peg Hook Wall",
+      "zh": "挂钩墙",
+      "text": "Pared con ganchos"
+    },
+    "HomeDecor.Texts.Decorations.SpinningHookStand": {
+      "en": "Spinning Hook Stand",
+      "zh": "旋转挂架",
+      "text": "Expositor giratorio"
+    },
+    "HomeDecor.Texts.Decorations.RolledSleepingBag": {
+      "en": "Rolled Sleeping Bag",
+      "zh": "卷起的睡袋",
+      "text": "Saco de dormir enrollado"
+    },
+    "HomeDecor.Texts.Decorations.CrateOfWatermelons": {
+      "en": "Crate of Watermelons",
+      "zh": "一箱西瓜",
+      "text": "Caja de sandías"
+    },
+    "HomeDecor.Texts.Decorations.CrateOfRedPeppers": {
+      "en": "Crate of Red Peppers",
+      "zh": "一箱红椒",
+      "text": "Caja de pimientos rojos"
+    },
+    "HomeDecor.Texts.Decorations.CrateOfLemons": {
+      "en": "Crate of Lemons",
+      "zh": "一箱柠檬",
+      "text": "Caja de limones"
+    },
+    "HomeDecor.Texts.Decorations.CrateOfCucumbers": {
+      "en": "Crate of Cucumbers",
+      "zh": "一箱黄瓜",
+      "text": "Caja de pepinos"
+    },
+    "HomeDecor.Texts.Decorations.CrateOfPotatoes": {
+      "en": "Crate of Potatoes",
+      "zh": "一箱土豆",
+      "text": "Caja de patatas"
+    },
+    "HomeDecor.Texts.Decorations.DriedFlowers": {
+      "en": "Dried Flowers",
+      "zh": "干花",
+      "text": "Flores secas"
+    },
+    "HomeDecor.Texts.Decorations.MorningGlory": {
+      "en": "Morning Glory",
+      "zh": "牵牛花",
+      "text": "Campanilla azul"
+    },
+    "HomeDecor.Texts.Decorations.PinkRoses": {
+      "en": "Pink Roses",
+      "zh": "粉玫瑰",
+      "text": "Rosas rosadas"
+    },
+    "HomeDecor.Texts.Decorations.OrangeTrumpetFlowers": {
+      "en": "Orange Trumpet Flowers",
+      "zh": "橙色凌霄花",
+      "text": "Flores de trompeta naranjas"
+    },
+    "HomeDecor.Texts.Decorations.WhiteRoses": {
+      "en": "White Roses",
+      "zh": "白玫瑰",
+      "text": "Rosas blancas"
+    },
+    "HomeDecor.Texts.Decorations.Pansies": {
+      "en": "Pansies",
+      "zh": "三色堇",
+      "text": "Pensamientos"
+    },
+    "HomeDecor.Texts.Decorations.OrangeDaisies": {
+      "en": "Orange Daisies",
+      "zh": "橙色雏菊",
+      "text": "Margaritas naranjas"
+    },
+    "HomeDecor.Texts.Decorations.WhiteDaisies": {
+      "en": "White Daisies",
+      "zh": "白色雏菊",
+      "text": "Margaritas blancas"
+    },
+    "HomeDecor.Texts.Decorations.Marigolds": {
+      "en": "Marigolds",
+      "zh": "万寿菊",
+      "text": "Caléndulas"
+    },
+    "HomeDecor.Texts.Decorations.GrapeTrellis": {
+      "en": "Grape Trellis",
+      "zh": "葡萄架",
+      "text": "Parra en espaldera"
+    },
+    "HomeDecor.Texts.Decorations.IvyArch": {
+      "en": "Ivy Arch",
+      "zh": "常春藤拱门",
+      "text": "Arco de hiedra"
+    },
+    "HomeDecor.Texts.Decorations.PinkRoseTrellis": {
+      "en": "Pink Rose Trellis",
+      "zh": "粉玫瑰花架",
+      "text": "Enrejado de rosas rosadas"
+    },
+    "HomeDecor.Texts.Decorations.TrumpetVineTrellis": {
+      "en": "Trumpet Vine Trellis",
+      "zh": "凌霄花架",
+      "text": "Enrejado de trompetas"
+    },
+    "HomeDecor.Texts.Decorations.WhiteRoseTrellis": {
+      "en": "White Rose Trellis",
+      "zh": "白玫瑰花架",
+      "text": "Enrejado de rosas blancas"
+    },
+    "HomeDecor.Texts.Decorations.PinkFlowerBush": {
+      "en": "Pink Flower Bush",
+      "zh": "粉色花丛",
+      "text": "Arbusto de flores rosadas"
+    },
+    "HomeDecor.Texts.Decorations.HalfRoundRug": {
+      "en": "Half Round Rug",
+      "zh": "半圆地毯",
+      "text": "Alfombra semicircular"
+    },
+    "HomeDecor.Texts.Decorations.CreamRoundRug": {
+      "en": "Cream Round Rug",
+      "zh": "米色圆地毯",
+      "text": "Alfombra redonda crema"
+    },
+    "HomeDecor.Texts.Decorations.FringedRug": {
+      "en": "Fringed Rug",
+      "zh": "流苏地毯",
+      "text": "Alfombra con flecos"
+    },
+    "HomeDecor.Texts.Decorations.PatternedPillow": {
+      "en": "Patterned Pillow",
+      "zh": "花纹枕头",
+      "text": "Almohada estampada"
+    },
+    "HomeDecor.Texts.Decorations.BikeWithABasket": {
+      "en": "Bike with a Basket",
+      "zh": "带车篮的自行车",
+      "text": "Bicicleta con cesta"
+    },
+    "HomeDecor.Texts.Decorations.Number2Sign": {
+      "en": "Number 2 Sign",
+      "zh": "二号标牌",
+      "text": "Cartel número 2"
+    },
+    "HomeDecor.Texts.Decorations.ThickBook": {
+      "en": "Thick Book",
+      "zh": "厚书",
+      "text": "Libro grueso"
+    },
+    "HomeDecor.Texts.Decorations.Magazine": {
+      "en": "Magazine",
+      "zh": "杂志",
+      "text": "Revista"
+    },
+    "HomeDecor.Texts.Decorations.SauceBottle": {
+      "en": "Sauce Bottle",
+      "zh": "酱汁瓶",
+      "text": "Botella de salsa"
+    },
+    "HomeDecor.Texts.Decorations.WhiskeyBottle": {
+      "en": "Whiskey Bottle",
+      "zh": "威士忌酒瓶",
+      "text": "Botella de whisky"
+    },
+    "HomeDecor.Texts.Decorations.LiquorBottle": {
+      "en": "Liquor Bottle",
+      "zh": "烈酒瓶",
+      "text": "Botella de licor"
+    },
+    "HomeDecor.Texts.Decorations.BrownLiquorBottle": {
+      "en": "Brown Liquor Bottle",
+      "zh": "棕色酒瓶",
+      "text": "Botella de licor marrón"
+    },
+    "HomeDecor.Texts.Decorations.Capsule": {
+      "en": "Capsule",
+      "zh": "胶囊",
+      "text": "Cápsula"
+    },
+    "HomeDecor.Texts.Decorations.StackOfCash": {
+      "en": "Stack of Cash",
+      "zh": "一叠钞票",
+      "text": "Fajo de billetes"
+    },
+    "HomeDecor.Texts.Decorations.Banknote": {
+      "en": "Banknote",
+      "zh": "纸币",
+      "text": "Billete"
+    },
+    "HomeDecor.Texts.Decorations.BrownBlazer": {
+      "en": "Brown Blazer",
+      "zh": "棕色西装外套",
+      "text": "Americana marrón"
+    },
+    "HomeDecor.Texts.Decorations.Grey2019Sweater": {
+      "en": "Grey 2019 Sweater",
+      "zh": "灰色2019毛衣",
+      "text": "Jersey gris 2019"
+    },
+    "HomeDecor.Texts.Decorations.PurpleJacket": {
+      "en": "Purple Jacket",
+      "zh": "紫色夹克",
+      "text": "Chaqueta morada"
+    },
+    "HomeDecor.Texts.Decorations.FlowerCardigan": {
+      "en": "Flower Cardigan",
+      "zh": "花朵开衫",
+      "text": "Cárdigan de flores"
+    },
+    "HomeDecor.Texts.Decorations.BlackTop": {
+      "en": "Black Top",
+      "zh": "黑色上衣",
+      "text": "Blusa negra"
+    },
+    "HomeDecor.Texts.Decorations.WhiteDress": {
+      "en": "White Dress",
+      "zh": "白色连衣裙",
+      "text": "Vestido blanco"
+    },
+    "HomeDecor.Texts.Decorations.FoldedClothes": {
+      "en": "Folded Clothes",
+      "zh": "叠好的衣服",
+      "text": "Ropa doblada"
+    },
+    "HomeDecor.Texts.Decorations.CoffeeGrinder": {
+      "en": "Coffee Grinder",
+      "zh": "咖啡研磨机",
+      "text": "Molinillo de café"
+    },
+    "HomeDecor.Texts.Decorations.PurpleMug": {
+      "en": "Purple Mug",
+      "zh": "紫色马克杯",
+      "text": "Taza morada"
+    },
+    "HomeDecor.Texts.Decorations.NewtonsCradle": {
+      "en": "Newton's Cradle",
+      "zh": "牛顿摆",
+      "text": "Cuna de Newton"
+    },
+    "HomeDecor.Texts.Decorations.PetCarrierBag": {
+      "en": "Pet Carrier Bag",
+      "zh": "宠物包",
+      "text": "Bolso para mascotas"
+    },
+    "HomeDecor.Texts.Decorations.StandingFan": {
+      "en": "Standing Fan",
+      "zh": "落地扇",
+      "text": "Ventilador de pie"
+    },
+    "HomeDecor.Texts.Decorations.CeilingFan": {
+      "en": "Ceiling Fan",
+      "zh": "吊扇",
+      "text": "Ventilador de techo"
+    },
+    "HomeDecor.Texts.Decorations.GameController": {
+      "en": "Game Controller",
+      "zh": "游戏手柄",
+      "text": "Mando de juego"
+    },
+    "HomeDecor.Texts.Decorations.Handbag": {
+      "en": "Handbag",
+      "zh": "手提包",
+      "text": "Bolso de mano"
+    },
+    "HomeDecor.Texts.Decorations.Hat": {
+      "en": "Hat",
+      "zh": "帽子",
+      "text": "Sombrero"
+    },
+    "HomeDecor.Texts.Decorations.KitchenJars": {
+      "en": "Kitchen Jars",
+      "zh": "厨房储物罐",
+      "text": "Tarros de cocina"
+    },
+    "HomeDecor.Texts.Decorations.HangingPans": {
+      "en": "Hanging Pans",
+      "zh": "挂锅",
+      "text": "Sartenes colgadas"
+    },
+    "HomeDecor.Texts.Decorations.DeskPhone": {
+      "en": "Desk Phone",
+      "zh": "座机电话",
+      "text": "Teléfono fijo"
+    },
+    "HomeDecor.Texts.Decorations.MedicineBottle": {
+      "en": "Medicine Bottle",
+      "zh": "药瓶",
+      "text": "Frasco de medicina"
+    },
+    "HomeDecor.Texts.Decorations.NewspaperAndMagazine": {
+      "en": "Newspaper and Magazine",
+      "zh": "报纸和杂志",
+      "text": "Periódico y revista"
+    },
+    "HomeDecor.Texts.Decorations.RolledNewspaper": {
+      "en": "Rolled Newspaper",
+      "zh": "卷起的报纸",
+      "text": "Periódico enrollado"
+    },
+    "HomeDecor.Texts.Decorations.BlueDocument": {
+      "en": "Blue Document",
+      "zh": "蓝色文件",
+      "text": "Documento azul"
+    },
+    "HomeDecor.Texts.Decorations.OldPaper": {
+      "en": "Old Paper",
+      "zh": "旧纸张",
+      "text": "Papel viejo"
+    },
+    "HomeDecor.Texts.Decorations.NewspaperPage": {
+      "en": "Newspaper Page",
+      "zh": "报纸页",
+      "text": "Página de periódico"
+    },
+    "HomeDecor.Texts.Decorations.BrownEnvelope": {
+      "en": "Brown Envelope",
+      "zh": "牛皮纸信封",
+      "text": "Sobre marrón"
+    },
+    "HomeDecor.Texts.Decorations.PaperPlane": {
+      "en": "Paper Plane",
+      "zh": "纸飞机",
+      "text": "Avión de papel"
+    },
+    "HomeDecor.Texts.Decorations.PaperJet": {
+      "en": "Paper Jet",
+      "zh": "纸喷气机",
+      "text": "Reactor de papel"
+    },
+    "HomeDecor.Texts.Decorations.PaperCargoPlane": {
+      "en": "Paper Cargo Plane",
+      "zh": "纸运输机",
+      "text": "Avión de carga de papel"
+    },
+    "HomeDecor.Texts.Decorations.KitchenScale": {
+      "en": "Kitchen Scale",
+      "zh": "厨房秤",
+      "text": "Báscula de cocina"
+    },
+    "HomeDecor.Texts.Decorations.WhiteShoes": {
+      "en": "White Shoes",
+      "zh": "白鞋",
+      "text": "Zapatos blancos"
+    },
+    "HomeDecor.Texts.Decorations.NoSmokingSign": {
+      "en": "No Smoking Sign",
+      "zh": "禁烟标志",
+      "text": "Cartel de prohibido fumar"
+    },
+    "HomeDecor.Texts.Decorations.SoupBowl": {
+      "en": "Soup Bowl",
+      "zh": "汤碗",
+      "text": "Tazón de sopa"
+    },
+    "HomeDecor.Texts.Decorations.GuitarStand": {
+      "en": "Guitar Stand",
+      "zh": "吉他架",
+      "text": "Soporte de guitarra"
+    },
+    "HomeDecor.Texts.Decorations.CrateOfRecords": {
+      "en": "Crate of Records",
+      "zh": "一箱唱片",
+      "text": "Caja de vinilos"
+    },
+    "HomeDecor.Texts.Decorations.LongShopSign": {
+      "en": "Long Shop Sign",
+      "zh": "长店招",
+      "text": "Letrero largo de tienda"
+    },
+    "HomeDecor.Texts.Decorations.BusStopSign": {
+      "en": "Bus Stop Sign",
+      "zh": "公交站牌",
+      "text": "Señal de parada de autobús"
+    },
+    "HomeDecor.Texts.Decorations.CementBag": {
+      "en": "Cement Bag",
+      "zh": "水泥袋",
+      "text": "Saco de cemento"
+    },
+    "HomeDecor.Texts.Decorations.CinderBlock": {
+      "en": "Cinder Block",
+      "zh": "空心砖",
+      "text": "Bloque de hormigón"
+    },
+    "HomeDecor.Texts.Decorations.WoodenPost": {
+      "en": "Wooden Post",
+      "zh": "木桩",
+      "text": "Poste de madera"
+    },
+    "HomeDecor.Texts.Decorations.FireHydrant": {
+      "en": "Fire Hydrant",
+      "zh": "消防栓",
+      "text": "Boca de incendios"
+    },
+    "HomeDecor.Texts.Decorations.TrafficCone": {
+      "en": "Traffic Cone",
+      "zh": "交通锥",
+      "text": "Cono de tráfico"
+    },
+    "HomeDecor.Texts.Decorations.CameraPole": {
+      "en": "Camera Pole",
+      "zh": "监控杆",
+      "text": "Poste con cámara"
+    },
+    "HomeDecor.Texts.Decorations.Poop": {
+      "en": "Poop",
+      "zh": "便便",
+      "text": "Caca"
+    },
+    "HomeDecor.Texts.Decorations.YellowTrashBag": {
+      "en": "Yellow Trash Bag",
+      "zh": "黄色垃圾袋",
+      "text": "Bolsa de basura amarilla"
+    },
+    "HomeDecor.Texts.Decorations.StonePaving": {
+      "en": "Stone Paving",
+      "zh": "石板路",
+      "text": "Adoquines"
+    },
+    "HomeDecor.Texts.Decorations.DrainGrate": {
+      "en": "Drain Grate",
+      "zh": "排水沟盖",
+      "text": "Rejilla de desagüe"
+    },
+    "HomeDecor.Texts.Decorations.ManholeCover": {
+      "en": "Manhole Cover",
+      "zh": "井盖",
+      "text": "Tapa de alcantarilla"
+    },
+    "HomeDecor.Texts.Decorations.BrownPipe": {
+      "en": "Brown Pipe",
+      "zh": "棕色管道",
+      "text": "Tubería marrón"
+    },
+    "HomeDecor.Texts.Decorations.WhitePipe": {
+      "en": "White Pipe",
+      "zh": "白色管道",
+      "text": "Tubería blanca"
+    },
+    "HomeDecor.Texts.Decorations.StreetClock": {
+      "en": "Street Clock",
+      "zh": "街头时钟",
+      "text": "Reloj de calle"
+    },
+    "HomeDecor.Texts.Decorations.PowerPole": {
+      "en": "Power Pole",
+      "zh": "电线杆",
+      "text": "Poste eléctrico"
+    },
+    "HomeDecor.Texts.Decorations.SpeedBump": {
+      "en": "Speed Bump",
+      "zh": "减速带",
+      "text": "Badén"
+    },
+    "HomeDecor.Texts.Decorations.MetalHandrail": {
+      "en": "Metal Handrail",
+      "zh": "金属扶手",
+      "text": "Pasamanos de metal"
+    },
+    "HomeDecor.Texts.Decorations.Sidewalk": {
+      "en": "Sidewalk",
+      "zh": "人行道",
+      "text": "Acera"
+    },
+    "HomeDecor.Texts.Decorations.MossyPath": {
+      "en": "Mossy Path",
+      "zh": "苔藓小路",
+      "text": "Camino con musgo"
+    },
+    "HomeDecor.Texts.Decorations.YellowFloorMarking": {
+      "en": "Yellow Floor Marking",
+      "zh": "黄色地面标线",
+      "text": "Marca de suelo amarilla"
+    },
+    "HomeDecor.Texts.Decorations.LongSpeedBump": {
+      "en": "Long Speed Bump",
+      "zh": "长减速带",
+      "text": "Badén largo"
+    },
+    "HomeDecor.Texts.Decorations.BrokenGlass": {
+      "en": "Broken Glass",
+      "zh": "碎玻璃",
+      "text": "Vidrio roto"
+    },
+    "HomeDecor.Texts.Decorations.WetFloorSign": {
+      "en": "Wet Floor Sign",
+      "zh": "小心地滑牌",
+      "text": "Cartel de suelo mojado"
+    },
+    "HomeDecor.Texts.Decorations.TrashPile": {
+      "en": "Trash Pile",
+      "zh": "垃圾堆",
+      "text": "Montón de basura"
+    },
+    "HomeDecor.Texts.Decorations.MenuBoard": {
+      "en": "Menu Board",
+      "zh": "菜单板",
+      "text": "Tablero de menú"
+    },
+    "HomeDecor.Texts.Decorations.Blinds": {
+      "en": "Blinds",
+      "zh": "百叶窗",
+      "text": "Persiana"
+    },
+    "HomeDecor.Texts.Decorations.Curtains": {
+      "en": "Curtains",
+      "zh": "窗帘",
+      "text": "Cortinas"
+    },
+    "HomeDecor.Texts.Decorations.EmptyNoticeBoard": {
+      "en": "Empty Notice Board",
+      "zh": "空白公告板",
+      "text": "Tablón vacío"
+    },
+    "HomeDecor.Texts.Decorations.BurgerPoster": {
+      "en": "Burger Poster",
+      "zh": "汉堡海报",
+      "text": "Póster de hamburguesa"
+    },
+    "HomeDecor.Texts.Decorations.BeerPoster": {
+      "en": "Beer Poster",
+      "zh": "啤酒海报",
+      "text": "Póster de cerveza"
+    },
+    "HomeDecor.Texts.Decorations.DarkBurgerPoster": {
+      "en": "Dark Burger Poster",
+      "zh": "深色汉堡海报",
+      "text": "Póster oscuro de hamburguesa"
+    },
+    "HomeDecor.Texts.Decorations.BeerBottlePoster": {
+      "en": "Beer Bottle Poster",
+      "zh": "啤酒瓶海报",
+      "text": "Póster de botella de cerveza"
+    },
+    "HomeDecor.Texts.Decorations.WideGreenPoster": {
+      "en": "Wide Green Poster",
+      "zh": "绿色横幅海报",
+      "text": "Póster verde ancho"
+    },
+    "HomeDecor.Texts.Versions.Orange": {
+      "en": "Orange",
+      "zh": "橙色",
+      "text": "Naranja"
+    },
+    "HomeDecor.Texts.Versions.Yellow": {
+      "en": "Yellow",
+      "zh": "黄色",
+      "text": "Amarillo"
+    },
+    "HomeDecor.Texts.Versions.Blue": {
+      "en": "Blue",
+      "zh": "蓝色",
+      "text": "Azul"
+    },
+    "HomeDecor.Texts.Versions.Grey": {
+      "en": "Grey",
+      "zh": "灰色",
+      "text": "Gris"
+    },
+    "HomeDecor.Texts.Versions.Green": {
+      "en": "Green",
+      "zh": "绿色",
+      "text": "Verde"
+    },
+    "HomeDecor.Texts.Versions.Black": {
+      "en": "Black",
+      "zh": "黑色",
+      "text": "Negro"
+    },
+    "HomeDecor.Texts.Versions.White": {
+      "en": "White",
+      "zh": "白色",
+      "text": "Blanco"
+    },
+    "HomeDecor.Texts.Versions.Mint": {
+      "en": "Mint",
+      "zh": "薄荷绿",
+      "text": "Menta"
+    },
+    "HomeDecor.Texts.Versions.Style1": {
+      "en": "Style 1",
+      "zh": "款式一",
+      "text": "Estilo 1"
+    },
+    "HomeDecor.Texts.Versions.Style2": {
+      "en": "Style 2",
+      "zh": "款式二",
+      "text": "Estilo 2"
+    },
+    "HomeDecor.Texts.Versions.Brown": {
+      "en": "Brown",
+      "zh": "棕色",
+      "text": "Marrón"
+    },
+    "HomeDecor.Texts.Versions.Christmas": {
+      "en": "Christmas",
+      "zh": "圣诞",
+      "text": "Navidad"
+    },
+    "HomeDecor.Texts.Versions.Pink": {
+      "en": "Pink",
+      "zh": "粉色",
+      "text": "Rosa"
+    },
+    "HomeDecor.Texts.Versions.Purple": {
+      "en": "Purple",
+      "zh": "紫色",
+      "text": "Morado"
+    },
+    "HomeDecor.Texts.Versions.Left": {
+      "en": "Left",
+      "zh": "左侧",
+      "text": "Izquierda"
+    },
+    "HomeDecor.Texts.Versions.Right": {
+      "en": "Right",
+      "zh": "右侧",
+      "text": "Derecha"
+    },
+    "HomeDecor.Texts.Versions.Whole": {
+      "en": "Whole",
+      "zh": "整段",
+      "text": "Entero"
+    },
+    "HomeDecor.Texts.Versions.Corner": {
+      "en": "Corner",
+      "zh": "转角",
+      "text": "Esquina"
+    },
+    "HomeDecor.Texts.Versions.Edge": {
+      "en": "Edge",
+      "zh": "边缘",
+      "text": "Borde"
+    },
+    "HomeDecor.Texts.Versions.MetalPlates": {
+      "en": "Metal plates",
+      "zh": "金属板",
+      "text": "Placas de metal"
+    },
+    "HomeDecor.Texts.Versions.PlanksAndPlates": {
+      "en": "Planks and plates",
+      "zh": "木板加金属板",
+      "text": "Tablas y placas"
+    },
+    "HomeDecor.Texts.Versions.CrossedFrame": {
+      "en": "Crossed frame",
+      "zh": "交叉框架",
+      "text": "Marco cruzado"
+    },
+    "HomeDecor.Texts.Versions.Style3": {
+      "en": "Style 3",
+      "zh": "款式三",
+      "text": "Estilo 3"
+    },
+    "HomeDecor.Texts.Versions.Middle": {
+      "en": "Middle",
+      "zh": "中段",
+      "text": "Centro"
+    },
+    "HomeDecor.Texts.Versions.RailsOnly": {
+      "en": "Rails only",
+      "zh": "仅横杆",
+      "text": "Solo barras"
+    },
+    "HomeDecor.Texts.Versions.LeftCorner": {
+      "en": "Left corner",
+      "zh": "左转角",
+      "text": "Esquina izquierda"
+    },
+    "HomeDecor.Texts.Versions.RightCorner": {
+      "en": "Right corner",
+      "zh": "右转角",
+      "text": "Esquina derecha"
+    },
+    "HomeDecor.Texts.Versions.End": {
+      "en": "End",
+      "zh": "末端",
+      "text": "Extremo"
+    },
+    "HomeDecor.Texts.Versions.Red": {
+      "en": "Red",
+      "zh": "红色",
+      "text": "Rojo"
+    },
+    "HomeDecor.Texts.Versions.Speckled": {
+      "en": "Speckled",
+      "zh": "斑点",
+      "text": "Moteado"
+    },
+    "HomeDecor.Texts.Versions.TomatoFlavor": {
+      "en": "Tomato flavor",
+      "zh": "番茄味",
+      "text": "Tomate"
+    },
+    "HomeDecor.Texts.Versions.Original": {
+      "en": "Original",
+      "zh": "原味",
+      "text": "Original"
+    },
+    "HomeDecor.Texts.Versions.Cheese": {
+      "en": "Cheese",
+      "zh": "芝士味",
+      "text": "Queso"
+    },
+    "HomeDecor.Texts.Versions.Teal": {
+      "en": "Teal",
+      "zh": "青绿色",
+      "text": "Turquesa"
+    },
+    "HomeDecor.Texts.Versions.Cherry": {
+      "en": "Cherry",
+      "zh": "樱桃味",
+      "text": "Cereza"
+    },
+    "HomeDecor.Texts.Versions.Lemon": {
+      "en": "Lemon",
+      "zh": "柠檬味",
+      "text": "Limón"
+    },
+    "HomeDecor.Texts.Versions.Peach": {
+      "en": "Peach",
+      "zh": "桃子味",
+      "text": "Melocotón"
+    },
+    "HomeDecor.Texts.Versions.Small": {
+      "en": "Small",
+      "zh": "小号",
+      "text": "Pequeño"
+    },
+    "HomeDecor.Texts.Versions.Large": {
+      "en": "Large",
+      "zh": "大号",
+      "text": "Grande"
+    },
+    "HomeDecor.Texts.Versions.Young": {
+      "en": "Young",
+      "zh": "幼苗",
+      "text": "Joven"
+    },
+    "HomeDecor.Texts.Versions.Budding": {
+      "en": "Budding",
+      "zh": "含苞",
+      "text": "Con capullos"
+    },
+    "HomeDecor.Texts.Versions.Blooming": {
+      "en": "Blooming",
+      "zh": "盛开",
+      "text": "En flor"
+    },
+    "HomeDecor.Texts.Versions.Bunch": {
+      "en": "Bunch",
+      "zh": "一丛",
+      "text": "Ramo"
+    },
+    "HomeDecor.Texts.Versions.Single": {
+      "en": "Single",
+      "zh": "单株",
+      "text": "Una sola"
+    },
+    "HomeDecor.Texts.Versions.WithGrapes": {
+      "en": "With grapes",
+      "zh": "结果",
+      "text": "Con uvas"
+    },
+    "HomeDecor.Texts.Versions.Leafy": {
+      "en": "Leafy",
+      "zh": "茂盛",
+      "text": "Con hojas"
+    },
+    "HomeDecor.Texts.Versions.Withered": {
+      "en": "Withered",
+      "zh": "枯萎",
+      "text": "Marchito"
+    },
+    "HomeDecor.Texts.Versions.Full": {
+      "en": "Full",
+      "zh": "繁茂",
+      "text": "Frondoso"
+    },
+    "HomeDecor.Texts.Versions.WithARoll": {
+      "en": "With a roll",
+      "zh": "带卷巾",
+      "text": "Con un rollo"
+    },
+    "HomeDecor.Texts.Versions.Plain": {
+      "en": "Plain",
+      "zh": "素面",
+      "text": "Liso"
+    },
+    "HomeDecor.Texts.Versions.Crumpled": {
+      "en": "Crumpled",
+      "zh": "皱巴巴",
+      "text": "Arrugado"
+    },
+    "HomeDecor.Texts.Versions.Flattened": {
+      "en": "Flattened",
+      "zh": "压扁",
+      "text": "Aplastado"
+    },
+    "HomeDecor.Texts.Versions.Torn": {
+      "en": "Torn",
+      "zh": "破损",
+      "text": "Roto"
+    },
+    "HomeDecor.Texts.Versions.Style4": {
+      "en": "Style 4",
+      "zh": "款式四",
+      "text": "Estilo 4"
+    },
+    "HomeDecor.Texts.Versions.Straight": {
+      "en": "Straight",
+      "zh": "直管",
+      "text": "Recto"
+    },
+    "HomeDecor.Texts.Versions.Tee": {
+      "en": "Tee",
+      "zh": "三通",
+      "text": "En T"
+    },
+    "HomeDecor.Texts.Versions.Elbow": {
+      "en": "Elbow",
+      "zh": "弯头",
+      "text": "Codo"
+    },
+    "HomeDecor.Texts.Versions.Sbend": {
+      "en": "S-bend",
+      "zh": "S形弯",
+      "text": "En S"
+    },
+    "HomeDecor.Texts.Versions.Mossy": {
+      "en": "Mossy",
+      "zh": "长苔",
+      "text": "Con musgo"
+    },
+    "HomeDecor.Texts.Versions.SmallCurb": {
+      "en": "Small curb",
+      "zh": "小路缘",
+      "text": "Bordillo pequeño"
+    },
+    "HomeDecor.Texts.Versions.RoundEnd": {
+      "en": "Round end",
+      "zh": "圆角末端",
+      "text": "Extremo redondo"
     }
   }
 }

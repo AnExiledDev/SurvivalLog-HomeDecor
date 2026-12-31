@@ -82,11 +82,14 @@ public static class SaveTwin
     /// </summary>
     public static bool FromStock(ref Fields save, IReadOnlyList<PieceKind> kinds)
     {
-        if (save.Name == null) return false;
+        if (save.Name == null || !save.Name.StartsWith(MarkerStart, StringComparison.Ordinal)) return false;
+
+        var part = PartOf(save.Name);
 
         foreach (var kind in kinds)
         {
-            if (!save.Name.StartsWith(kind.SaveMarker, StringComparison.Ordinal)) continue;
+            // Compared first, since a home can hold hundreds of pieces and each marker is a new string.
+            if (kind.Part != part || !save.Name.StartsWith(kind.SaveMarker, StringComparison.Ordinal)) continue;
 
             var rest = save.Name.Substring(kind.SaveMarker.Length);
             var held = rest.IndexOf(HeldStart);
@@ -119,6 +122,15 @@ public static class SaveTwin
             if (save.AgentConfigId == kind.Ids.Furniture) return kind;
 
         return null;
+    }
+
+    /// <summary>The name between the marker's start and its colon, or null when there is none.</summary>
+    private static string? PartOf(string name)
+    {
+        var start = MarkerStart.Length + 1;
+        var end = name.IndexOf(':');
+
+        return end > start ? name.Substring(start, end - start) : null;
     }
 
     private static (int Width, int Height)? ReadHeld(string text)

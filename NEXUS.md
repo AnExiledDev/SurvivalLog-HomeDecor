@@ -1,12 +1,14 @@
 Name: Home Decor
-Summary: Decorate your home from a new screen in Planning Mode: pick a picture, click a spot, pay in scraps. The cabinets on your walls become real furniture you can move, dye and fill. Adds wall cabinets, a Wall Light, a Ceiling Lamp, a Rug, a Framed Picture and String Lights. Costs, prices and lamp power are settings, and saves load without the mod.
+Summary: Adds over 400 decorations and a screen in Planning Mode to place them: pick a picture, click a spot, pay in scraps. Chairs, rugs, plants, food, books, lamps and more. Your cat sits on them too. The cabinets on your walls become real furniture you can move, dye and fill. Costs, prices and lamp power are settings, and saves load without the mod.
 
 Description (BBCode):
-Home Decor turns the cabinets that hang on the walls of your home in Survival Log into real furniture. It also adds a decoration screen, where you can place more cabinets and a few lamps and decorations to make your home look lived in.
+Home Decor turns the cabinets that hang on the walls of your home in Survival Log into real furniture. It also adds a decoration screen with over 400 decorations to make your home look lived in.
 
 [size=5]Main features[/size]
 [list]
 [*][b]Decoration screen[/b]: open Planning Mode and press Decorate. Pick a decoration from the pictures, then click where you want it. It is placed right away. There are tabs, a search box and a slider for the size of the pictures.[/*]
+[*][b]Over 400 decorations[/b]: furniture, rugs, plants, food, books, tools, wall pieces, fences, street pieces and small things for your shelves. Colors and versions share one picture, so you can find things. Most are only for looks. Eight of them need the free Christmas DLC.[/*]
+[*][b]Your cat uses them[/b]: it sits on the rugs, chairs, stools, benches, counters, the pillow and the folded clothes, and climbs the Christmas Cat Tree. A setting turns this off.[/*]
 [*][b]Costs only scraps[/b]: Scrap Paper, Broken Glass, Waste Plastic, Scrap Metal and Wood Chips. Nothing has to be crafted first.[/*]
 [*][b]Take it back[/b]: click a decoration while the screen is open to take it down. You get all of its materials back.[/*]
 [*][b]The cabinets in your home[/b]: after the disaster, five cabinets hang on the walls of your first home and the neighbor girl's home. They are furniture now. Move one to another wall spot, pack it up, take it down or keep things in it.[/*]
@@ -17,10 +19,10 @@ Home Decor turns the cabinets that hang on the walls of your home in Survival Lo
 [*][b]Rug[/b]: a soft rug for a medium floor spot. People walk right over it. It is only a decoration, so nobody sleeps or does yoga on it.[/*]
 [*][b]Framed Picture[/b]: a picture in a frame for a wall spot.[/*]
 [*][b]String Lights[/b]: glowing bulbs from the Christmas DLC, which is free on Steam. You can only place or buy them when you have the DLC. Ones you already placed stay put either way.[/*]
-[*][b]Place them anywhere[/b]: with [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.8.4 or newer you can put each new piece anywhere on the surface it is made for: a wall, the floor or the ceiling. The Ceiling Lamp needs Floor Plan to hang from the ceiling. Without it, it goes on a wall spot.[/*]
-[*][b]In the shops too[/b]: before the disaster, the furniture shops sell every piece.[/*]
-[*][b]Settings[/b]: you set storage size, materials, how much you get back, shop price, shop stock and how much power each lamp uses. A setting turns the cabinets in your home back into part of the wall. Change them on the Mod Manager's Mods screen or in the config file.[/*]
-[*][b]Safe to remove[/b]: the game saves each piece as furniture it already has, so a save still loads without the mod and nothing inside is lost. Cabinets save as Wardrobes, lamps as LED Lights, the Rug as a Yoga Mat, and the picture and String Lights as Collage Photo Frames. Before you remove the mod, turn on the UninstallPrep setting and load your save. The mod's packages in bags and storage become packages the game has. Then save, quit and delete HomeDecor.dll. The old cabinets show on the walls again, even where you took one down.[/*]
+[*][b]Place them anywhere[/b]: with [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.9.0 or newer you can put each new piece anywhere on the surface it is made for: a wall, the floor or the ceiling. Small things can stand on tables and shelves. The Ceiling Lamp needs Floor Plan to hang from the ceiling. Without it, it goes on a wall spot.[/*]
+[*][b]In the shops too[/b]: before the disaster, the furniture shops sell the cabinets, the lamps, the Rug, the Framed Picture and the String Lights.[/*]
+[*][b]Settings[/b]: you set storage size, materials, how much the decorations cost, how much you get back, shop price, shop stock and how much power each lamp uses. A setting turns the cabinets in your home back into part of the wall. Change them on the Mod Manager's Mods screen or in the config file.[/*]
+[*][b]Safe to remove[/b]: the game saves each piece as furniture it already has, so a save still loads without the mod and nothing inside is lost. Cabinets save as Wardrobes, lamps as LED Lights, the Rug as a Yoga Mat, and the picture and String Lights as Collage Photo Frames. The other decorations save as Yoga Mats on the floor and Collage Photo Frames on walls and ceilings. Before you remove the mod, turn on the UninstallPrep setting and load your save. The mod's packages in bags and storage become packages the game has. Then save, quit and delete HomeDecor.dll. The old cabinets show on the walls again, even where you took one down.[/*]
 [*][b]Seven languages[/b]: English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The furniture's names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
@@ -43,8 +45,8 @@ Home Decor turns the cabinets that hang on the walls of your home in Survival Lo
 [*]Survival Log 1.3.26018. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.50.0 or newer. Home Decor does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.[/*]
-[*]Optional: [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.8.4 or newer, to place the pieces anywhere on a wall, the floor or the ceiling. The Ceiling Lamp needs it to hang from the ceiling.[/*]
-[*]Optional: the Christmas DLC, free on Steam, for the String Lights.[/*]
+[*]Optional: [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.9.0 or newer, to place the pieces anywhere on a wall, the floor or the ceiling. The Ceiling Lamp needs it to hang from the ceiling.[/*]
+[*]Optional: the Christmas DLC, free on Steam, for the String Lights and eight other decorations.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each piece's materials show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
 [/list]
 
@@ -70,11 +72,13 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-HomeDecor
 [line]
 [size=5]简体中文[/size]
 
-家居装饰把《Survival Log》家里墙上挂着的吊柜变成真正的家具。它还加入了一个装饰界面，可以摆放更多吊柜，以及几样让家更有生活气息的灯和装饰。
+家居装饰把《Survival Log》家里墙上挂着的吊柜变成真正的家具。它还加入了一个装饰界面，有 400 多件装饰，让家更有生活气息。
 
 [size=5]主要功能[/size]
 [list]
 [*][b]装饰界面[/b]：打开规划模式，点「装饰」。从图片里挑一件装饰，再点想放的位置，马上就能摆好。界面有分类标签、搜索框，还有调整图片大小的滑块。[/*]
+[*][b]400 多件装饰[/b]：家具、地毯、植物、食物、书、工具、墙面装饰、围栏、街道物件，还有放在架子上的小东西。同一件装饰的不同颜色和款式共用一张图片，方便查找。大多只是摆着好看。其中八件需要免费的圣诞 DLC。[/*]
+[*][b]猫也会用[/b]：它会坐在地毯、椅子、凳子、长椅、柜台、枕头和叠好的衣服上，也会爬圣诞猫爬架。有一项设置可以关掉。[/*]
 [*][b]只用废料[/b]：只要纸片、碎玻璃、废塑料、铁皮和木片，不用先制作别的东西。[/*]
 [*][b]随时收回[/b]：打开装饰界面后，点一下家里的装饰就能收回，材料全部返还。[/*]
 [*][b]家里的吊柜[/b]：灾难后，你的第一个家和邻居女孩家的墙上共挂着五个吊柜。现在它们都是家具，可以挪到别的墙上位置、打包、拆下，也能在里面放东西。[/*]
@@ -85,10 +89,10 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-HomeDecor
 [*][b]地毯[/b]：放在中型地面位置的软地毯，人可以直接从上面走过。它只是装饰，没人会在上面睡觉或做瑜伽。[/*]
 [*][b]装饰画[/b]：装在相框里的画，挂在墙上位置。[/*]
 [*][b]串灯[/b]：来自圣诞 DLC 的发光小灯泡，这个 DLC 在 Steam 上免费。有 DLC 才能摆放或购买。已经摆好的串灯不管有没有 DLC 都会留着。[/*]
-[*][b]随处摆放[/b]：装了 [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.8.4 或更新版本后，每件新家具都能摆在它适合的墙面、地面或天花板上的任意位置。吊灯要挂到天花板上需要 Floor Plan，没有它就挂在墙上位置。[/*]
-[*][b]商店也有卖[/b]：灾难前，家具店每件都卖。[/*]
-[*][b]设置[/b]：储物格大小、材料、返还多少材料、商店价格、库存和每盏灯的用电量都由你决定。有一项设置能让家里的吊柜变回墙的一部分。可以在 Mod Manager 的「模组」界面改，也可以改配置文件。[/*]
-[*][b]可以放心移除[/b]：游戏会把每件家具存成游戏里原有的家具，所以移除本模组后存档仍能读取，里面的东西也不会丢。吊柜存成衣柜，灯存成LED照明灯，地毯存成瑜伽垫，装饰画和串灯存成拼贴相框。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的本模组包裹会变成游戏里原有的包裹。然后存档、退出，再删除 HomeDecor.dll。墙上原来的吊柜会重新出现，拆掉过的也一样。[/*]
+[*][b]随处摆放[/b]：装了 [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.9.0 或更新版本后，每件新家具都能摆在它适合的墙面、地面或天花板上的任意位置。小东西可以放在桌子和架子上。吊灯要挂到天花板上需要 Floor Plan，没有它就挂在墙上位置。[/*]
+[*][b]商店也有卖[/b]：灾难前，家具店会卖吊柜、灯、地毯、装饰画和串灯。[/*]
+[*][b]设置[/b]：储物格大小、材料、装饰品的价格、返还多少材料、商店价格、库存和每盏灯的用电量都由你决定。有一项设置能让家里的吊柜变回墙的一部分。可以在 Mod Manager 的「模组」界面改，也可以改配置文件。[/*]
+[*][b]可以放心移除[/b]：游戏会把每件家具存成游戏里原有的家具，所以移除本模组后存档仍能读取，里面的东西也不会丢。吊柜存成衣柜，灯存成LED照明灯，地毯存成瑜伽垫，装饰画和串灯存成拼贴相框。其他装饰品，地上的存成瑜伽垫，墙上和天花板上的存成拼贴相框。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的本模组包裹会变成游戏里原有的包裹。然后存档、退出，再删除 HomeDecor.dll。墙上原来的吊柜会重新出现，拆掉过的也一样。[/*]
 [*][b]七种语言[/b]：英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。家具的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
@@ -110,8 +114,8 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-HomeDecor
 [*]Survival Log 1.3.26018。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.50.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
-[*]可选：[url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.8.4 或更新版本，可以把家具摆在墙面、地面或天花板上的任意位置。吊灯要挂到天花板上需要它。[/*]
-[*]可选：圣诞 DLC，在 Steam 上免费，串灯需要它。[/*]
+[*]可选：[url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url] 0.9.0 或更新版本，可以把家具摆在墙面、地面或天花板上的任意位置。吊灯要挂到天花板上需要它。[/*]
+[*]可选：圣诞 DLC，在 Steam 上免费，串灯和另外八件装饰需要它。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每件家具的材料都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]
 [/list]
 

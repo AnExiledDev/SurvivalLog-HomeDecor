@@ -14,6 +14,8 @@ namespace HomeDecor.Core;
 /// <param name="Surface">Where it goes.</param>
 /// <param name="CanDye">Takes the game's eight dyes.</param>
 /// <param name="KeepsObstacle">Keeps the NavMeshObstacle of its base, see <see cref="Placement.KeepsObstacle"/>.</param>
+/// <param name="IsCentred">The model is moved so its middle is on the pivot and its bottom, back or top touches the floor, wall or ceiling.</param>
+/// <param name="CatHeight">How far above the bottom the cat sits, or 0 when it does not use the piece.</param>
 public sealed record PieceLook(
     string ResName,
     string Model,
@@ -24,8 +26,10 @@ public sealed record PieceLook(
     bool IsLamp,
     Surface Surface,
     bool CanDye,
-    bool KeepsObstacle)
+    bool KeepsObstacle,
+    bool IsCentred,
+    float CatHeight)
 {
     public static PieceLook Of(PieceKind kind) =>
-        new(kind.ResName, kind.Model, kind.PivotLift, kind.ModelBase, kind.MeshName, kind.FallbackModel, kind.IsLamp, kind.Surface, kind.CanDye, Placement.KeepsObstacle(kind));
+        new(kind.ResName, kind.Model, kind.PivotLift, kind.ModelBase, kind.MeshName, kind.FallbackModel, kind.IsLamp, kind.Surface, kind.CanDye, Placement.KeepsObstacle(kind), kind.IsDecoration, kind.CatHeight);
 }

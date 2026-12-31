@@ -19,6 +19,24 @@ public static class Placement
     /// </summary>
     public static Point HangOffset(Point min, Point max) => new(-(min.X + max.X) / 2f, -max.Y, -max.Z);
 
+    /// <summary>
+    /// How far to move a decoration's meshes so it sits right wherever its own pivot is: on the floor by the middle of
+    /// its bottom, on a wall by the middle of its back, and from the ceiling by the middle of its top.
+    /// </summary>
+    public static Point CentreOffset(Surface surface, Point min, Point max)
+    {
+        var x = -(min.X + max.X) / 2f;
+        var y = -(min.Y + max.Y) / 2f;
+        var z = -(min.Z + max.Z) / 2f;
+
+        return surface switch
+        {
+            Surface.Wall => new Point(x, y, -max.Z),
+            Surface.Ceiling => new Point(x, -max.Y, z),
+            _ => new Point(x, -min.Y, z),
+        };
+    }
+
     /// <summary>The piece still stands at the spot the game first set it down at.</summary>
     public static bool IsAtItsSpot(PieceKind kind, Point position) => position.DistanceTo(NodePoint(kind)) <= SceneryHide.Near;
 

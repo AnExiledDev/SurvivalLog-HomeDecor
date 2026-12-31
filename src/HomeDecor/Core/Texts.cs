@@ -5,7 +5,7 @@ using ExiledToolkit.Web;
 namespace HomeDecor.Core;
 
 /// <summary>Every line the mod shows a player, in English and Chinese.</summary>
-public static class Texts
+public static partial class Texts
 {
     /// <summary>A piece's package. {0} is the piece's name.</summary>
     public static readonly Phrase Package = new("{0} Package", "{0}包裹");
@@ -101,6 +101,12 @@ public static class Texts
         public static readonly Phrase OchreRed = new("Ochre Red", "赭红");
     }
 
+    /// <summary>What every decoration says about itself.</summary>
+    public static readonly Phrase JustForLooks = new("Just for looks. It holds nothing and does nothing.", "只是装饰，不能放东西，也没有别的作用。");
+
+    /// <summary>The same, for one the cat can sit on.</summary>
+    public static readonly Phrase ForCats = new("Your cat can sit on it. Apart from that, it is just for looks.", "猫可以坐在上面，除此之外只是装饰。");
+
     /// <summary>Why a list of item id:count pairs cannot be read. Each fills a slot in a line below.</summary>
     public static class ListProblems
     {
@@ -174,6 +180,15 @@ public static class Texts
         ("onFloor", new("Goes on the floor", "放在地上")),
         ("onCeiling", new("Goes on the ceiling", "挂在天花板上")),
         ("onWallAndCeiling", new("Goes on a wall or ceiling", "挂在墙上或天花板上")),
+        ("tabFurniture", new("Furniture", "家具")),
+        ("tabPlants", new("Plants", "植物")),
+        ("tabFood", new("Food", "食物")),
+        ("tabShelf", new("Shelf items", "小摆件")),
+        ("tabBooks", new("Books and paper", "书和纸张")),
+        ("tabTools", new("Tools", "工具")),
+        ("tabFences", new("Fences", "围栏")),
+        ("tabStreet", new("Street", "街道")),
+        ("onTop", new("Goes on the floor, or on tables and shelves with the Floor Plan mod", "放在地上，装了 Floor Plan 模组还能放在桌子和架子上")),
     };
 
     /// <summary>The page's lines that change with a count.</summary>
