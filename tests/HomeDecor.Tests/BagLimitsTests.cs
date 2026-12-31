@@ -65,4 +65,26 @@ public class BagLimitsTests
         Assert.Equal("wall+ceiling", pieces[995007]);
         Assert.All(PieceRows.All.Where(kind => kind.SavedAs == PieceRows.Wardrobe), kind => Assert.Equal("wall", pieces[kind.Ids.Furniture]));
     }
+
+    // Floor Plan before 0.9.0 writes a log line for every piece marked "top", so it gets only "floor".
+    [Fact]
+    public void SmallPiecesAreMarkedForFurnitureTopsOnlyWhenFloorPlanKnowsThem()
+    {
+        var small = PieceRows.All.First(kind => kind.GoesOnTop).Ids.Furniture;
+
+        Assert.Equal("floor+top", FloorPlanPieces.Marked(hasTops: true).Single(piece => piece.Key == small).Value);
+        Assert.Equal("floor", FloorPlanPieces.Marked(hasTops: false).Single(piece => piece.Key == small).Value);
+        Assert.DoesNotContain(FloorPlanPieces.Marked(hasTops: false), piece => piece.Value.Contains("top"));
+    }
+
+    // Without Floor Plan the mod must not load, and 0.8.5 is the oldest version it was made for.
+    [Fact]
+    public void FloorPlanIsRequired()
+    {
+        var plugin = File.ReadAllText(Repo.Above("src", "HomeDecor", "Plugin.cs"));
+
+        Assert.Contains("[BepInDependency(FloorPlanGuid, FloorPlanVersion)]", plugin);
+        Assert.Contains("FloorPlanGuid = \"com.dev.survivallog.floorplan\"", plugin);
+        Assert.Contains("FloorPlanVersion = \">=0.8.5\"", plugin);
+    }
 }

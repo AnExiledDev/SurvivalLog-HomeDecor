@@ -65,7 +65,7 @@ These are the defaults, and you can change all of them. None of these pieces can
 - **The Rug** takes a medium floor spot, like a Sofa. People walk right over it. It is only a decoration: nobody sleeps, naps or does yoga on it.
 - **The String Lights** come from the Christmas DLC, which is free on Steam. Without the DLC they don't show on the decoration screen or in the shops. String Lights you already placed stay where they are.
 
-The decoration screen lets you put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall or the ceiling. [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) does the placing. If you turn off its `PlaceAnywhere` setting, pieces go on the furniture spots of your home, and the Ceiling Lamp goes on a wall spot.
+The decoration screen lets you put each piece anywhere on the surface it is made for: the lamps and the picture on a wall, the Ceiling Lamp on the ceiling, the Rug on the floor, and the String Lights on a wall or the ceiling. [Floor Plan](https://www.nexusmods.com/survivallog/mods/158) is what lets you place them anywhere. If you turn off its `PlaceAnywhere` setting, pieces go on the furniture spots of your home, and the Ceiling Lamp goes on a wall spot.
 
 **Test buttons**: with Cheat Menu installed, its Mod tests tab gets three buttons. **Show pieces** lists the numbers each piece is using. **Show built-in cabinets** says for each cabinet in your home whether it stands, is packed or was taken down, and whether the old one on the wall is hidden. **Give scraps** puts 50 of each scrap in your bag.
 

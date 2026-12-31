@@ -104,7 +104,7 @@
     "HomeDecor.Texts.Page.tabTools": {"en": "Tools", "zh": "工具", "text": "Outils"},
     "HomeDecor.Texts.Page.tabFences": {"en": "Fences", "zh": "围栏", "text": "Clôtures"},
     "HomeDecor.Texts.Page.tabStreet": {"en": "Street", "zh": "街道", "text": "Rue"},
-    "HomeDecor.Texts.Page.onTop": {"en": "Goes on the floor. With Floor Plan 0.9.0 or newer, also on tables and shelves", "zh": "放在地上。Floor Plan 0.9.0 或更新版本还能放在桌子和架子上", "text": "Se pose au sol, et aussi sur les tables et les étagères avec Floor Plan 0.9.0 ou plus récent"},
+    "HomeDecor.Texts.Page.onTop": {"en": "Goes on the floor. Floor Plan 0.9.0 or newer also lets it stand on tables and shelves", "zh": "放在地上。装了 Floor Plan 0.9.0 或更新版本，还能放在桌子和架子上", "text": "Se pose au sol, et aussi sur les tables et les étagères avec Floor Plan 0.9.0 ou plus récent"},
     "HomeDecor.Texts.PageCounts.looks.One": {"en": "{0} look", "zh": "{0} 种外观", "text": "{0} aspect"},
     "HomeDecor.Texts.PageCounts.looks.Many": {"en": "{0} looks", "zh": "{0} 种外观", "text": "{0} aspects"},
     "HomeDecor.Texts.Screen.PlainLook": {"en": "Default", "zh": "默认", "text": "Par défaut"},

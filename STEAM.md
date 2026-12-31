@@ -27,7 +27,7 @@ Home Decor adds a decoration screen to Planning Mode, with over 400 decorations 
 [*][b]Your cat uses them:[/b] It sits on the rugs, chairs, stools and benches.[/*]
 [*][b]The cabinets in your home:[/b] The five cabinets on the walls of your first home and the neighbor girl's home are furniture now. Move them, dye them or keep things in them. You can add more in two sizes and 8 colors.[/*]
 [*][b]Wall Light and Ceiling Lamp:[/b] They light up the room while your home has power, and they use power while they are on.[/*]
-[*][b]Place them anywhere:[/b] Pieces go anywhere on the floor, wall or ceiling they are made for. Floor Plan does the placing.[/*]
+[*][b]Place them anywhere:[/b] Pieces go anywhere on the floor, wall or ceiling they are made for. Floor Plan is what lets you do that.[/*]
 [*][b]Settings:[/b] Storage size, materials, shop prices, power use and more.[/*]
 [*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The game has no French pack, so French covers only the mod's settings.[/*]
 [/list]

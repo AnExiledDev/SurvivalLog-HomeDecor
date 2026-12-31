@@ -4,6 +4,7 @@
 
 - Home Decor now needs Floor Plan 0.8.5 or newer, and won't load without it. Floor Plan is what lets you put a piece anywhere on a wall, the floor or the ceiling.
 - Small things go on the floor for now. Standing them on tables and shelves needs Floor Plan 0.9.0, which isn't out yet.
+- Fixed over 200 extra lines in the log every time the game starts with Floor Plan 0.8.5.
 
 ## 0.5.1
 

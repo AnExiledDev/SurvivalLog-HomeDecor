@@ -26,12 +26,15 @@ public sealed class Plugin : BasePlugin
     /// <summary>Floor Plan: puts each piece anywhere on the surface it is made for. Small pieces go on furniture from 0.9.0.</summary>
     private const string FloorPlanGuid = "com.dev.survivallog.floorplan";
     private const string FloorPlanVersion = ">=0.8.5";
+    private static readonly SemanticVersioning.Version FloorPlanWithTops = new("0.9.0");
 
     private const string HomeSection = "Home";
     private const string DecorationsSection = "Decorations";
 
     public override void Load()
     {
+        FloorPlanPieces.HasTops = IL2CPPChainloader.Instance.Plugins[FloorPlanGuid].Metadata.Version >= FloorPlanWithTops;
+
         _uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
             "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a package from the game: cabinets into Wardrobe packages, lamps into Electronic Components, the rug into a Yoga Mat Package, and the picture and string lights into Collage Photo Frame Packages. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Pieces you placed are already saved as the game's furniture (cabinets as Wardrobes, lamps as LED Lights, the rug as a Yoga Mat, the picture and string lights as Collage Photo Frames), so nothing in them is lost. The other decorations turn into Yoga Mats on the floor and Collage Photo Frames on walls and ceilings. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.\n" +
             "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的包裹都会变成游戏里原有的包裹：吊柜变成衣柜包裹，灯变成电器元件，地毯变成瑜伽垫包裹，装饰画和串灯变成拼贴相框包裹。背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。摆好的家具本来就按游戏里原有的家具保存（吊柜是衣柜，灯是LED照明灯，地毯是瑜伽垫，装饰画和串灯是拼贴相框），里面的东西不会丢。其他装饰品，地上的会变成瑜伽垫，墙上和天花板上的会变成拼贴相框。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。");

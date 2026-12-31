@@ -501,8 +501,8 @@
       "text": "Calle"
     },
     "HomeDecor.Texts.Page.onTop": {
-      "en": "Goes on the floor. With Floor Plan 0.9.0 or newer, also on tables and shelves",
-      "zh": "放在地上。Floor Plan 0.9.0 或更新版本还能放在桌子和架子上",
+      "en": "Goes on the floor. Floor Plan 0.9.0 or newer also lets it stand on tables and shelves",
+      "zh": "放在地上。装了 Floor Plan 0.9.0 或更新版本，还能放在桌子和架子上",
       "text": "Va en el suelo, y con Floor Plan 0.9.0 o posterior también sobre mesas y estantes"
     },
     "HomeDecor.Texts.PageCounts.looks.One": {
