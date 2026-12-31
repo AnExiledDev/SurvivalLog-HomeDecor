@@ -53,7 +53,7 @@ Home Decor turns the cabinets that hang on the walls of your home in Survival Lo
 [size=5]Installation[/size]
 [list=1]
 [*]Install [url=https://www.nexusmods.com/survivallog/mods/12]BepInEx[/url] [i](if no other mods were installed before, start the game once so BepInEx finishes setup, then quit)[/i].[/*]
-[*]Install [url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url].[/*]
+[*]Install [url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] and [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url].[/*]
 [*]Download the zip from the Files tab.[/*]
 [*]Extract it into the game folder (the folder with [font=Courier New]SurvivalLog.exe[/font]). The zip holds a BepInEx folder, so the DLL lands in the right place. When asked, merge the folders. The result should be:
 [code]C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\HomeDecor.dll[/code][/*]
@@ -122,7 +122,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-HomeDecor
 [size=5]安装[/size]
 [list=1]
 [*]安装 [url=https://www.nexusmods.com/survivallog/mods/12]BepInEx[/url] [i]（如果之前没有装过其他模组，先启动一次游戏，让 BepInEx 完成初始化，然后退出）[/i]。[/*]
-[*]安装 [url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url]。[/*]
+[*]安装 [url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 和 [url=https://www.nexusmods.com/survivallog/mods/158]Floor Plan[/url]。[/*]
 [*]在「文件」页下载压缩包。[/*]
 [*]把压缩包解压到游戏目录（[font=Courier New]SurvivalLog.exe[/font] 所在的文件夹）。压缩包里带有 BepInEx 文件夹，DLL 会自动放到正确位置。如果提示合并文件夹，选择合并。结果应为：
 [code]C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\HomeDecor.dll[/code][/*]
