@@ -139,7 +139,7 @@ internal sealed class PieceTables
 
         foreach (var kind in PieceRows.All)
         {
-            var materials = PieceChoices.MaterialsOf(choices, kind, CurrentSettings.DecorationCostPercent);
+            var materials = PieceChoices.MaterialsOf(choices, kind, CurrentSettings.CostPercentOf(kind));
             var wanted = CurrentSettings.Of(kind);
             var bag = kind.HasBag ? BagSize(agents, kind, wanted) : (Width: 0, Height: 0);
             var plan = PieceRows.Plan(kind, materials, wanted, bag, CurrentSettings.ReturnPercent, CurrentSettings.IsForCats);
@@ -182,7 +182,10 @@ internal sealed class PieceTables
         Step("shop lists", () => AddToShops(tables.Shops, crafted));
         ShopStock.Restock(crafted.Select(pair => (pair.Kind.Ids.Furniture, pair.Stock)).ToList());
 
-        _log($"{written.Count(kind => kind.IsDecoration)} of {PieceRows.Decorations.Count} decorations added at {CurrentSettings.DecorationCostPercent}% of their cost, {written.Count(kind => kind.CatHeight > 0)} pieces for the cat {(CurrentSettings.IsForCats ? "on" : "off")}");
+        _log($"{written.Count(kind => kind.IsDecoration && !kind.IsGuest)} of {PieceRows.Decorations.Count} decorations added at {CurrentSettings.DecorationCostPercent}% of their cost, {written.Count(kind => kind.CatHeight > 0)} pieces for the cat {(CurrentSettings.IsForCats ? "on" : "off")}");
+
+        foreach (var guests in PieceRows.Guests.GroupBy(kind => kind.Mod))
+            _log($"{guests.Count(Written.Contains)} of {guests.Count()} decorations from {guests.Key} added");
 
         foreach (var (kind, stock) in crafted)
         {

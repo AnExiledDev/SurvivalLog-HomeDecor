@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Other mods can add their own decorations to the decoration screen. New Year's Party is the first one, and its pieces get a New Year tab.
+
 ## 0.4.0
 
 - Adds 420 decorations to the decoration screen: furniture, rugs, plants, food, books, tools, wall pieces, fences, street pieces and small things for shelves and tables. They only cost scraps, and bigger ones cost more.

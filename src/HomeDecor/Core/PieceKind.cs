@@ -159,6 +159,11 @@ public sealed record PieceKind
 
     public bool IsDecoration => Decoration != null;
 
+    /// <summary>The other mod this piece comes from, or "" for Home Decor's own.</summary>
+    public string Mod { get; init; } = "";
+
+    public bool IsGuest => Mod.Length > 0;
+
     /// <summary>The player can place it from the decoration screen.</summary>
     public bool IsPlaceable => IsCrafted || IsDecoration;
 

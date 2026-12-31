@@ -274,19 +274,46 @@ public static class PieceRows
     /// <summary>The pieces that are only decoration. They share their settings.</summary>
     public static readonly IReadOnlyList<PieceKind> Decorations = DecorationRows.All.Select(row => row.ToKind()).ToArray();
 
-    public static readonly IReadOnlyList<PieceKind> All = Crafted.Concat(BuiltIns).Concat(Decorations).ToArray();
+    /// <summary>The pieces Home Decor itself adds.</summary>
+    public static readonly IReadOnlyList<PieceKind> Own = Crafted.Concat(BuiltIns).Concat(Decorations).ToArray();
+
+    /// <summary>The decorations other mods added (see <see cref="GuestPieces"/>).</summary>
+    public static IReadOnlyList<PieceKind> Guests { get; private set; } = Array.Empty<PieceKind>();
+
+    /// <summary>Home Decor's own pieces, then those of other mods.</summary>
+    public static IReadOnlyList<PieceKind> All { get; private set; } = Own;
 
     /// <summary>The pieces that take dyes.</summary>
-    public static readonly IReadOnlyList<PieceKind> Dyeable = All.Where(kind => kind.CanDye).ToArray();
+    public static readonly IReadOnlyList<PieceKind> Dyeable = Own.Where(kind => kind.CanDye).ToArray();
 
-    private static readonly Dictionary<int, PieceKind> ByFurniture = All.ToDictionary(kind => kind.Ids.Furniture);
+    private static Dictionary<int, PieceKind> _byFurniture = Own.ToDictionary(kind => kind.Ids.Furniture);
 
-    /// <summary>The models the mod builds, each once. Two pieces with the same made-up name share one model.</summary>
+    /// <summary>The models Home Decor builds, each once. Pieces from other mods bring their own. Two pieces with the same made-up name share one model.</summary>
     public static IReadOnlyList<PieceLook> Models =>
-        All.Select(PieceLook.Of).Distinct().ToList();
+        Own.Select(PieceLook.Of).Distinct().ToList();
+
+    /// <summary>Swaps the pieces one other mod added for these.</summary>
+    /// <exception cref="ArgumentException">Two pieces would share an id or a name. Nothing changes then.</exception>
+    public static void SetGuests(string mod, IReadOnlyList<PieceKind> kinds)
+    {
+        var guests = Guests.Where(kind => kind.Mod != mod).Concat(kinds).ToArray();
+        var all = Own.Concat(guests).ToArray();
+
+        foreach (var kind in kinds)
+        {
+            if (all.Count(other => other.Ids.Furniture == kind.Ids.Furniture) > 1) throw new ArgumentException($"furniture {kind.Ids.Furniture} from {mod} is already used", nameof(kinds));
+
+            // A save finds the piece again by this name.
+            if (all.Count(other => other.Part == kind.Part) > 1) throw new ArgumentException($"the name {kind.Part} from {mod} is already used", nameof(kinds));
+        }
+
+        _byFurniture = all.ToDictionary(kind => kind.Ids.Furniture);
+        Guests = guests;
+        All = all;
+    }
 
     /// <summary>The piece with this furniture id, or null for any other furniture.</summary>
-    public static PieceKind? OfFurniture(int furniture) => ByFurniture.TryGetValue(furniture, out var kind) ? kind : null;
+    public static PieceKind? OfFurniture(int furniture) => _byFurniture.TryGetValue(furniture, out var kind) ? kind : null;
 
     private static RowIds CraftedIds(int number) => new(Item: 995000 + number, Furniture: 995000 + number, Recipe: 99500 + number, Action: 100995000 + number, Effect: 100995000 + number);
 

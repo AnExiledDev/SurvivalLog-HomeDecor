@@ -15,7 +15,7 @@
   var TILE = 130;
   var FIRST_TILES = 40;
   var MORE_TILES = 40;
-  var TABS = ['Storage', 'Lights', 'Furniture', 'Wall', 'Floor', 'Plants', 'Food', 'Shelf', 'Books', 'Tools', 'Fences', 'Street', 'Christmas'];
+  var TABS = ['Storage', 'Lights', 'Furniture', 'Wall', 'Floor', 'Plants', 'Food', 'Shelf', 'Books', 'Tools', 'Fences', 'Street', 'Christmas', 'NewYear'];
 
   var CSS = [
     '#hd-root{position:fixed;inset:0;z-index:60;pointer-events:none;color:#efe7d8;font:15px/1.4 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;user-select:none}',

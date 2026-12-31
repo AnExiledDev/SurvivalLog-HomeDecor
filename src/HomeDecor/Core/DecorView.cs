@@ -21,7 +21,7 @@ public sealed record DecorItem(string Name, string Description, DecorTab Tab, st
     /// <summary>The tiles for these pieces, in their order. Versions of one decoration share a tile, where its first one is.</summary>
     /// <param name="materialsOf">What a piece costs, each id once per piece of material.</param>
     public static IReadOnlyList<DecorItem> Of(IEnumerable<PieceKind> kinds, Func<PieceKind, IReadOnlyList<int>> materialsOf, bool isChinese) =>
-        kinds.GroupBy(kind => (kind.IsDecoration, kind.Title.En)).Select(group => Tile(group.ToList(), materialsOf, isChinese)).ToList();
+        kinds.GroupBy(kind => (kind.Mod, kind.IsDecoration, kind.Title.En)).Select(group => Tile(group.ToList(), materialsOf, isChinese)).ToList();
 
     private static DecorItem Tile(IReadOnlyList<PieceKind> kinds, Func<PieceKind, IReadOnlyList<int>> materialsOf, bool isChinese)
     {

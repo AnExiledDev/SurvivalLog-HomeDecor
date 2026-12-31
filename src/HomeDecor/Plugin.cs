@@ -16,7 +16,7 @@ namespace HomeDecor;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.homedecor";
-    private const string Version = "0.4.0";
+    private const string Version = "0.5.0";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -80,6 +80,11 @@ public sealed class Plugin : BasePlugin
         var tables = new PieceTables(message => Log.LogInfo(message));
         var hooks = new PatchKit(new Harmony(Guid), Warn);
 
+        GuestPieces.Changed = () =>
+        {
+            CurrentSettings.GuestsChanged();
+            TableWakes.Wake();
+        };
         SavePatches.Apply(hooks);
         TableWakes.Apply(hooks);
         ShopStock.Apply(hooks);

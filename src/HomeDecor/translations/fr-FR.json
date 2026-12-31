@@ -89,6 +89,7 @@
     "HomeDecor.Texts.Page.tabWall": {"en": "Wall", "zh": "墙面", "text": "Mur"},
     "HomeDecor.Texts.Page.tabFloor": {"en": "Floor", "zh": "地面", "text": "Sol"},
     "HomeDecor.Texts.Page.tabChristmas": {"en": "Christmas", "zh": "圣诞", "text": "Noël"},
+    "HomeDecor.Texts.Page.tabNewYear": {"en": "New Year", "zh": "新年", "text": "Nouvel An"},
     "HomeDecor.Texts.Page.onWall": {"en": "Goes on a wall", "zh": "挂在墙上", "text": "Se pose sur un mur"},
     "HomeDecor.Texts.Page.onFloor": {"en": "Goes on the floor", "zh": "放在地上", "text": "Se pose au sol"},
     "HomeDecor.Texts.Page.onCeiling": {"en": "Goes on the ceiling", "zh": "挂在天花板上", "text": "Se pose au plafond"},

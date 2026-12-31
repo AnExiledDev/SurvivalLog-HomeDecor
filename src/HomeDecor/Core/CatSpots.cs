@@ -13,7 +13,7 @@ public static class CatSpots
     public const int CatTree = 6;
 
     /// <summary>Every piece the cat can sit on. The cat tree is not here: its own row already says what it is.</summary>
-    public static readonly IReadOnlyList<int> Ids = PieceRows.All.Where(kind => kind.CatHeight > 0 && !IsCatTree(kind)).Select(kind => kind.Ids.Furniture).ToArray();
+    public static readonly IReadOnlyList<int> Ids = PieceRows.Own.Where(kind => kind.CatHeight > 0 && !IsCatTree(kind)).Select(kind => kind.Ids.Furniture).ToArray();
 
     public static bool IsCatTree(PieceKind kind) => kind.Decoration?.Model == Decoration.CatTree;
 

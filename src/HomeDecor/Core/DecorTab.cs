@@ -16,4 +16,5 @@ public enum DecorTab
     Fences,
     Street,
     Christmas,
+    NewYear,
 }

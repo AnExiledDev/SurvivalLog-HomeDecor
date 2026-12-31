@@ -89,6 +89,7 @@
     "HomeDecor.Texts.Page.tabWall": {"en": "Wall", "zh": "墙面", "text": "벽"},
     "HomeDecor.Texts.Page.tabFloor": {"en": "Floor", "zh": "地面", "text": "바닥"},
     "HomeDecor.Texts.Page.tabChristmas": {"en": "Christmas", "zh": "圣诞", "text": "크리스마스"},
+    "HomeDecor.Texts.Page.tabNewYear": {"en": "New Year", "zh": "新年", "text": "새해"},
     "HomeDecor.Texts.Page.onWall": {"en": "Goes on a wall", "zh": "挂在墙上", "text": "벽에 겁니다"},
     "HomeDecor.Texts.Page.onFloor": {"en": "Goes on the floor", "zh": "放在地上", "text": "바닥에 놓습니다"},
     "HomeDecor.Texts.Page.onCeiling": {"en": "Goes on the ceiling", "zh": "挂在天花板上", "text": "천장에 답니다"},

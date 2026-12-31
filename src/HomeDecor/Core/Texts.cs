@@ -176,6 +176,7 @@ public static partial class Texts
         ("tabWall", new("Wall", "墙面")),
         ("tabFloor", new("Floor", "地面")),
         ("tabChristmas", new("Christmas", "圣诞")),
+        ("tabNewYear", new("New Year", "新年")),
         ("onWall", new("Goes on a wall", "挂在墙上")),
         ("onFloor", new("Goes on the floor", "放在地上")),
         ("onCeiling", new("Goes on the ceiling", "挂在天花板上")),

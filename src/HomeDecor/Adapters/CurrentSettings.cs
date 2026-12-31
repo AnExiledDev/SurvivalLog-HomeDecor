@@ -57,6 +57,12 @@ internal static class CurrentSettings
     /// <summary>What the decorations cost, in percent of their own prices.</summary>
     public static int DecorationCostPercent => _decorationCost;
 
+    /// <summary>What this piece costs, in percent of its own price. A piece from another mod comes with its final price.</summary>
+    public static int CostPercentOf(PieceKind kind) => kind.IsGuest ? DecorationCost.NormalPercent : _decorationCost;
+
+    /// <summary>The pieces of another mod changed.</summary>
+    public static void GuestsChanged() => Interlocked.Increment(ref _version);
+
     /// <summary>The cat may sit on the pieces made for it.</summary>
     public static bool IsForCats => _isForCats;
 

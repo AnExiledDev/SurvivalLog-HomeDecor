@@ -250,7 +250,7 @@ internal sealed class DecorSession
         {
             var choices = Choices(config);
 
-            _items = DecorItem.Of(PieceRows.Crafted.Concat(PieceRows.Decorations).Where(CanOffer), kind => MaterialsOf(choices, kind), isChinese);
+            _items = DecorItem.Of(PieceRows.Crafted.Concat(PieceRows.Decorations).Concat(PieceRows.Guests).Where(CanOffer), kind => MaterialsOf(choices, kind), isChinese);
         }
 
         _page.List(_items);
@@ -274,7 +274,7 @@ internal sealed class DecorSession
     private static IReadOnlyList<Cost> CostsOf(PieceKind kind) =>
         GameSingleton.Existing<ConfigManager>() is { } config ? Scraps.Costs(MaterialsOf(Choices(config), kind)) : Array.Empty<Cost>();
 
-    private static int[] MaterialsOf(IReadOnlyList<PieceChoice> choices, PieceKind kind) => PieceChoices.MaterialsOf(choices, kind, CurrentSettings.DecorationCostPercent);
+    private static int[] MaterialsOf(IReadOnlyList<PieceChoice> choices, PieceKind kind) => PieceChoices.MaterialsOf(choices, kind, CurrentSettings.CostPercentOf(kind));
 
     private void StartPlacing(int furniture, int dye)
     {
