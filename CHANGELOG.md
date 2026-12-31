@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- Fixes the Decorate button, which never showed up in Planning Mode.
+
 ## 0.5.0
 
 - Other mods can add their own decorations to the decoration screen. New Year's Party is the first one, and its pieces get a New Year tab.

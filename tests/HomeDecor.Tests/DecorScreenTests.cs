@@ -122,26 +122,37 @@ public class DecorScreenTests
     [Fact]
     public void ThePagesRequestsAreRead()
     {
-        Assert.Equal(new PageCommand.Ready(), PageCommand.Parse("ready"));
-        Assert.Equal(new PageCommand.NoScript(), PageCommand.Parse("noscript"));
-        Assert.Equal(new PageCommand.Open(), PageCommand.Parse("open"));
-        Assert.Equal(new PageCommand.Close(), PageCommand.Parse("close"));
-        Assert.Equal(new PageCommand.Stop(), PageCommand.Parse("stop"));
-        Assert.Equal(new PageCommand.Focus(true), PageCommand.Parse("focus|1"));
-        Assert.Equal(new PageCommand.Focus(false), PageCommand.Parse("focus|0"));
-        Assert.Equal(new PageCommand.Place(995001, 8), PageCommand.Parse("place|995001|8"));
-        Assert.Equal(new PageCommand.IconSize(200), PageCommand.Parse("icons|200"));
+        Assert.Equal(new PageCommand.Ready(), PageCommand.Parse("slmod|homedecor|ready"));
+        Assert.Equal(new PageCommand.NoScript(), PageCommand.Parse("slmod|homedecor|noscript"));
+        Assert.Equal(new PageCommand.Open(), PageCommand.Parse("slmod|homedecor|open"));
+        Assert.Equal(new PageCommand.Close(), PageCommand.Parse("slmod|homedecor|close"));
+        Assert.Equal(new PageCommand.Stop(), PageCommand.Parse("slmod|homedecor|stop"));
+        Assert.Equal(new PageCommand.Focus(true), PageCommand.Parse("slmod|homedecor|focus|1"));
+        Assert.Equal(new PageCommand.Focus(false), PageCommand.Parse("slmod|homedecor|focus|0"));
+        Assert.Equal(new PageCommand.Place(995001, 8), PageCommand.Parse("slmod|homedecor|place|995001|8"));
+        Assert.Equal(new PageCommand.IconSize(200), PageCommand.Parse("slmod|homedecor|icons|200"));
+    }
+
+    [Fact]
+    public void ThePageAndTheModUseTheSamePrefix()
+    {
+        var page = File.ReadAllText(Path.Combine(Repo.Above("src", "HomeDecor"), "page.js"));
+
+        Assert.Contains($"var PREFIX = '{PageCommand.Prefix}';", page);
     }
 
     [Theory]
     [InlineData("")]
-    [InlineData("place|995001")]
-    [InlineData("place|995001|9")]
-    [InlineData("place|-1|0")]
-    [InlineData("icons|74")]
-    [InlineData("icons|201")]
-    [InlineData("focus|2")]
-    [InlineData("open|now")]
+    [InlineData("open")]
+    [InlineData("slmod|homedecor|")]
+    [InlineData("slmod|floorplan|open")]
+    [InlineData("slmod|homedecor|place|995001")]
+    [InlineData("slmod|homedecor|place|995001|9")]
+    [InlineData("slmod|homedecor|place|-1|0")]
+    [InlineData("slmod|homedecor|icons|74")]
+    [InlineData("slmod|homedecor|icons|201")]
+    [InlineData("slmod|homedecor|focus|2")]
+    [InlineData("slmod|homedecor|open|now")]
     public void AnythingElseIsUnknown(string message)
     {
         Assert.Equal(new PageCommand.Unknown(message), PageCommand.Parse(message));

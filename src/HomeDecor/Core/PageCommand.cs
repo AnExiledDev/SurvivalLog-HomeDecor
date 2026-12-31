@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 
 namespace HomeDecor.Core;
@@ -40,7 +41,9 @@ public abstract record PageCommand
 
     public static PageCommand Parse(string message)
     {
-        var parts = message.Split('|');
+        if (!message.StartsWith(Prefix, StringComparison.Ordinal)) return new Unknown(message);
+
+        var parts = message.Substring(Prefix.Length).Split('|');
 
         return (parts[0], parts.Length) switch
         {
