@@ -1,0 +1,494 @@
+{
+  "format": 1,
+  "language": "es-ES",
+  "name": "Español",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "HomeDecor.about.Name": {
+      "en": "Home Decor",
+      "zh": "家居装饰",
+      "text": "Home Decor"
+    },
+    "HomeDecor.about.Description": {
+      "en": "The cabinets on the walls of your home become real furniture you can move, take down, dye and fill. Open Planning Mode and press Decorate to add more cabinets, lamps that light up, a rug, a framed picture and string lights, all paid for with scraps.",
+      "zh": "家里墙上的吊柜变成真正的家具，可以移动、拆下、染色，也能在里面放东西。打开规划模式后点「装饰」，就能用废料摆放更多吊柜，以及会亮的灯、地毯、装饰画和串灯。",
+      "text": "Los armarios de las paredes de tu casa pasan a ser muebles de verdad que puedes mover, quitar, teñir y llenar. Abre el modo de planificación y pulsa «Decorar» para añadir más armarios, lámparas que se encienden, una alfombra, un cuadro enmarcado y guirnaldas de luces, todo a cambio de materiales de desecho."
+    },
+    "HomeDecor.Texts.Package": {
+      "en": "{0} Package",
+      "zh": "{0}包裹",
+      "text": "Paquete: {0}"
+    },
+    "HomeDecor.Texts.DyedPackage": {
+      "en": "{0} {1} Package",
+      "zh": "{0}{1}包裹",
+      "text": "Paquete: {1} ({0})"
+    },
+    "HomeDecor.Texts.Unpack": {
+      "en": "Unpack {0}",
+      "zh": "拆封 {0}",
+      "text": "Abrir paquete: {0}"
+    },
+    "HomeDecor.Texts.Unpacking": {
+      "en": "Unpacking {0}...",
+      "zh": "拆封 {0}中…",
+      "text": "Abriendo paquete: {0}..."
+    },
+    "HomeDecor.Texts.WideWallCabinet.Name": {
+      "en": "Wide Wall Cabinet",
+      "zh": "宽吊柜",
+      "text": "Armario de pared ancho"
+    },
+    "HomeDecor.Texts.WideWallCabinet.Description": {
+      "en": "A wide kitchen cabinet that hangs on the wall, with a range hood in the middle. There is lots of room inside.",
+      "zh": "挂在墙上的宽橱柜，中间带抽油烟机，里面空间很大。",
+      "text": "Un armario de cocina ancho que se cuelga en la pared, con una campana extractora en el centro. Tiene mucho sitio dentro."
+    },
+    "HomeDecor.Texts.SmallWallCabinet.Name": {
+      "en": "Small Wall Cabinet",
+      "zh": "小吊柜",
+      "text": "Armario de pared pequeño"
+    },
+    "HomeDecor.Texts.SmallWallCabinet.Description": {
+      "en": "A small bathroom cabinet that hangs on the wall, with open shelves. There is room inside for a few things.",
+      "zh": "挂在墙上的小浴室柜，带开放式搁板，里面能放一些东西。",
+      "text": "Un armario de baño pequeño que se cuelga en la pared, con estantes abiertos. Dentro caben unas pocas cosas."
+    },
+    "HomeDecor.Texts.WallLight.Name": {
+      "en": "Wall Light",
+      "zh": "壁灯",
+      "text": "Aplique de pared"
+    },
+    "HomeDecor.Texts.WallLight.Description": {
+      "en": "A small lamp that hangs on the wall. It lights up the room while the home has power.",
+      "zh": "挂在墙上的小灯。家里有电时，它会照亮房间。",
+      "text": "Una lámpara pequeña que se cuelga en la pared. Ilumina la habitación mientras la casa tiene electricidad."
+    },
+    "HomeDecor.Texts.CeilingLamp.Name": {
+      "en": "Ceiling Lamp",
+      "zh": "吊灯",
+      "text": "Lámpara de techo"
+    },
+    "HomeDecor.Texts.CeilingLamp.Description": {
+      "en": "A lamp that hangs from the ceiling. It lights up the room while the home has power.",
+      "zh": "挂在天花板上的灯。家里有电时，它会照亮房间。",
+      "text": "Una lámpara que cuelga del techo. Ilumina la habitación mientras la casa tiene electricidad."
+    },
+    "HomeDecor.Texts.Rug.Name": {
+      "en": "Rug",
+      "zh": "地毯",
+      "text": "Alfombra"
+    },
+    "HomeDecor.Texts.Rug.Description": {
+      "en": "A soft rug for the floor. People walk right over it.",
+      "zh": "铺在地上的软地毯，人可以直接从上面走过。",
+      "text": "Una alfombra suave para el suelo. Se puede pisar sin problema."
+    },
+    "HomeDecor.Texts.FramedPicture.Name": {
+      "en": "Framed Picture",
+      "zh": "装饰画",
+      "text": "Cuadro"
+    },
+    "HomeDecor.Texts.FramedPicture.Description": {
+      "en": "A picture in a frame, to hang on the wall.",
+      "zh": "装在相框里的画，可以挂在墙上。",
+      "text": "Una imagen enmarcada para colgar en la pared."
+    },
+    "HomeDecor.Texts.StringLights.Name": {
+      "en": "String Lights",
+      "zh": "串灯",
+      "text": "Guirnalda de luces"
+    },
+    "HomeDecor.Texts.StringLights.Description": {
+      "en": "A string of small glowing bulbs, from the Christmas DLC. Nice on a wall.",
+      "zh": "一串会发光的小灯泡，来自圣诞 DLC。挂在墙上很好看。",
+      "text": "Una tira de bombillas pequeñas que brillan, del DLC de Navidad. Queda bien en una pared."
+    },
+    "HomeDecor.Texts.BuiltIn.Description": {
+      "en": "This cabinet came with the house. You can move it, take it down, dye it and keep things in it.",
+      "zh": "房子里原有的吊柜。可以移动、拆下、染色，也能在里面放东西。",
+      "text": "Este armario venía con la casa. Puedes moverlo, desmontarlo, teñirlo y guardar cosas en él."
+    },
+    "HomeDecor.Texts.DyeColours.SageGreen": {
+      "en": "Sage Green",
+      "zh": "鼠尾草绿",
+      "text": "Verde salvia"
+    },
+    "HomeDecor.Texts.DyeColours.Terracotta": {
+      "en": "Terracotta",
+      "zh": "陶土橙",
+      "text": "Terracota"
+    },
+    "HomeDecor.Texts.DyeColours.CreamYellow": {
+      "en": "Cream Yellow",
+      "zh": "奶油黄",
+      "text": "Amarillo crema"
+    },
+    "HomeDecor.Texts.DyeColours.DuskBlue": {
+      "en": "Dusk Blue",
+      "zh": "暮蓝",
+      "text": "Azul crepúsculo"
+    },
+    "HomeDecor.Texts.DyeColours.CherryBlossom": {
+      "en": "Cherry Blossom",
+      "zh": "樱花粉",
+      "text": "Rosa cerezo"
+    },
+    "HomeDecor.Texts.DyeColours.OatWhite": {
+      "en": "Oat White",
+      "zh": "燕麦白",
+      "text": "Blanco avena"
+    },
+    "HomeDecor.Texts.DyeColours.MistPurple": {
+      "en": "Mist Purple",
+      "zh": "雾紫",
+      "text": "Violeta bruma"
+    },
+    "HomeDecor.Texts.DyeColours.OchreRed": {
+      "en": "Ochre Red",
+      "zh": "赭红",
+      "text": "Rojo ocre"
+    },
+    "HomeDecor.Texts.ListProblems.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "no incluye ningún material"
+    },
+    "HomeDecor.Texts.ListProblems.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "«{0}» no está escrito como id de objeto:cantidad"
+    },
+    "HomeDecor.Texts.ListProblems.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "«{0}» necesita un id de objeto mayor que 0 y una cantidad de 1 a {1}"
+    },
+    "HomeDecor.Texts.ListProblems.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "el objeto {0} aparece {1} veces, más de {2}"
+    },
+    "HomeDecor.Texts.ListProblems.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a piece can take",
+      "zh": "清单里有 {0} 种材料，一件家具最多用 {1} 种",
+      "text": "incluye {0} materiales distintos, más de los {1} que admite un mueble"
+    },
+    "HomeDecor.Texts.MaterialsNotes.Empty": {
+      "en": "The list is empty, so this piece keeps its default materials.",
+      "zh": "材料清单是空的，这件家具会改用默认材料。",
+      "text": "La lista está vacía, así que este mueble conserva sus materiales predeterminados."
+    },
+    "HomeDecor.Texts.MaterialsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so this piece keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这件家具会改用默认材料。",
+      "text": "No se puede leer la lista ({0}), así que este mueble conserva sus materiales predeterminados."
+    },
+    "HomeDecor.Texts.MaterialsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so this piece keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这件家具会改用默认材料。",
+      "text": "El juego no tiene ningún objeto {0}, así que este mueble conserva sus materiales predeterminados."
+    },
+    "HomeDecor.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Home Decor, then load your save. Every package from this mod turns into a package from the game: cabinets into Wardrobe packages, lamps into Electronic Components, the rug into a Yoga Mat Package, and the picture and string lights into Collage Photo Frame Packages. That covers your bags, storage, the floor and anywhere else in the save. Empty cabinets that still hang where they started are taken down, and the old cabinets show on the wall again. Pieces you placed are already saved as the game's furniture (cabinets as Wardrobes, lamps as LED Lights, the rug as a Yoga Mat, the picture and string lights as Collage Photo Frames), so nothing in them is lost. The shops stop selling the pieces. Then save the game, quit, and remove HomeDecor.dll. LogOutput.log lists what was changed. Turning this off again does not change anything back.",
+      "zh": "移除家居装饰模组之前请先打开此项，然后读取存档。本模组的包裹都会变成游戏里原有的包裹：吊柜变成衣柜包裹，灯变成电器元件，地毯变成瑜伽垫包裹，装饰画和串灯变成拼贴相框包裹。背包、储物、地上以及存档里其他地方的都会处理。还挂在原处的空吊柜会被拆掉，墙上原来的吊柜会重新出现。摆好的家具本来就按游戏里原有的家具保存（吊柜是衣柜，灯是LED照明灯，地毯是瑜伽垫，装饰画和串灯是拼贴相框），里面的东西不会丢。商店也不再出售这些家具。然后存档、退出游戏，再删除 HomeDecor.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，也不会改回来。",
+      "text": "Activa esto antes de quitar Home Decor y luego carga tu partida. Cada paquete de este mod se convierte en un paquete del juego: los armarios en paquetes de armario alto grande, las lámparas en componentes eléctricos, la alfombra en un paquete de esterilla de yoga, y el cuadro y la guirnalda de luces en paquetes de marco para collage de fotos. Esto incluye tus mochilas, el almacenamiento, el suelo y cualquier otro lugar de la partida. Los armarios vacíos que siguen colgados donde estaban al principio se desmontan, y los armarios antiguos vuelven a verse en la pared. Los muebles que colocaste ya están guardados como muebles del juego (los armarios como armarios altos grandes, las lámparas como lámparas LED, la alfombra como esterilla de yoga, el cuadro y la guirnalda de luces como marcos para collage de fotos), así que no se pierde nada de lo que hay dentro. Las tiendas dejan de vender estos muebles. Después guarda la partida, sal del juego y elimina HomeDecor.dll. LogOutput.log muestra lo que se cambió. Volver a desactivar esto no deshace ningún cambio."
+    },
+    "HomeDecor.config.Home.BuiltInCabinets": {
+      "en": "On, the cabinets that hang on your home's walls from the start are real furniture. You can move them, take them down, dye them and store things in them. Off, they are part of the wall again. A cabinet you moved or that holds things stays where it is, and an empty one at its own spot goes back to being part of the wall. Nothing you stored is ever deleted.",
+      "zh": "打开时，家里墙上原有的吊柜是真正的家具，可以挪动、拆下、染色和存放东西。关闭后，它们又变回墙的一部分。挪动过或放了东西的吊柜会留在原处，还在原处的空吊柜会变回墙的一部分。存放的东西永远不会被删除。",
+      "text": "Si está activado, los armarios que cuelgan de las paredes de tu casa desde el principio son muebles de verdad. Puedes moverlos, desmontarlos, teñirlos y guardar cosas en ellos. Si está desactivado, vuelven a ser parte de la pared. Un armario que moviste o que tiene cosas dentro se queda donde está, y uno vacío que sigue en su sitio vuelve a ser parte de la pared. Nunca se borra nada de lo que guardaste."
+    },
+    "HomeDecor.config.WideWallCabinet.StorageWidth": {
+      "en": "How many slots wide the Wide Wall Cabinet's storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.",
+      "zh": "宽吊柜的储物格有几格宽，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
+      "text": "Cuántos espacios de ancho tiene el almacenamiento del armario de pared ancho. También vale para los armarios de la casa que tienen el mismo aspecto. Un armario nunca se hace más pequeño que lo que contiene: si las cosas que tiene dentro necesitan más sitio, conserva ese sitio hasta que las saques."
+    },
+    "HomeDecor.config.WideWallCabinet.StorageHeight": {
+      "en": "How many slots high the Wide Wall Cabinet's storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.",
+      "zh": "宽吊柜的储物格有几格高，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
+      "text": "Cuántos espacios de alto tiene el almacenamiento del armario de pared ancho. También vale para los armarios de la casa que tienen el mismo aspecto. Un armario nunca se hace más pequeño que lo que contiene: si las cosas que tiene dentro necesitan más sitio, conserva ese sitio hasta que las saques."
+    },
+    "HomeDecor.config.WideWallCabinet.Materials": {
+      "en": "What it costs to place the Wide Wall Cabinet from the decoration screen, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.",
+      "zh": "在装饰界面摆放宽吊柜所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta colocar el armario de pared ancho desde la pantalla de decoración, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista tiene un error o un objeto que el juego no tiene, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "HomeDecor.config.WideWallCabinet.ShopPrice": {
+      "en": "What the furniture shops ask for the Wide Wall Cabinet before the disaster.",
+      "zh": "灾难前家具店卖宽吊柜的价格。",
+      "text": "Lo que piden las tiendas de muebles por el armario de pared ancho antes del desastre."
+    },
+    "HomeDecor.config.WideWallCabinet.ShopStock": {
+      "en": "How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.",
+      "zh": "灾难前每家家具店有几件宽吊柜出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas unidades de este mueble tiene a la venta cada tienda de muebles antes del desastre. Con 0 se retira de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Los muebles que ya compraste siguen siendo tuyos."
+    },
+    "HomeDecor.config.SmallWallCabinet.StorageWidth": {
+      "en": "How many slots wide the Small Wall Cabinet's storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.",
+      "zh": "小吊柜的储物格有几格宽，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
+      "text": "Cuántos espacios de ancho tiene el almacenamiento del armario de pared pequeño. También vale para los armarios de la casa que tienen el mismo aspecto. Un armario nunca se hace más pequeño que lo que contiene: si las cosas que tiene dentro necesitan más sitio, conserva ese sitio hasta que las saques."
+    },
+    "HomeDecor.config.SmallWallCabinet.StorageHeight": {
+      "en": "How many slots high the Small Wall Cabinet's storage is. This also counts for the built-in cabinets that look like it. A cabinet never gets smaller than what it holds: if things in it need more room, it keeps that room until you take them out.",
+      "zh": "小吊柜的储物格有几格高，家里原有的同款吊柜也一样。吊柜不会比里面的东西小：东西需要更多格子时，会一直保留，直到你把东西拿出来。",
+      "text": "Cuántos espacios de alto tiene el almacenamiento del armario de pared pequeño. También vale para los armarios de la casa que tienen el mismo aspecto. Un armario nunca se hace más pequeño que lo que contiene: si las cosas que tiene dentro necesitan más sitio, conserva ese sitio hasta que las saques."
+    },
+    "HomeDecor.config.SmallWallCabinet.Materials": {
+      "en": "What it costs to place the Small Wall Cabinet from the decoration screen, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.",
+      "zh": "在装饰界面摆放小吊柜所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta colocar el armario de pared pequeño desde la pantalla de decoración, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista tiene un error o un objeto que el juego no tiene, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "HomeDecor.config.SmallWallCabinet.ShopPrice": {
+      "en": "What the furniture shops ask for the Small Wall Cabinet before the disaster.",
+      "zh": "灾难前家具店卖小吊柜的价格。",
+      "text": "Lo que piden las tiendas de muebles por el armario de pared pequeño antes del desastre."
+    },
+    "HomeDecor.config.SmallWallCabinet.ShopStock": {
+      "en": "How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.",
+      "zh": "灾难前每家家具店有几件小吊柜出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas unidades de este mueble tiene a la venta cada tienda de muebles antes del desastre. Con 0 se retira de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Los muebles que ya compraste siguen siendo tuyos."
+    },
+    "HomeDecor.config.WallLight.PowerUse": {
+      "en": "How much power the Wall Light uses while it is on. The game's wall lights use 1.",
+      "zh": "壁灯开着时用多少电。游戏里的壁灯用 1。",
+      "text": "Cuánta electricidad usa el aplique de pared mientras está encendido. Los apliques de pared del juego usan 1."
+    },
+    "HomeDecor.config.WallLight.Materials": {
+      "en": "What it costs to place the Wall Light from the decoration screen, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.",
+      "zh": "在装饰界面摆放壁灯所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta colocar el aplique de pared desde la pantalla de decoración, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista tiene un error o un objeto que el juego no tiene, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "HomeDecor.config.WallLight.ShopPrice": {
+      "en": "What the furniture shops ask for the Wall Light before the disaster.",
+      "zh": "灾难前家具店卖壁灯的价格。",
+      "text": "Lo que piden las tiendas de muebles por el aplique de pared antes del desastre."
+    },
+    "HomeDecor.config.CeilingLamp.PowerUse": {
+      "en": "How much power the Ceiling Lamp uses while it is on. The game's wall lights use 1.",
+      "zh": "吊灯开着时用多少电。游戏里的壁灯用 1。",
+      "text": "Cuánta electricidad usa la lámpara de techo mientras está encendida. Los apliques de pared del juego usan 1."
+    },
+    "HomeDecor.config.CeilingLamp.Materials": {
+      "en": "What it costs to place the Ceiling Lamp from the decoration screen, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.",
+      "zh": "在装饰界面摆放吊灯所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta colocar la lámpara de techo desde la pantalla de decoración, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista tiene un error o un objeto que el juego no tiene, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "HomeDecor.config.CeilingLamp.ShopPrice": {
+      "en": "What the furniture shops ask for the Ceiling Lamp before the disaster.",
+      "zh": "灾难前家具店卖吊灯的价格。",
+      "text": "Lo que piden las tiendas de muebles por la lámpara de techo antes del desastre."
+    },
+    "HomeDecor.config.Rug.Materials": {
+      "en": "What it costs to place the Rug from the decoration screen, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.",
+      "zh": "在装饰界面摆放地毯所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta colocar la alfombra desde la pantalla de decoración, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista tiene un error o un objeto que el juego no tiene, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "HomeDecor.config.Rug.ShopPrice": {
+      "en": "What the furniture shops ask for the Rug before the disaster.",
+      "zh": "灾难前家具店卖地毯的价格。",
+      "text": "Lo que piden las tiendas de muebles por la alfombra antes del desastre."
+    },
+    "HomeDecor.config.FramedPicture.Materials": {
+      "en": "What it costs to place the Framed Picture from the decoration screen, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.",
+      "zh": "在装饰界面摆放装饰画所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta colocar el cuadro desde la pantalla de decoración, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista tiene un error o un objeto que el juego no tiene, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "HomeDecor.config.FramedPicture.ShopPrice": {
+      "en": "What the furniture shops ask for the Framed Picture before the disaster.",
+      "zh": "灾难前家具店卖装饰画的价格。",
+      "text": "Lo que piden las tiendas de muebles por el cuadro antes del desastre."
+    },
+    "HomeDecor.config.StringLights.Materials": {
+      "en": "What it costs to place the String Lights from the decoration screen, written as item id:count pairs split by commas. Up to 7 different items, up to 99 of each. If the list has a mistake or an item the game doesn't have, the default is used and LogOutput.log says why.",
+      "zh": "在装饰界面摆放串灯所需的材料，写成「物品id:数量」，用逗号隔开。最多 7 种物品，每种最多 99 个。清单写错或物品不存在时会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "Lo que cuesta colocar la guirnalda de luces desde la pantalla de decoración, escrito como pares id de objeto:cantidad separados por comas. Hasta 7 objetos distintos y hasta 99 de cada uno. Si la lista tiene un error o un objeto que el juego no tiene, se usa la predeterminada y LogOutput.log explica por qué."
+    },
+    "HomeDecor.config.StringLights.ShopPrice": {
+      "en": "What the furniture shops ask for the String Lights before the disaster.",
+      "zh": "灾难前家具店卖串灯的价格。",
+      "text": "Lo que piden las tiendas de muebles por la guirnalda de luces antes del desastre."
+    },
+    "HomeDecor.config.WallLight.ShopStock": {
+      "en": "How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.",
+      "zh": "灾难前每家家具店有几件壁灯出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas unidades de este mueble tiene a la venta cada tienda de muebles antes del desastre. Con 0 se retira de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Los muebles que ya compraste siguen siendo tuyos."
+    },
+    "HomeDecor.config.CeilingLamp.ShopStock": {
+      "en": "How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.",
+      "zh": "灾难前每家家具店有几件吊灯出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas unidades de este mueble tiene a la venta cada tienda de muebles antes del desastre. Con 0 se retira de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Los muebles que ya compraste siguen siendo tuyos."
+    },
+    "HomeDecor.config.Rug.ShopStock": {
+      "en": "How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.",
+      "zh": "灾难前每家家具店有几件地毯出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas unidades de este mueble tiene a la venta cada tienda de muebles antes del desastre. Con 0 se retira de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Los muebles que ya compraste siguen siendo tuyos."
+    },
+    "HomeDecor.config.FramedPicture.ShopStock": {
+      "en": "How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.",
+      "zh": "灾难前每家家具店有几件装饰画出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas unidades de este mueble tiene a la venta cada tienda de muebles antes del desastre. Con 0 se retira de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Los muebles que ya compraste siguen siendo tuyos."
+    },
+    "HomeDecor.config.StringLights.ShopStock": {
+      "en": "How many of this piece each furniture shop has for sale before the disaster. 0 takes it off the shelves. If a shop already has more than this, its stock drops to this number. Pieces you already bought stay yours.",
+      "zh": "灾难前每家家具店有几件串灯出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "Cuántas unidades de este mueble tiene a la venta cada tienda de muebles antes del desastre. Con 0 se retira de los estantes. Si una tienda ya tiene más que esto, sus existencias bajan a este número. Los muebles que ya compraste siguen siendo tuyos."
+    },
+    "HomeDecor.Texts.Page.open": {
+      "en": "Decorate",
+      "zh": "装饰",
+      "text": "Decorar"
+    },
+    "HomeDecor.Texts.Page.title": {
+      "en": "Decorations",
+      "zh": "装饰",
+      "text": "Decoración"
+    },
+    "HomeDecor.Texts.Page.close": {
+      "en": "Close",
+      "zh": "关闭",
+      "text": "Cerrar"
+    },
+    "HomeDecor.Texts.Page.search": {
+      "en": "Search",
+      "zh": "搜索",
+      "text": "Buscar"
+    },
+    "HomeDecor.Texts.Page.canMake": {
+      "en": "Can make now",
+      "zh": "现在能做",
+      "text": "Puedes hacer ahora"
+    },
+    "HomeDecor.Texts.Page.size": {
+      "en": "Size",
+      "zh": "大小",
+      "text": "Tamaño"
+    },
+    "HomeDecor.Texts.Page.nothing": {
+      "en": "Nothing here",
+      "zh": "这里没有东西",
+      "text": "No hay nada aquí"
+    },
+    "HomeDecor.Texts.Page.place": {
+      "en": "Place",
+      "zh": "摆放",
+      "text": "Colocar"
+    },
+    "HomeDecor.Texts.Page.short": {
+      "en": "Not enough materials",
+      "zh": "材料不足",
+      "text": "Faltan materiales"
+    },
+    "HomeDecor.Texts.Page.placeHint": {
+      "en": "Click to place the {0}. Right click or press Esc to stop.",
+      "zh": "点击放置{0}。点右键或按 Esc 停止。",
+      "text": "Haz clic para colocar: {0}. Clic derecho o Esc para parar."
+    },
+    "HomeDecor.Texts.Page.backHint": {
+      "en": "Click a decoration in your home to take it back.",
+      "zh": "点击家里的装饰可以收回。",
+      "text": "Haz clic en una decoración de tu casa para recogerla."
+    },
+    "HomeDecor.Texts.Page.power": {
+      "en": "Uses power",
+      "zh": "耗电",
+      "text": "Consume electricidad"
+    },
+    "HomeDecor.Texts.Page.tabAll": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Todos"
+    },
+    "HomeDecor.Texts.Page.tabStorage": {
+      "en": "Storage",
+      "zh": "储物",
+      "text": "Almacenamiento"
+    },
+    "HomeDecor.Texts.Page.tabLights": {
+      "en": "Lights",
+      "zh": "灯具",
+      "text": "Luces"
+    },
+    "HomeDecor.Texts.Page.tabWall": {
+      "en": "Wall",
+      "zh": "墙面",
+      "text": "Pared"
+    },
+    "HomeDecor.Texts.Page.tabFloor": {
+      "en": "Floor",
+      "zh": "地面",
+      "text": "Suelo"
+    },
+    "HomeDecor.Texts.Page.tabChristmas": {
+      "en": "Christmas",
+      "zh": "圣诞",
+      "text": "Navidad"
+    },
+    "HomeDecor.Texts.Page.onWall": {
+      "en": "Goes on a wall",
+      "zh": "挂在墙上",
+      "text": "Va en una pared"
+    },
+    "HomeDecor.Texts.Page.onFloor": {
+      "en": "Goes on the floor",
+      "zh": "放在地上",
+      "text": "Va en el suelo"
+    },
+    "HomeDecor.Texts.Page.onCeiling": {
+      "en": "Goes on the ceiling",
+      "zh": "挂在天花板上",
+      "text": "Va en el techo"
+    },
+    "HomeDecor.Texts.Page.onWallAndCeiling": {
+      "en": "Goes on a wall or ceiling",
+      "zh": "挂在墙上或天花板上",
+      "text": "Va en una pared o en el techo"
+    },
+    "HomeDecor.Texts.PageCounts.looks.One": {
+      "en": "{0} look",
+      "zh": "{0} 种外观",
+      "text": "{0} aspecto"
+    },
+    "HomeDecor.Texts.PageCounts.looks.Many": {
+      "en": "{0} looks",
+      "zh": "{0} 种外观",
+      "text": "{0} aspectos"
+    },
+    "HomeDecor.Texts.Screen.PlainLook": {
+      "en": "Default",
+      "zh": "默认",
+      "text": "Por defecto"
+    },
+    "HomeDecor.Texts.Screen.OutOfMaterials": {
+      "en": "Not enough materials for another {0}",
+      "zh": "材料不够再放一件{0}",
+      "text": "Faltan materiales para colocar más: {0}"
+    },
+    "HomeDecor.Texts.Screen.NotEnough": {
+      "en": "Not enough materials",
+      "zh": "材料不足",
+      "text": "Faltan materiales"
+    },
+    "HomeDecor.Texts.Screen.EmptyFirst": {
+      "en": "Take everything out of the {0} first",
+      "zh": "请先把{0}里的东西都拿出来",
+      "text": "Primero saca todo lo que hay dentro: {0}"
+    },
+    "HomeDecor.Texts.Screen.CannotPlace": {
+      "en": "The {0} can't be placed here",
+      "zh": "{0}不能放在这里",
+      "text": "No se puede colocar aquí: {0}"
+    },
+    "HomeDecor.config.Home.MaterialsReturned": {
+      "en": "How much of its materials a piece from this mod gives back when you take it back on the decoration screen or take it apart, in percent. 100 gives everything back. 0 gives nothing back.",
+      "zh": "在装饰界面收回或拆解本模组的家具时，返还多少材料（百分比）。100 表示全部返还，0 表示不返还。",
+      "text": "Qué parte de sus materiales devuelve un mueble de este mod cuando lo recoges en la pantalla de decoración o lo desmontas, en porcentaje. Con 100 se devuelve todo. Con 0 no se devuelve nada."
+    },
+    "HomeDecor.config.Interface.IconSize": {
+      "en": "How big the pictures on the decoration screen are, in percent. The slider on the screen changes this too.",
+      "zh": "装饰界面上图片的大小（百分比）。界面上的滑块也会改这个数值。",
+      "text": "El tamaño de las imágenes en la pantalla de decoración, en porcentaje. El control deslizante de la pantalla también cambia esto."
+    }
+  }
+}

@@ -86,7 +86,7 @@ Then delete `HomeDecor.dll` from the `BepInEx\plugins` folder. To remove its set
 
 Without the mod, the old cabinets show on the walls again, even where you took one down. A cabinet you moved or filled stays as a Wardrobe, so you may see the old cabinet and that Wardrobe both.
 
-The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The furniture's names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's `Language` setting.
+The mod comes in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The furniture's names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's `Language` setting.
 
 ## Requirements
 

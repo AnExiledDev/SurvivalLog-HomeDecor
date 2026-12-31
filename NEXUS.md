@@ -21,7 +21,7 @@ Home Decor turns the cabinets that hang on the walls of your home in Survival Lo
 [*][b]In the shops too[/b]: before the disaster, the furniture shops sell every piece.[/*]
 [*][b]Settings[/b]: you set storage size, materials, how much you get back, shop price, shop stock and how much power each lamp uses. A setting turns the cabinets in your home back into part of the wall. Change them on the Mod Manager's Mods screen or in the config file.[/*]
 [*][b]Safe to remove[/b]: the game saves each piece as furniture it already has, so a save still loads without the mod and nothing inside is lost. Cabinets save as Wardrobes, lamps as LED Lights, the Rug as a Yoga Mat, and the picture and String Lights as Collage Photo Frames. Before you remove the mod, turn on the UninstallPrep setting and load your save. The mod's packages in bags and storage become packages the game has. Then save, quit and delete HomeDecor.dll. The old cabinets show on the walls again, even where you took one down.[/*]
-[*][b]Six languages[/b]: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The furniture's names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
+[*][b]Seven languages[/b]: English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The furniture's names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [size=5]Default numbers[/size]
@@ -89,7 +89,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-HomeDecor
 [*][b]商店也有卖[/b]：灾难前，家具店每件都卖。[/*]
 [*][b]设置[/b]：储物格大小、材料、返还多少材料、商店价格、库存和每盏灯的用电量都由你决定。有一项设置能让家里的吊柜变回墙的一部分。可以在 Mod Manager 的「模组」界面改，也可以改配置文件。[/*]
 [*][b]可以放心移除[/b]：游戏会把每件家具存成游戏里原有的家具，所以移除本模组后存档仍能读取，里面的东西也不会丢。吊柜存成衣柜，灯存成LED照明灯，地毯存成瑜伽垫，装饰画和串灯存成拼贴相框。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的本模组包裹会变成游戏里原有的包裹。然后存档、退出，再删除 HomeDecor.dll。墙上原来的吊柜会重新出现，拆掉过的也一样。[/*]
-[*][b]六种语言[/b]：英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。家具的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
+[*][b]七种语言[/b]：英文、中文、韩文、日文、俄文、法文和西班牙文。韩文、日文、俄文、法文和西班牙文是机器翻译。家具的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [size=5]默认数值[/size]

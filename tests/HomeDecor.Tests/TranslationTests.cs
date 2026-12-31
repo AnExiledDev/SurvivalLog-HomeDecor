@@ -21,7 +21,7 @@ public class TranslationTests
     {
         var files = TranslationFile.In(typeof(TranslationTests).Assembly, "HomeDecor", TranslationSource.Mod);
 
-        Assert.Equal(new[] { "fr-FR", "ja-JP", "ko-KR", "ru-RU" }, files.Select(file => file.Language).OrderBy(language => language, StringComparer.Ordinal));
+        Assert.Equal(new[] { "es-ES", "fr-FR", "ja-JP", "ko-KR", "ru-RU" }, files.Select(file => file.Language).OrderBy(language => language, StringComparer.Ordinal));
 
         foreach (var file in files)
         foreach (var key in new[] { "Home.BuiltInCabinets", "Home.MaterialsReturned", "Interface.IconSize", "Uninstall.UninstallPrep" })
