@@ -189,7 +189,7 @@ public static partial class Texts
         ("tabTools", new("Tools", "工具")),
         ("tabFences", new("Fences", "围栏")),
         ("tabStreet", new("Street", "街道")),
-        ("onTop", new("Goes on the floor, or on tables and shelves with the Floor Plan mod", "放在地上，装了 Floor Plan 模组还能放在桌子和架子上")),
+        ("onTop", new("Goes on the floor. With Floor Plan 0.9.0 or newer, also on tables and shelves", "放在地上。Floor Plan 0.9.0 或更新版本还能放在桌子和架子上")),
     };
 
     /// <summary>The page's lines that change with a count.</summary>

@@ -291,7 +291,7 @@ internal sealed class DecorSession
             return;
         }
 
-        if (OptionalFloorPlan.Begin(furniture, PutHeld, OnFloorPlanEnded, _log))
+        if (FloorPlanLink.Begin(furniture, PutHeld, OnFloorPlanEnded, _log))
         {
             _hand = new Hand(kind, dye, true);
 
@@ -310,7 +310,7 @@ internal sealed class DecorSession
         _hand = null;
         _isDirty = true;
 
-        if (hand.IsFloorPlans) OptionalFloorPlan.Cancel(_log);
+        if (hand.IsFloorPlans) FloorPlanLink.Cancel(_log);
         else SpotPlacer.MarkSpots(null);
     }
 

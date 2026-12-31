@@ -13,14 +13,19 @@ namespace HomeDecor;
 
 [BepInPlugin(Guid, "Home Decor", Version)]
 [BepInDependency(ToolkitGuid, ToolkitVersion)]
+[BepInDependency(FloorPlanGuid, FloorPlanVersion)]
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.homedecor";
-    private const string Version = "0.5.1";
+    private const string Version = "0.5.2";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
     private const string ToolkitVersion = ">=0.50.0";
+
+    /// <summary>Floor Plan: puts each piece anywhere on the surface it is made for. Small pieces go on furniture from 0.9.0.</summary>
+    private const string FloorPlanGuid = "com.dev.survivallog.floorplan";
+    private const string FloorPlanVersion = ">=0.8.5";
 
     private const string HomeSection = "Home";
     private const string DecorationsSection = "Decorations";

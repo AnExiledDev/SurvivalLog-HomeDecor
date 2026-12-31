@@ -5,11 +5,11 @@ using System.Reflection;
 namespace HomeDecor.Adapters;
 
 /// <summary>
-/// Floor Plan, when it is installed (0.9.0 or newer). It is optional: with it a decoration goes anywhere, without it on
-/// the game's furniture spots. Its API is found by name the first time it is needed, so this mod builds and loads
-/// without it, and every call fails soft.
+/// Floor Plan, which this mod needs to load. It puts a decoration anywhere. When it can't take one, like when its
+/// PlaceAnywhere setting is off, the decoration goes on the game's furniture spots. Its API is found by name the first
+/// time it is needed, so this mod builds without its DLL, and every call fails soft.
 /// </summary>
-internal static class OptionalFloorPlan
+internal static class FloorPlanLink
 {
     private const string ApiType = "FloorPlan.Api.FloorPlanApi";
 
@@ -17,7 +17,7 @@ internal static class OptionalFloorPlan
     private static Action? _cancel;
     private static bool _isLooked;
 
-    /// <summary>Puts the piece in the player's hand. False when Floor Plan is missing or can't place it now, and then neither callback is called.</summary>
+    /// <summary>Puts the piece in the player's hand. False when Floor Plan can't place it now, and then neither callback is called.</summary>
     public static bool Begin(int furniture, Func<string, bool> place, Action ended, Action<string> log)
     {
         if (!Find(log) || _begin == null) return false;
@@ -60,7 +60,7 @@ internal static class OptionalFloorPlan
 
             if (begin == null || cancel == null)
             {
-                log("Floor Plan 0.9.0 or newer is not installed, so decorations go on the game's furniture spots");
+                log("Floor Plan has no way to take a decoration, so decorations go on the game's furniture spots");
 
                 return false;
             }

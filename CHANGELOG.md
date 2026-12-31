@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+
+- Home Decor now needs Floor Plan 0.8.5 or newer, and won't load without it. Floor Plan is what lets you put a piece anywhere on a wall, the floor or the ceiling.
+- Small things go on the floor for now. Standing them on tables and shelves needs Floor Plan 0.9.0, which isn't out yet.
+
 ## 0.5.1
 
 - First version, made for Survival Log 1.3.26018. Needs Exiled's Toolkit 0.50.0 or newer.
