@@ -315,6 +315,13 @@ public static class PieceRows
     /// <summary>The piece with this furniture id, or null for any other furniture.</summary>
     public static PieceKind? OfFurniture(int furniture) => _byFurniture.TryGetValue(furniture, out var kind) ? kind : null;
 
+    /// <summary>
+    /// Whether a furniture save with these ids is one of the pieces, standing or packed. A save checks this before it
+    /// reads anything else, since a home holds far more stock things than pieces.
+    /// </summary>
+    public static bool HasPiece(int agentConfigId, bool isBagFurniture, int bagFurnitureConfigId) =>
+        _byFurniture.ContainsKey(agentConfigId) || (isBagFurniture && _byFurniture.ContainsKey(bagFurnitureConfigId));
+
     private static RowIds CraftedIds(int number) => new(Item: 995000 + number, Furniture: 995000 + number, Recipe: 99500 + number, Action: 100995000 + number, Effect: 100995000 + number);
 
     private static PieceKind BuiltIn(int id, string part, PieceKind like, string resName, string model, float lift, ScenerySpot scenery) => new()

@@ -61,8 +61,11 @@ internal static class SavePatches
         }
     }
 
+    /// <summary>Every packed thing and, on some saves, every thing in the chapter comes through here, so the rest is skipped first.</summary>
     private static void SaveAsStock(AgentSave save, (int Width, int Height) held)
     {
+        if (!PieceRows.HasPiece(save.AgentConfigId, save.IsBagFurniture, save.BagFurnitureConfigId)) return;
+
         var fields = Read(save);
 
         fields.HeldWidth = held.Width;

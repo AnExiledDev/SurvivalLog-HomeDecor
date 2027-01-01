@@ -40,6 +40,22 @@ public sealed class GuestPiecesTests : IDisposable
         Assert.Contains(kind, PieceRows.All);
     }
 
+    // A guest is saved as its stock twin too, so the save check finds it from the moment its mod adds it.
+    [Fact]
+    public void TheSaveCheckFollowsTheGuests()
+    {
+        Assert.False(PieceRows.HasPiece(998001, false, 0));
+
+        GuestPieces.Put(Mod, new[] { Piece() });
+
+        Assert.True(PieceRows.HasPiece(998001, false, 0));
+        Assert.True(PieceRows.HasPiece(7, true, 998001));
+
+        GuestPieces.Put(Mod, Array.Empty<GuestPiece>());
+
+        Assert.False(PieceRows.HasPiece(998001, false, 0));
+    }
+
     [Fact]
     public void HomeDecorDoesNotBuildTheModelOfAGuest()
     {

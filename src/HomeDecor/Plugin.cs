@@ -17,7 +17,7 @@ namespace HomeDecor;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.homedecor";
-    private const string Version = "0.5.2";
+    private const string Version = "0.5.3";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";

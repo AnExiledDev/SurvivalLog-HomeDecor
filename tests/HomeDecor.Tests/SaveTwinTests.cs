@@ -49,6 +49,38 @@ public class SaveTwinTests
         Assert.Equal((7, kind.Ids.Furniture), (save.AgentConfigId, save.BagFurnitureConfigId));
     }
 
+    // A save skips every furniture this says no to, so a piece it missed would be saved with an id the game may not know.
+    [Theory]
+    [MemberData(nameof(Parts))]
+    public void TheSaveCheckFindsEveryPieceStandingOrPacked(string part)
+    {
+        var id = Kind(part).Ids.Furniture;
+
+        Assert.True(PieceRows.HasPiece(id, false, 0));
+        Assert.True(PieceRows.HasPiece(7, true, id));
+    }
+
+    // Each furniture it says no to is one ToStock would leave alone too.
+    [Fact]
+    public void TheSaveCheckSkipsOnlyWhatToStockLeavesAlone()
+    {
+        var packedId = PieceRows.WideWallCabinet.Ids.Furniture;
+        var skipped = new[]
+        {
+            new SaveTwin.Fields { AgentConfigId = Wardrobe },
+            new SaveTwin.Fields { AgentConfigId = 60009, IsBagFurniture = true, BagFurnitureConfigId = Wardrobe },
+            new SaveTwin.Fields { AgentConfigId = 7, IsBagFurniture = false, BagFurnitureConfigId = packedId },
+        };
+
+        foreach (var fields in skipped)
+        {
+            var save = fields;
+
+            Assert.False(PieceRows.HasPiece(save.AgentConfigId, save.IsBagFurniture, save.BagFurnitureConfigId));
+            Assert.False(SaveTwin.ToStock(ref save, Kinds));
+        }
+    }
+
     // The Wardrobe takes the same eight dyes, so the colour stays as it is with or without the mod.
     [Fact]
     public void ADyedPieceKeepsItsColourBothWays()

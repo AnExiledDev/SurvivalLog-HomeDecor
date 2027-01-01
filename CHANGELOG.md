@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3
+
+- Saving the game does less work. Home Decor now skips everything that isn't one of its own pieces.
+
 ## 0.5.2
 
 - Home Decor now needs Floor Plan 0.8.5 or newer, and won't load without it. Floor Plan is what lets you put a piece anywhere on a wall, the floor or the ceiling.
