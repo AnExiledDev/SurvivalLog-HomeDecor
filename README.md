@@ -44,7 +44,7 @@ The screen has 420 more decorations: furniture, rugs, plants, food, books, tools
 
 - **They only cost scraps.** A cup costs a few, and a big piece costs a lot more. The `CostPercent` setting changes the cost of all of them.
 - **Your cat uses the ones it fits on.** It sits on the rugs, chairs, stools, benches, counters, the pillow and the folded clothes, and climbs the Christmas Cat Tree. Turn this off with the `CatUsesThem` setting. A cat tree that already stands follows that setting after you load the save again.
-- **Small things go on the floor for now.** Floor Plan 0.9.0, which isn't out yet, lets them stand on tables and shelves too.
+- **Small things go on the floor.** With Floor Plan 0.9.0 or newer they can stand on tables and shelves too.
 - **Some are very big**, like the power poles. They fit best outside.
 - **Eight come from the Christmas DLC**, which is free on Steam. They don't show on the screen without it.
 
